@@ -47,6 +47,8 @@ import {
   Users,
   CalendarClock,
   Briefcase,
+  PhoneOff,
+  Loader2,
 } from "lucide-react"
 import {
   DropdownMenu,
@@ -60,6 +62,7 @@ import { useSearchParams } from "next/navigation"
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ParallaxProvider, Parallax } from 'react-scroll-parallax';
+import Vapi from '@vapi-ai/web'
 
 // Componente para selector de país con código telefónico
 const PhoneCountrySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
@@ -547,326 +550,538 @@ const Header = () => {
 )
 }
 
-const HeroAnimation = () => {
-    const canvasRef = useRef<HTMLCanvasElement>(null);
-    const mouseRef = useRef({ x: 0, y: 0 });
-    const isHoveringRef = useRef(false);
+const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: number; assistantLevel?: number }) => {
+     const canvasRef = useRef<HTMLCanvasElement>(null);
+     const mouseRef = useRef({ x: 0, y: 0 });
+     const isHoveringRef = useRef(false);
+     const userLevelRef = useRef(0)
+     const assistantLevelRef = useRef(0)
+     const frameCountRef = useRef(0)
+     const smoothedMixRef = useRef(0)
 
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (canvas) {
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
-            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-            
-            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-            renderer.setPixelRatio(window.devicePixelRatio);
-            renderer.setClearColor(0x000000, 0);
+     useEffect(() => { userLevelRef.current = userLevel }, [userLevel])
+     useEffect(() => { assistantLevelRef.current = assistantLevel }, [assistantLevel])
+ 
+     useEffect(() => {
+         const canvas = canvasRef.current;
+         if (canvas) {
+             const scene = new THREE.Scene();
+             const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+             const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+             
+             renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+             renderer.setPixelRatio(window.devicePixelRatio);
+             renderer.setClearColor(0x000000, 0);
+ 
+             const cubeRenderTarget = new THREE.WebGLCubeRenderTarget(256, {
+                 format: THREE.RGBAFormat,
+                 generateMipmaps: true,
+                 minFilter: THREE.LinearMipmapLinearFilter,
+             });
+             const cubeCamera = new THREE.CubeCamera(1, 1000, cubeRenderTarget);
+ 
+             const shellMaterial = new THREE.MeshPhysicalMaterial({
+                 color: 0x050505,
+                 metalness: 0,
+                 roughness: 0.0,
+                 transmission: 0.98,
+                 ior: 1.7, 
+                 reflectivity: 0.9, 
+                 envMap: cubeRenderTarget.texture,
+                 envMapIntensity: 2.5,
+                 transparent: true,
+             });
+                          // Esfera optimizada: menos segmentos para mejor rendimiento
+              const shellGeometry = new THREE.SphereGeometry(12, 64, 64);
+             const shell = new THREE.Mesh(shellGeometry, shellMaterial);
+             scene.add(shell);
+ 
+             const particlesCount = 2500;
+             const positions = new Float32Array(particlesCount * 3);
+             for (let i = 0; i < particlesCount; i++) {
+                 let theta = Math.acos(THREE.MathUtils.randFloatSpread(2));
+                 let phi = THREE.MathUtils.randFloatSpread(360);
+                                  // Partículas ajustadas al nuevo tamaño de la esfera
+                  positions[i * 3] = 10 * Math.sin(theta) * Math.cos(phi);
+                  positions[i * 3 + 1] = 10 * Math.sin(theta) * Math.sin(phi);
+                  positions[i * 3 + 2] = 10 * Math.cos(theta);
+             }
+             const particlesGeometry = new THREE.BufferGeometry();
+             particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+ 
+             // Guardar posiciones originales y velocidades para física ligera
+             const originalPositions = new Float32Array(positions.length);
+             originalPositions.set(positions);
+             const velocities = new Float32Array(positions.length); // inicia en cero
+ 
+             const particleMaterial = new THREE.ShaderMaterial({
+                 uniforms: {
+                     uTime: { value: 0.0 },
+                     uSize: { value: 28.0 * renderer.getPixelRatio() }
+                 },
+                 vertexShader: `
+                     uniform float uTime;
+                     uniform float uSize;
+                     
+                     vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                     vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                     vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
+                     vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+ 
+                     float snoise(vec3 v) {
+                         const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+                         const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+                         vec3 i = floor(v + dot(v, C.yyy));
+                         vec3 x0 = v - i + dot(i, C.xxx);
+                         vec3 g = step(x0.yzx, x0.xyz);
+                         vec3 l = 1.0 - g;
+                         vec3 i1 = min(g.xyz, l.zxy);
+                         vec3 i2 = max(g.xyz, l.zxy);
+                         vec3 x1 = x0 - i1 + C.xxx;
+                         vec3 x2 = x0 - i2 + C.yyy;
+                         vec3 x3 = x0 - D.yyy;
+                         i = mod289(i);
+                         vec4 p = permute(permute(permute(
+                                     i.z + vec4(0.0, i1.z, i2.z, 1.0))
+                                 + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+                                 + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+                         float n_ = 0.142857142857;
+                         vec3 ns = n_ * D.wyz - D.xzx;
+                         vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+                         vec4 x_ = floor(j * ns.z);
+                         vec4 y_ = floor(j - 7.0 * x_);
+                         vec4 x = x_ * ns.x + ns.yyyy;
+                         vec4 y = y_ * ns.x + ns.yyyy;
+                         vec4 h = 1.0 - abs(x) - abs(y);
+                         vec4 b0 = vec4(x.xy, y.xy);
+                         vec4 b1 = vec4(x.zw, y.zw);
+                         vec4 s0 = floor(b0) * 2.0 + 1.0;
+                         vec4 s1 = floor(b1) * 2.0 + 1.0;
+                         vec4 sh = -step(h, vec4(0.0));
+                         vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+                         vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+                         vec3 p0 = vec3(a0.xy, h.x);
+                         vec3 p1 = vec3(a0.zw, h.y);
+                         vec3 p2 = vec3(a1.xy, h.z);
+                         vec3 p3 = vec3(a1.zw, h.w);
+                         vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+                         p0 *= norm.x;
+                         p1 *= norm.y;
+                         p2 *= norm.z;
+                         p3 *= norm.w;
+                         vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+                         m = m * m;
+                         return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+                     }
+ 
+                     void main() {
+                         vec4 modelPosition = modelMatrix * vec4(position, 1.0);
+                         float time = uTime * 0.15;
+                         float noiseFreq = 0.5;
+                         float noiseAmp = 1.5;
+                         vec3 noisePos = vec3(
+                             snoise(modelPosition.xyz * noiseFreq + time),
+                             snoise(modelPosition.yzx * noiseFreq + time),
+                             snoise(modelPosition.zxy * noiseFreq + time)
+                         );
+                         modelPosition.xyz += noisePos * noiseAmp;
+                         vec4 viewPosition = viewMatrix * modelPosition;
+                         vec4 projectedPosition = projectionMatrix * viewPosition;
+                         gl_Position = projectedPosition;
+                         gl_PointSize = uSize * (1.0 / -viewPosition.z);
+                     }
+                 `,
+                 fragmentShader: `
+                     uniform float uTime;
+                     void main() {
+                         float dist = distance(gl_PointCoord, vec2(0.5));
+                         float strength = smoothstep(0.5, 0.0, dist);
+                         vec3 color1 = vec3(0.51, 0.93, 1.0); // 82ECFF
+                         vec3 color2 = vec3(0.62, 0.0, 1.0); // 9D00FF
+                         vec3 mixedColor = mix(color1, color2, sin(uTime + gl_FragCoord.x * 0.01) * 0.5 + 0.5);
+                         gl_FragColor = vec4(mixedColor, strength);
+                     }
+                 `,
+                 transparent: true,
+                 blending: THREE.AdditiveBlending,
+                 depthWrite: false,
+             });
+ 
+             const energyCore = new THREE.Points(particlesGeometry, particleMaterial);
+             scene.add(energyCore);
+ 
+             const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+             scene.add(ambientLight);
+ 
+             camera.position.z = 25;
+ 
+             const controls = new OrbitControls(camera, renderer.domElement);
+             controls.enableDamping = true;
+             controls.enableZoom = false;
+             controls.enablePan = false;
+             controls.minDistance = 20;
+             controls.maxDistance = 40;
+             controls.minPolarAngle = Math.PI / 3;
+             controls.maxPolarAngle = 2 * Math.PI / 3;
+ 
+             const clock = new THREE.Clock();
+             
+             // Event listeners para hover y seguimiento del mouse
+             const handleMouseMove = (event: MouseEvent) => {
+                 const rect = canvas.getBoundingClientRect();
+                 mouseRef.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+                 mouseRef.current.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+             };
+ 
+             const handleMouseEnter = () => {
+                 isHoveringRef.current = true;
+             };
+ 
+             const handleMouseLeave = () => {
+                 isHoveringRef.current = false;
+             };
+ 
+             canvas.addEventListener('mousemove', handleMouseMove);
+             canvas.addEventListener('mouseenter', handleMouseEnter);
+             canvas.addEventListener('mouseleave', handleMouseLeave);
+ 
+             const animate = () => {
+                 requestAnimationFrame(animate);
+                 const elapsedTime = clock.getElapsedTime();
+                 particleMaterial.uniforms.uTime.value = elapsedTime;
+                 frameCountRef.current += 1;
+                 
+                 // Animación de seguimiento del mouse cuando hay hover
+                 if (isHoveringRef.current) {
+                     const targetX = mouseRef.current.x * 5; // Sensibilidad del movimiento
+                     const targetY = mouseRef.current.y * 3;
+                     
+                     // Suavizar el movimiento de la esfera
+                     shell.position.x += (targetX - shell.position.x) * 0.05;
+                     shell.position.y += (targetY - shell.position.y) * 0.05;
+                     energyCore.position.x += (targetX - energyCore.position.x) * 0.05;
+                     energyCore.position.y += (targetY - energyCore.position.y) * 0.05;
+                 } else {
+                     // Volver a la posición original cuando no hay hover
+                     shell.position.x += (0 - shell.position.x) * 0.02;
+                     shell.position.y += (0 - shell.position.y) * 0.02;
+                     energyCore.position.x += (0 - energyCore.position.x) * 0.02;
+                     energyCore.position.y += (0 - energyCore.position.y) * 0.02;
+                 }
 
-            const cubeRenderTarget = new THREE.WebGLCubeRenderTarget(256, {
-                format: THREE.RGBAFormat,
-                generateMipmaps: true,
-                minFilter: THREE.LinearMipmapLinearFilter,
-            });
-            const cubeCamera = new THREE.CubeCamera(1, 1000, cubeRenderTarget);
+                 // Física ligera: resortes hacia posición original + dispersión por mouse
+                 const STIFFNESS = 0.025; // fuerza de retorno
+                 const DAMPING = 0.90;    // amortiguación
+                 // Dirección del mouse en espacio mundo (aprox)
+                 const mouseDir = new THREE.Vector3(mouseRef.current.x, mouseRef.current.y, 0.5)
+                   .unproject(camera)
+                   .sub(camera.position)
+                   .normalize();
+                 const posAttr = particlesGeometry.getAttribute('position') as THREE.BufferAttribute;
+                 const arr = posAttr.array as Float32Array;
+                 for (let i = 0; i < arr.length; i += 3) {
+                   const px = arr[i];
+                   const py = arr[i + 1];
+                   const pz = arr[i + 2];
+                   const ox = originalPositions[i];
+                   const oy = originalPositions[i + 1];
+                   const oz = originalPositions[i + 2];
 
-            const shellMaterial = new THREE.MeshPhysicalMaterial({
-                color: 0x050505,
-                metalness: 0,
-                roughness: 0.0,
-                transmission: 0.98,
-                ior: 1.7, 
-                reflectivity: 0.9, 
-                envMap: cubeRenderTarget.texture,
-                envMapIntensity: 2.5,
-                transparent: true,
-            });
-                         // Esfera más pequeña - reducida de 15 a 12
-             const shellGeometry = new THREE.SphereGeometry(12, 64, 64);
-            const shell = new THREE.Mesh(shellGeometry, shellMaterial);
-            scene.add(shell);
+                   // Vector hacia original (muelle)
+                   velocities[i] += (ox - px) * STIFFNESS;
+                   velocities[i + 1] += (oy - py) * STIFFNESS;
+                   velocities[i + 2] += (oz - pz) * STIFFNESS;
 
-            const particlesCount = 5000;
-            const positions = new Float32Array(particlesCount * 3);
-            for (let i = 0; i < particlesCount; i++) {
-                let theta = Math.acos(THREE.MathUtils.randFloatSpread(2));
-                let phi = THREE.MathUtils.randFloatSpread(360);
-                                 // Partículas ajustadas al nuevo tamaño de la esfera
-                 positions[i * 3] = 10 * Math.sin(theta) * Math.cos(phi);
-                 positions[i * 3 + 1] = 10 * Math.sin(theta) * Math.sin(phi);
-                 positions[i * 3 + 2] = 10 * Math.cos(theta);
-            }
-            const particlesGeometry = new THREE.BufferGeometry();
-            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                   // Empuje radial, reforzado en dirección del mouse
+                   if (isHoveringRef.current) {
+                     const len = Math.sqrt(px * px + py * py + pz * pz) || 1.0;
+                     const ux = px / len; const uy = py / len; const uz = pz / len;
+                     const closeness = Math.max(0, ux * mouseDir.x + uy * mouseDir.y + uz * mouseDir.z); // 0..1
+                     const push = 0.02 + 0.12 * closeness; // fuerza de dispersión
+                     velocities[i] += ux * push;
+                     velocities[i + 1] += uy * push;
+                     velocities[i + 2] += uz * push;
+                   }
 
-            const particleMaterial = new THREE.ShaderMaterial({
-                uniforms: {
-                    uTime: { value: 0.0 },
-                    uSize: { value: 30.0 * renderer.getPixelRatio() }
-                },
-                vertexShader: `
-                    uniform float uTime;
-                    uniform float uSize;
-                    
-                    vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-                    vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-                    vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
-                    vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+                   // Amortiguación
+                   velocities[i] *= DAMPING;
+                   velocities[i + 1] *= DAMPING;
+                   velocities[i + 2] *= DAMPING;
 
-                    float snoise(vec3 v) {
-                        const vec2 C = vec2(1.0/6.0, 1.0/3.0);
-                        const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
-                        vec3 i = floor(v + dot(v, C.yyy));
-                        vec3 x0 = v - i + dot(i, C.xxx);
-                        vec3 g = step(x0.yzx, x0.xyz);
-                        vec3 l = 1.0 - g;
-                        vec3 i1 = min(g.xyz, l.zxy);
-                        vec3 i2 = max(g.xyz, l.zxy);
-                        vec3 x1 = x0 - i1 + C.xxx;
-                        vec3 x2 = x0 - i2 + C.yyy;
-                        vec3 x3 = x0 - D.yyy;
-                        i = mod289(i);
-                        vec4 p = permute(permute(permute(
-                                    i.z + vec4(0.0, i1.z, i2.z, 1.0))
-                                + i.y + vec4(0.0, i1.y, i2.y, 1.0))
-                                + i.x + vec4(0.0, i1.x, i2.x, 1.0));
-                        float n_ = 0.142857142857;
-                        vec3 ns = n_ * D.wyz - D.xzx;
-                        vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
-                        vec4 x_ = floor(j * ns.z);
-                        vec4 y_ = floor(j - 7.0 * x_);
-                        vec4 x = x_ * ns.x + ns.yyyy;
-                        vec4 y = y_ * ns.x + ns.yyyy;
-                        vec4 h = 1.0 - abs(x) - abs(y);
-                        vec4 b0 = vec4(x.xy, y.xy);
-                        vec4 b1 = vec4(x.zw, y.zw);
-                        vec4 s0 = floor(b0) * 2.0 + 1.0;
-                        vec4 s1 = floor(b1) * 2.0 + 1.0;
-                        vec4 sh = -step(h, vec4(0.0));
-                        vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
-                        vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
-                        vec3 p0 = vec3(a0.xy, h.x);
-                        vec3 p1 = vec3(a0.zw, h.y);
-                        vec3 p2 = vec3(a1.xy, h.z);
-                        vec3 p3 = vec3(a1.zw, h.w);
-                        vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
-                        p0 *= norm.x;
-                        p1 *= norm.y;
-                        p2 *= norm.z;
-                        p3 *= norm.w;
-                        vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
-                        m = m * m;
-                        return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
-                    }
+                   // Integración
+                   arr[i] = px + velocities[i];
+                   arr[i + 1] = py + velocities[i + 1];
+                   arr[i + 2] = pz + velocities[i + 2];
+                 }
+                 posAttr.needsUpdate = true;
 
-                    void main() {
-                        vec4 modelPosition = modelMatrix * vec4(position, 1.0);
-                        float time = uTime * 0.15;
-                        float noiseFreq = 0.5;
-                        float noiseAmp = 1.5;
-                        vec3 noisePos = vec3(
-                            snoise(modelPosition.xyz * noiseFreq + time),
-                            snoise(modelPosition.yzx * noiseFreq + time),
-                            snoise(modelPosition.zxy * noiseFreq + time)
-                        );
-                        modelPosition.xyz += noisePos * noiseAmp;
-                        vec4 viewPosition = viewMatrix * modelPosition;
-                        vec4 projectedPosition = projectionMatrix * viewPosition;
-                        gl_Position = projectedPosition;
-                        gl_PointSize = uSize * (1.0 / -viewPosition.z);
-                    }
-                `,
-                fragmentShader: `
-                    uniform float uTime;
-                    void main() {
-                        float dist = distance(gl_PointCoord, vec2(0.5));
-                        float strength = smoothstep(0.5, 0.0, dist);
-                        vec3 color1 = vec3(0.51, 0.93, 1.0); // 82ECFF
-                        vec3 color2 = vec3(0.62, 0.0, 1.0); // 9D00FF
-                        vec3 mixedColor = mix(color1, color2, sin(uTime + gl_FragCoord.x * 0.01) * 0.5 + 0.5);
-                        gl_FragColor = vec4(mixedColor, strength);
-                    }
-                `,
-                transparent: true,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false,
-            });
-
-            const energyCore = new THREE.Points(particlesGeometry, particleMaterial);
-            scene.add(energyCore);
-
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-            scene.add(ambientLight);
-
-            camera.position.z = 25;
-
-            const controls = new OrbitControls(camera, renderer.domElement);
-            controls.enableDamping = true;
-            controls.enableZoom = false;
-            controls.enablePan = false;
-            controls.minDistance = 20;
-            controls.maxDistance = 40;
-            controls.minPolarAngle = Math.PI / 3;
-            controls.maxPolarAngle = 2 * Math.PI / 3;
-
-            const clock = new THREE.Clock();
-            
-            // Event listeners para hover y seguimiento del mouse
-            const handleMouseMove = (event: MouseEvent) => {
-                const rect = canvas.getBoundingClientRect();
-                mouseRef.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-                mouseRef.current.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-            };
-
-            const handleMouseEnter = () => {
-                isHoveringRef.current = true;
-            };
-
-            const handleMouseLeave = () => {
-                isHoveringRef.current = false;
-            };
-
-            canvas.addEventListener('mousemove', handleMouseMove);
-            canvas.addEventListener('mouseenter', handleMouseEnter);
-            canvas.addEventListener('mouseleave', handleMouseLeave);
-
-            const animate = () => {
-                requestAnimationFrame(animate);
-                const elapsedTime = clock.getElapsedTime();
-                particleMaterial.uniforms.uTime.value = elapsedTime;
-                
-                // Animación de seguimiento del mouse cuando hay hover
-                if (isHoveringRef.current) {
-                    const targetX = mouseRef.current.x * 5; // Sensibilidad del movimiento
-                    const targetY = mouseRef.current.y * 3;
-                    
-                    // Suavizar el movimiento de la esfera
-                    shell.position.x += (targetX - shell.position.x) * 0.05;
-                    shell.position.y += (targetY - shell.position.y) * 0.05;
-                    energyCore.position.x += (targetX - energyCore.position.x) * 0.05;
-                    energyCore.position.y += (targetY - energyCore.position.y) * 0.05;
-                } else {
-                    // Volver a la posición original cuando no hay hover
-                    shell.position.x += (0 - shell.position.x) * 0.02;
-                    shell.position.y += (0 - shell.position.y) * 0.02;
-                    energyCore.position.x += (0 - energyCore.position.x) * 0.02;
-                    energyCore.position.y += (0 - energyCore.position.y) * 0.02;
-                }
-                
-                shell.visible = false; 
-                cubeCamera.update(renderer, scene);
-                shell.visible = true;
-                controls.update();
-                renderer.render(scene, camera);
-            };
-            animate();
-
-            const handleResize = () => {
-                const container = canvas.parentElement;
-                if (container) {
-                    const width = container.clientWidth;
-                    const height = container.clientHeight;
-                    camera.aspect = width / height;
-                    camera.updateProjectionMatrix();
-                    renderer.setSize(width, height);
-                }
-            };
-
-            window.addEventListener('resize', handleResize);
-            handleResize(); // Initial resize
-
-            return () => {
-                window.removeEventListener('resize', handleResize);
-                canvas.removeEventListener('mousemove', handleMouseMove);
-                canvas.removeEventListener('mouseenter', handleMouseEnter);
-                canvas.removeEventListener('mouseleave', handleMouseLeave);
-            };
-        }
-    }, []);
-
-    return <canvas ref={canvasRef} className="w-full h-full" />;
-};
-
-
-const Hero = () => (
-  <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden bg-black pt-16 sm:pt-20">
-    {/* Mobile-optimized background */}
-    <div 
-      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] sm:w-[150%] h-[120%] sm:h-[150%] opacity-45"
-      style={{
-        background: "radial-gradient(circle at center, #7c3aed 5%, transparent 40%)",
-        animation: "breathe 6s ease-in-out infinite"
-      }}
-    />
-    <style jsx>{`
-      @keyframes breathe {
-        0%, 100% {
-          transform: translate(-50%, -50%) scale(0.6);
-        }
-        50% {
-          transform: translate(-50%, -50%) scale(1.8);
-        }
-      }
-    `}</style>
-    <div className="absolute inset-0 bg-black/50" />
-    
-    {/* Mobile-optimized content */}
-    <div className="relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-4 sm:space-y-6 md:space-y-8">
-      {/* Mobile-optimized title */}
-      <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
-        Inteligencia Artificial para
-        <br className="block sm:hidden" />
-        <br className="hidden sm:block" />
-        <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
-          Reducir Costos
-        </span>
-      </h1>
-      
-      {/* Mobile-optimized description */}
-      <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
-        Incrementa productividad y transforma tu negocio
-      </p>
-      
-      {/* Mobile-optimized animation container */}
-      <div className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[220px] sm:h-[250px] md:h-[350px] lg:h-[450px] xl:h-[550px]">
-        <HeroAnimation />
-      </div>
-      
-      {/* Mobile-optimized buttons */}
-      <div className="flex flex-col items-center gap-4 pt-8 sm:pt-8 md:pt-12 lg:pt-16 px-4">
-        <Button 
-          onClick={() => {
-            const element = document.getElementById('contacto')
-            if (element) {
-              element.scrollIntoView({ behavior: 'smooth' })
-            }
-          }}
-          id="cta-hero-agente-ia" data-section="hero" className="group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
-          aria-label="Habla con nuestro agente de voz"
-        >
-          <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-            <Mic className="h-6 w-6 sm:h-7 sm:w-7 text-white/90" />
-            <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Hablar con Nuestro Agente IA</span>
-          </div>
-        </Button>
-        <div className="flex justify-center">
-          <Button 
-            asChild
-            className="group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
-            aria-label="Agendar Reunion"
-          >
-           <Link id="cta-hero-agendar-reunion" data-section="hero" href="/meeeting/form/1">
-              <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-presentation h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="3" width="18" height="12" rx="2"></rect><path d="M12 15v6"></path><path d="M7 21h10"></path><path d="M7 9l3 3 3-4 3 2"></path></svg>
-                <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunion</span>
-              </div>
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </div>
-  </section>
-)
+                 // Modulación por niveles de audio (usuario y asistente)
+                 const u = Math.min(Math.max(userLevelRef.current, 0), 1)
+                 const a = Math.min(Math.max(assistantLevelRef.current, 0), 1)
+                 const rawMix = Math.max(u * 0.8, a * 1.0) // prioriza asistente si habla
+                 // Suavizado exponencial para evitar picos y reducir costos de repintado
+                 smoothedMixRef.current += (rawMix - smoothedMixRef.current) * 0.12
+                 const mix = smoothedMixRef.current
+                 // Deformación sutil y limitada
+                 const scaleFactor = 1.2 + Math.min(0.08, mix * 0.09)
+                 shell.scale.setScalar(scaleFactor)
+                 // Actualiza el envMap con menos frecuencia para mejor rendimiento
+                 if (frameCountRef.current % 20 === 0) {
+                   const prevVisible = shell.visible
+                   shell.visible = false;
+                   cubeCamera.update(renderer, scene);
+                   shell.visible = prevVisible;
+                 }
+                 // Actualiza el tamaño de partícula acorde a energía (ligero)
+                 particleMaterial.uniforms.uSize.value = (28.0 + mix * 25.0) * renderer.getPixelRatio()
+                 
+                 //----------------------------- la esfera se ve con el movimiento fluido
+                 shell.visible = false; 
+                 cubeCamera.update(renderer, scene);
+                 shell.visible = true;
+                 //-----------------------------
+                 controls.update();
+                 renderer.render(scene, camera);
+             };
+             animate();
+ 
+             const handleResize = () => {
+                 const container = canvas.parentElement;
+                 if (container) {
+                     const width = container.clientWidth;
+                     const height = container.clientHeight;
+                     camera.aspect = width / height;
+                     camera.updateProjectionMatrix();
+                     renderer.setSize(width, height);
+                 }
+             };
+ 
+             window.addEventListener('resize', handleResize);
+             handleResize(); // Initial resize
+ 
+             return () => {
+                 window.removeEventListener('resize', handleResize);
+                 canvas.removeEventListener('mousemove', handleMouseMove);
+                 canvas.removeEventListener('mouseenter', handleMouseEnter);
+                 canvas.removeEventListener('mouseleave', handleMouseLeave);
+             };
+         }
+     }, []);
+ 
+     return <canvas ref={canvasRef} className="w-full h-full" />;
+ };
+ 
+ 
+ const Hero = () => {
+   const vapiRef = useRef<any>(null)
+   const [isStarting, setIsStarting] = useState(false)
+   const [isCalling, setIsCalling] = useState(false)
+   const [micLevel, setMicLevel] = useState(0)
+   const [assistantLevel, setAssistantLevel] = useState(0)
+   const assistantId = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID
+   const publicKey = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY
+   // Web Audio nodes for mic metering
+   const audioCtxRef = useRef<AudioContext | null>(null)
+   const analyserRef = useRef<AnalyserNode | null>(null)
+   const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null)
+   const micStreamRef = useRef<MediaStream | null>(null)
+   const meterIntervalRef = useRef<number | null>(null)
+ 
+   const requestMicrophone = async () => {
+     const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+     micStreamRef.current = stream
+     if (!audioCtxRef.current) {
+       audioCtxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)()
+     }
+     const ctx = audioCtxRef.current!
+     analyserRef.current = ctx.createAnalyser()
+     analyserRef.current.fftSize = 512
+     analyserRef.current.smoothingTimeConstant = 0.9
+     sourceRef.current = ctx.createMediaStreamSource(stream)
+     sourceRef.current.connect(analyserRef.current)
+     // Start metering loop a 30 FPS aprox para reducir carga
+     const data = new Uint8Array(analyserRef.current.frequencyBinCount)
+     if (meterIntervalRef.current) window.clearInterval(meterIntervalRef.current)
+     meterIntervalRef.current = window.setInterval(() => {
+       if (!analyserRef.current) return
+       analyserRef.current.getByteTimeDomainData(data)
+       let sum = 0
+       for (let i = 0; i < data.length; i++) {
+         const v = (data[i] - 128) / 128
+         sum += v * v
+       }
+       const rms = Math.sqrt(sum / data.length)
+       const level = Math.min(1, rms * 2.2)
+       setMicLevel(level)
+     }, 33)
+   }
+ 
+   const stopMeter = () => {
+     if (meterIntervalRef.current) window.clearInterval(meterIntervalRef.current)
+     meterIntervalRef.current = null
+     setMicLevel(0)
+     if (sourceRef.current) {
+       try { sourceRef.current.disconnect() } catch {}
+       sourceRef.current = null
+     }
+     analyserRef.current = null
+     if (audioCtxRef.current) {
+       try { audioCtxRef.current.close() } catch {}
+       audioCtxRef.current = null
+     }
+     if (micStreamRef.current) {
+       micStreamRef.current.getTracks().forEach(t => t.stop())
+       micStreamRef.current = null
+     }
+   }
+ 
+   const handleVoiceClick = async () => {
+     if (!publicKey || !assistantId) {
+       console.error('Faltan variables de entorno NEXT_PUBLIC_VAPI_PUBLIC_KEY o NEXT_PUBLIC_VAPI_ASSISTANT_ID')
+       return
+     }
+ 
+     // Si ya estamos en llamada, el clic finaliza
+     if (isCalling && vapiRef.current) {
+       try {
+         vapiRef.current.stop()
+       } catch (e) {
+         console.error('No se pudo finalizar la llamada', e)
+       }
+       stopMeter()
+       return
+     }
+ 
+     // Iniciar llamada
+     try {
+       setIsStarting(true)
+       await requestMicrophone()
+       if (!vapiRef.current) {
+         const instance = new Vapi(publicKey)
+         instance.on('error', (e: any) => console.error('Vapi error', e))
+         instance.on('call-start', () => {
+           setIsCalling(true)
+           setIsStarting(false)
+         })
+         instance.on('call-end', () => {
+           setIsCalling(false)
+           setIsStarting(false)
+           stopMeter()
+           setAssistantLevel(0)
+         })
+         // Nivel de volumen del asistente (0..1)
+         instance.on('volume-level', (volume: number) => {
+           const clamped = Math.max(0, Math.min(1, volume))
+           setAssistantLevel(clamped)
+         })
+         // Transcripciones y mensajes
+         instance.on('message', (message: any) => {
+           if (!message) return
+           if (message.type === 'transcript') {
+             const who: 'IA' | 'Usuario' = message.role === 'assistant' ? 'IA' : 'Usuario'
+             // Ej: message.transcript contiene el texto reconocido
+             console.log(`[${who}]`, message.transcript)
+           } else if (message.type === 'function-call') {
+             console.log('[Función llamada]', message.functionCall?.name, message.functionCall?.parameters)
+           } else if (message.type === 'status-update') {
+             // estados de llamada del servidor si llegan por client messages
+             // console.log('[Estado]', message.call?.status)
+           }
+         })
+         vapiRef.current = instance
+       }
+       await vapiRef.current.start(assistantId)
+     } catch (e) {
+       console.error('No se pudo iniciar la llamada de Vapi', e)
+       setIsStarting(false)
+     }
+   }
+ 
+   return (
+     <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden bg-black pt-16 sm:pt-20">
+       {/* Mobile-optimized background */}
+       <div 
+         className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] sm:w-[150%] h-[120%] sm:h-[150%] opacity-45"
+         style={{
+           background: "radial-gradient(circle at center, #7c3aed 5%, transparent 40%)",
+           animation: "breathe 6s ease-in-out infinite"
+         }}
+       />
+       <style jsx>{`
+         @keyframes breathe {
+           0%, 100% {
+             transform: translate(-50%, -50%) scale(0.6);
+           }
+           50% {
+             transform: translate(-50%, -50%) scale(1.8);
+           }
+         }
+       `}</style>
+       <div className="absolute inset-0 bg-black/50" />
+       
+       {/* Mobile-optimized content */}
+       <div className="relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-4 sm:space-y-6 md:space-y-8">
+         {/* Mobile-optimized title */}
+         <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
+           Inteligencia Artificial para
+           <br className="block sm:hidden" />
+           <br className="hidden sm:block" />
+           <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
+             Reducir Costos
+           </span>
+         </h1>
+         
+         {/* Mobile-optimized description */}
+         <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
+           Incrementa productividad y transforma tu negocio
+         </p>
+         
+         {/* Mobile-optimized animation container */}
+         <div className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[220px] sm:h-[250px] md:h-[350px] lg:h-[450px] xl:h-[550px]">
+           <HeroAnimation userLevel={micLevel} assistantLevel={assistantLevel} />
+         </div>
+         
+         {/* Mobile-optimized buttons */}
+         <div className="flex flex-col items-center gap-4 pt-8 sm:pt-8 md:pt-12 lg:pt-16 px-4">
+           <Button 
+             onClick={handleVoiceClick}
+             id="cta-hero-agente-ia" data-section="hero" className="group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 overflow-hidden ring-1 ring-white/10"
+             aria-label={isCalling ? "Finalizar llamada con agente IA" : isStarting ? "Conectando con la IA" : "Habla con nuestro agente de voz"}
+             disabled={isStarting}
+           >
+            <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-0 h-[140%] w-10 -translate-y-1/2 -translate-x-full rotate-12 bg-white/15 blur-sm opacity-0 group-hover:opacity-100 group-hover:translate-x-[750%] transition-all duration-700 ease-out rounded-[inherit]" />
+             <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+               {isStarting ? (
+                 <Loader2 className="h-6 w-6 sm:h-7 sm:w-7 text-white/90 animate-spin" />
+               ) : isCalling ? (
+                 <PhoneOff className="h-6 w-6 sm:h-7 sm:w-7 text-white/90" />
+               ) : (
+                 <Mic className="h-6 w-6 sm:h-7 sm:w-7 text-white/90" />
+               )}
+               <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">
+                 {isStarting ? 'Conectando con la IA…' : isCalling ? 'Finalizar llamada' : 'Hablar con Nuestro Agente IA'}
+               </span>
+             </div>
+           </Button>
+           <div className="flex justify-center">
+             <Button 
+               asChild
+               className="group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
+               aria-label="Agendar Reunion"
+             >
+              <Link id="cta-hero-agendar-reunion" data-section="hero" href="/meeeting/form/1">
+                 <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-presentation h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="3" width="18" height="12" rx="2"></rect><path d="M12 15v6"></path><path d="M7 21h10"></path><path d="M7 9l3 3 3-4 3 2"></path></svg>
+                   <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunion</span>
+                 </div>
+               </Link>
+             </Button>
+           </div>
+         </div>
+       </div>
+     </section>
+   )
+ }
 
 
   const Methodology = () => (
