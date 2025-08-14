@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect, useRef } from "react"
+import React, { useState, useEffect, useRef, Suspense } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -28,7 +28,6 @@ import {
     ScrollText,
     ClipboardList,
     Gauge,
-    ChevronDown,
   Linkedin,
   Twitter,
   Mail,
@@ -50,13 +49,7 @@ import {
   PhoneOff,
   Loader2,
 } from "lucide-react"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import * as THREE from 'three';
@@ -182,9 +175,6 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isContactDropdownOpen, setIsContactDropdownOpen] = useState(false)
-  const [openSol, setOpenSol] = useState(false)
-  const [openRec, setOpenRec] = useState(false)
-  const [openEmp, setOpenEmp] = useState(false)
   
   useEffect(() => {
     const handleScroll = () => {
@@ -200,9 +190,6 @@ const Header = () => {
     element?.scrollIntoView({ behavior: 'smooth' })
     setIsMenuOpen(false)
     setIsContactDropdownOpen(false)
-    setOpenSol(false)
-    setOpenRec(false)
-    setOpenEmp(false)
   }
 
   return (
@@ -223,275 +210,26 @@ const Header = () => {
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center space-x-4">
           <nav className="flex items-center space-x-2 bg-white/5 backdrop-blur-md border border-white/10 p-2 rounded-2xl shadow-2xl shadow-black/20">
-            <div className="relative flex items-center" onMouseLeave={() => setOpenSol(false)}>
-              <button onClick={() => scrollToSection('soluciones')} className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10">Soluciones</button>
-              <button
-                aria-label="Abrir Soluciones"
-                className="px-2 py-2 rounded-xl transition-colors text-gray-300 hover:text-white hover:bg-white/10"
-                type="button"
-                onMouseEnter={() => { setOpenSol(true); setOpenRec(false); setOpenEmp(false) }}
-              >
-                <ChevronDown className="h-4 w-4 opacity-70" />
-              </button>
-              {/* Mega menú: 3 columnas + bloque promo */}
-              <div
-                onMouseEnter={() => setOpenSol(true)}
-                onMouseLeave={() => setOpenSol(false)}
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[min(100vw,1100px)] bg-black/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl transition-all duration-300 ease-out transform origin-top ${openSol ? 'opacity-100 visible scale-100' : 'opacity-0 invisible -translate-y-1 scale-95'}`}
-              >
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
-                  {/* Columna Soluciones */}
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">SOLUCIONES</div>
-                    <div className="space-y-2">
-                      <button onClick={() => scrollToSection('agentes')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
-                        <Mic className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Agentes de Voz</div>
-                          <div className="text-gray-400 text-xs">Llamadas con IA + handoff humano</div>
-                        </div>
-                      </button>
-                      <button onClick={() => scrollToSection('agentes')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
-                        <MessageSquare className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Agentes de Texto</div>
-                          <div className="text-gray-400 text-xs">Chat omnicanal con memoria</div>
-                        </div>
-                      </button>
-                      <button onClick={() => scrollToSection('soluciones')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
-                        <Cog className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Automatizaciones</div>
-                          <div className="text-gray-400 text-xs">RPA y orquestación de procesos</div>
-                        </div>
-                      </button>
-                     <button onClick={() => (window.location.href = '/consulting')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
-                        <ScrollText className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Consultoría</div>
-                          <div className="text-gray-400 text-xs">Estrategia y diseño conversacional</div>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                  {/* Columna Secciones Home */}
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">SECCIONES DEL HOME</div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button onClick={() => scrollToSection('metodologia')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Target className="w-4 h-4 text-[#34D399]" /> Metodología</button>
-                      <button onClick={() => scrollToSection('soluciones')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Zap className="w-4 h-4 text-[#34D399]" /> Soluciones</button>
-                      <button onClick={() => scrollToSection('ventajas')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><ShieldCheck className="w-4 h-4 text-[#34D399]" /> Beneficios</button>
-                      <button onClick={() => scrollToSection('agentes')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><BotMessageSquare className="w-4 h-4 text-[#34D399]" /> Agentes IA</button>
-                      <button onClick={() => scrollToSection('resultados')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><BarChart3 className="w-4 h-4 text-[#34D399]" /> Métricas</button>
-                      <button onClick={() => scrollToSection('exito')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Award className="w-4 h-4 text-[#34D399]" /> Casos de Éxito</button>
-                      <button onClick={() => scrollToSection('team')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Users className="w-4 h-4 text-[#34D399]" /> Team</button>
-                      <Link href="/meeeting/form/1" className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white">
-                        <PhoneCall className="w-4 h-4 text-[#34D399]" /> Contacto
-                      </Link>
-                    </div>
-                  </div>
-                  {/* Columna Recursos/Empresa */}
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">RECURSOS & EMPRESA</div>
-                    <div className="space-y-2">
-                      <button onClick={() => scrollToSection('exito')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
-                        <Award className="w-4 h-4 text-[#6AB7FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Casos de Éxito</div>
-                          <div className="text-gray-400 text-xs">Resultados por industria</div>
-                        </div>
-                      </button>
-                      <button onClick={() => scrollToSection('resultados')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
-                        <BarChart3 className="w-4 h-4 text-[#6AB7FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Métricas de Impacto</div>
-                          <div className="text-gray-400 text-xs">KPIs y performance</div>
-                        </div>
-                      </button>
-                      <button onClick={() => scrollToSection('team')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
-                        <Users className="w-4 h-4 text-[#6AB7FF] mt-0.5" />
-                        <div>
-                         <div className="text-white text-sm font-medium">Team</div>
-                          <div className="text-gray-400 text-xs">Equipo y cultura</div>
-                        </div>
-                      </button>
-                      <Link href="/meeeting/form/1" className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <PhoneCall className="w-4 h-4 text-[#34D399] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Contacto</div>
-                          <div className="text-gray-400 text-xs">Hablemos de tu proyecto</div>
-                        </div>
-                      </Link>
-                    </div>
-                    <div className="mt-4 bg-white/5 border border-white/10 rounded-xl p-3">
-                      <div className="text-sm font-semibold text-white mb-1">Demo guiada</div>
-                      <div className="text-xs text-gray-400">Recorre la home y sus secciones clave en 2 minutos</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-16 sm:mt-16 md:mt-20 flex justify-center">
-                  <a
-                    id="cta-resultados-consultoria"
-                    data-section="resultados"
-                    href="/consulting"
-                    aria-label="Consultoría"
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
-                  >
-                    <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase h-6 w-6 sm:h-7 sm:w-7 text-white/90"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-                      <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Consultoría</span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative flex items-center" onMouseLeave={() => setOpenRec(false)}>
-              <button onClick={() => scrollToSection('exito')} className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10">Recursos</button>
-              <button
-                aria-label="Abrir Recursos"
-                className="px-2 py-2 rounded-xl transition-colors text-gray-300 hover:text-white hover:bg-white/10"
-                type="button"
-                onMouseEnter={() => { setOpenRec(true); setOpenSol(false); setOpenEmp(false) }}
-              >
-                <ChevronDown className="h-4 w-4 opacity-70" />
-              </button>
-              {/* Mega menú Recursos: 3 columnas + promo */}
-              <div
-                onMouseEnter={() => setOpenRec(true)}
-                onMouseLeave={() => setOpenRec(false)}
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[min(100vw,1100px)] bg-black/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl transition-all duration-300 ease-out transform origin-top ${openRec ? 'opacity-100 visible scale-100' : 'opacity-0 invisible -translate-y-1 scale-95'}`}
-              >
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">RECURSOS</div>
-                    <div className="space-y-2">
-                      <button onClick={() => scrollToSection('exito')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <Award className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Casos de Éxito</div>
-                          <div className="text-gray-400 text-xs">Resultados por industria</div>
-                        </div>
-                      </button>
-                      <button onClick={() => scrollToSection('resultados')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <BarChart3 className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Métricas de Impacto</div>
-                          <div className="text-gray-400 text-xs">KPIs y performance</div>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">SECCIONES DEL HOME</div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button onClick={() => scrollToSection('metodologia')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 text-sm text-gray-300 hover:text-white"><Target className="w-4 h-4 text-[#34D399]" /> Metodología</button>
-                      <button onClick={() => scrollToSection('agentes')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 text-sm text-gray-300 hover:text-white"><BotMessageSquare className="w-4 h-4 text-[#34D399]" /> Agentes IA</button>
-                      <button onClick={() => scrollToSection('ventajas')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 text-sm text-gray-300 hover:text-white"><ShieldCheck className="w-4 h-4 text-[#34D399]" /> Beneficios</button>
-                      <Link href="/meeeting/form/1" className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 text-sm text-gray-300 hover:text-white">
-                        <PhoneCall className="w-4 h-4 text-[#34D399]" /> Contacto
-                      </Link>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">SOPORTE & EMPRESA</div>
-                    <div className="space-y-2">
-                      <button onClick={() => scrollToSection('team')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <Users className="w-4 h-4 text-[#6AB7FF] mt-0.5" />
-                        <div>
-                         <div className="text-white text-sm font-medium">Team</div>
-                          <div className="text-gray-400 text-xs">Equipo y cultura</div>
-                        </div>
-                      </button>
-                      <Link href="/meeeting/form/1" className="mt-4 w-full text-left bg-white/5 border border-white/10 rounded-xl p-3 hover:bg-white/10 transition-colors">
-                          <div className="text-white text-sm font-medium">Contacto</div>
-                          <div className="text-gray-400 text-xs">Hablemos de tu proyecto</div>
-                      </Link>
-                    </div>
-                    <button onClick={() => scrollToSection('contacto')} className="mt-4 w-full text-left bg-white/5 border border-white/10 rounded-xl p-3 hover:bg-white/10 transition-colors">
-                      <div className="text-sm font-semibold text-white mb-1">Demo guiada</div>
-                      <div className="text-xs text-gray-400">Recorre la home y sus secciones clave en 2 minutos</div>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative flex items-center" onMouseLeave={() => setOpenEmp(false)}>
-              <button onClick={() => scrollToSection('team')} className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out transform hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10">Empresa</button>
-              <button
-                aria-label="Abrir Empresa"
-                className="px-2 py-2 rounded-xl transition-colors text-gray-300 hover:text-white hover:bg-white/10"
-                type="button"
-                onMouseEnter={() => { setOpenEmp(true); setOpenSol(false); setOpenRec(false) }}
-              >
-                <ChevronDown className="h-4 w-4 opacity-70" />
-              </button>
-              {/* Mega menú Empresa: 3 columnas + promo */}
-              <div
-                onMouseEnter={() => setOpenEmp(true)}
-                onMouseLeave={() => setOpenEmp(false)}
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[min(100vw,1100px)] bg-black/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl transition-all duration-300 ease-out transform origin-top ${openEmp ? 'opacity-100 visible scale-100' : 'opacity-0 invisible -translate-y-1 scale-95'}`}
-              >
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">SOBRE NOSOTROS</div>
-                    <div className="space-y-2">
-                      <button onClick={() => scrollToSection('team')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <Users className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
-                        <div>
-                         <div className="text-white text-sm font-medium">Team</div>
-                          <div className="text-gray-400 text-xs">Equipo multidisciplinario</div>
-                        </div>
-                      </button>
-                      <button onClick={() => scrollToSection('metodologia')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <Target className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Metodología</div>
-                          <div className="text-gray-400 text-xs">Cómo trabajamos</div>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">RECURSOS CLAVE</div>
-                    <div className="space-y-2">
-                      <button onClick={() => scrollToSection('exito')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <Award className="w-4 h-4 text-[#34D399] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Casos de Éxito</div>
-                          <div className="text-gray-400 text-xs">Historias reales</div>
-                        </div>
-                      </button>
-                      <button onClick={() => scrollToSection('resultados')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <BarChart3 className="w-4 h-4 text-[#34D399] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Métricas</div>
-                          <div className="text-gray-400 text-xs">KPIs e impacto</div>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">CONTACTO</div>
-                    <div className="space-y-2">
-                      <Link href="/meeeting/form/1" className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 text-left">
-                        <PhoneCall className="w-4 h-4 text-[#6AB7FF] mt-0.5" />
-                        <div>
-                          <div className="text-white text-sm font-medium">Habla con nosotros</div>
-                          <div className="text-gray-400 text-xs">Agenda una demo</div>
-                        </div>
-                      </Link>
-                    </div>
-                    <Link href="/meeeting/form/1" className="mt-4 w-full text-left bg-white/5 border border-white/10 rounded-xl p-3 hover:bg-white/10 transition-colors">
-                      <div className="text-sm font-semibold text-white mb-1">Demo guiada</div>
-                      <div className="text-xs text-gray-400">Recorre la home y sus secciones clave en 2 minutos</div>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <Link href="/meeeting/form/1" className="px-4 py-2 text-sm font-medium rounded-xl transition-all duration-300 ease-out transform hover:scale-110 text-white bg-[#5E17EB] hover:bg-[#5E17EB]/90">Meeting</Link>
+            <button 
+              onClick={() => scrollToSection('soluciones')} 
+              className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10"
+            >
+              Soluciones
+            </button>
+            
+            <button 
+              onClick={() => scrollToSection('exito')} 
+              className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10"
+            >
+              Casos de Éxito
+            </button>
+            
+            <Link 
+              href="/meeeting/form/1" 
+              className="px-4 py-2 text-sm font-medium rounded-xl transition-all duration-300 ease-out transform hover:scale-110 text-white bg-[#5E17EB] hover:bg-[#5E17EB]/90"
+            >
+              Agendar Reunión
+            </Link>
           </nav>
           <div className="flex items-center gap-3 ml-2">
             <Link href="https://www.linkedin.com/company/uplabs-ai/" target="_blank" aria-label="LinkedIn" className="text-white/80 hover:text-white transition-colors">
@@ -525,25 +263,26 @@ const Header = () => {
         isMenuOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'
       }`}>
         <nav className="px-4 sm:px-6 py-4 sm:py-6 space-y-2 sm:space-y-4">
-          <div>
-            <div className="text-gray-400 text-xs uppercase tracking-wide px-3 mb-1">Soluciones</div>
-            <div className="grid grid-cols-1 gap-2">
-              <button onClick={() => scrollToSection('agentes')} className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3">Agentes IA</button>
-              <button onClick={() => scrollToSection('soluciones')} className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3">Automatizaciones</button>
-             <button onClick={() => (window.location.href = '/consulting')} className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3">Consultoría</button>
-            </div>
-          </div>
-          <div className="pt-2 border-t border-white/10">
-            <div className="text-gray-400 text-xs uppercase tracking-wide px-3 mb-1">Recursos</div>
-            <div className="grid grid-cols-1 gap-2">
-              <button onClick={() => scrollToSection('exito')} className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3">Casos de Éxito</button>
-              <button onClick={() => scrollToSection('resultados')} className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3">Métricas de Impacto</button>
-            </div>
-          </div>
-          <div className="pt-2 border-t border-white/10">
-            <button onClick={() => scrollToSection('team')} className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3">Empresa</button>
-            <Link href="/meeeting/form/1" className="mt-2 block w-full text-left text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg bg-[#5E17EB] hover:bg-[#5E17EB]/90 px-3">Contacto</Link>
-          </div>
+          <button 
+            onClick={() => scrollToSection('soluciones')} 
+            className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3"
+          >
+            Soluciones
+          </button>
+          
+          <button 
+            onClick={() => scrollToSection('exito')} 
+            className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3"
+          >
+            Casos de Éxito
+          </button>
+          
+          <Link 
+            href="/meeeting/form/1" 
+            className="block w-full text-left text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg bg-[#5E17EB] hover:bg-[#5E17EB]/90 px-3"
+          >
+            Agendar Reunión
+          </Link>
         </nav>
       </div>
   </header>
@@ -2528,6 +2267,14 @@ const Footer = () => (
 )
 
 export default function LandingPage() {
+  return (
+    <Suspense fallback={<div className="bg-black min-h-screen flex items-center justify-center"><div className="text-white">Cargando...</div></div>}>
+      <LandingPageContent />
+    </Suspense>
+  )
+}
+
+function LandingPageContent() {
   const searchParams = useSearchParams()
 
   useEffect(() => {
@@ -2557,6 +2304,7 @@ export default function LandingPage() {
     
     return () => clearTimeout(timer)
   }, [searchParams])
+  
   return (
       <div className="bg-black">
         <main>
