@@ -596,7 +596,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
              const shell = new THREE.Mesh(shellGeometry, shellMaterial);
              scene.add(shell);
  
-             const particlesCount = 2500;
+             const particlesCount = 10000;
              const positions = new Float32Array(particlesCount * 3);
              for (let i = 0; i < particlesCount; i++) {
                  let theta = Math.acos(THREE.MathUtils.randFloatSpread(2));
@@ -778,7 +778,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
 
                  // Física ligera: resortes hacia posición original + dispersión por mouse y audio
                  const STIFFNESS = 0.02;  // retorno un poco más firme
-                 const DAMPING = 0.92;    // amortiguación ligeramente mayor
+                 const DAMPING = 0.935;   // amortiguación un poco mayor
                  // Dirección del mouse en espacio mundo (aprox)
                  const mouseDir = new THREE.Vector3(mouseRef.current.x, mouseRef.current.y, 0.5)
                    .unproject(camera)
@@ -804,7 +804,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                      const len = Math.sqrt(px * px + py * py + pz * pz) || 1.0;
                      const ux = px / len; const uy = py / len; const uz = pz / len;
                      const closeness = Math.max(0, ux * mouseDir.x + uy * mouseDir.y + uz * mouseDir.z); // 0..1
-                     const push = 0.05 + 0.22 * closeness; // fuerza de dispersión reducida
+                     const push = 0.04 + 0.18 * closeness; // fuerza de dispersión más sutil
                      velocities[i] += ux * push;
                      velocities[i + 1] += uy * push;
                      velocities[i + 2] += uz * push;
@@ -814,7 +814,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                    if (audioMixLevel > 0.02) {
                      const lenA = Math.sqrt(px * px + py * py + pz * pz) || 1.0;
                      const uxA = px / lenA; const uyA = py / lenA; const uzA = pz / lenA;
-                     const pushAudio = audioMixLevel * 0.12; // fuerza de dispersión por audio reducida
+                     const pushAudio = audioMixLevel * 0.10; // audio un poco más sutil
                      velocities[i] += uxA * pushAudio;
                      velocities[i + 1] += uyA * pushAudio;
                      velocities[i + 2] += uzA * pushAudio;
@@ -857,8 +857,8 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                  }
                  // Partículas más grandes durante dispersión (hover o audio)
                  const dispersionActive = isHoveringRef.current || audioMixLevel > 0.05
-                 const baseSize = dispersionActive ? 32.0 : 30.0
-                 const sizeBoost = dispersionActive ? 30.0 : 28.0
+                 const baseSize = dispersionActive ? 40.0 : 32.0
+                 const sizeBoost = dispersionActive ? 40.0 : 30.0
                  particleMaterial.uniforms.uSize.value = (baseSize + mix * sizeBoost) * renderer.getPixelRatio()
 
                  //----------------------------- la esfera se ve con el movimiento fluido
@@ -952,7 +952,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
      }
      analyserRef.current = null
      if (audioCtxRef.current) {
-       try { audioCtxRef.current.close() } catch {}
+       try { audioCtxRef.current.close() } catch {} 
        audioCtxRef.current = null
      }
      if (micStreamRef.current) {
@@ -1063,7 +1063,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
          </p>
          
          {/* Mobile-optimized animation container */}
-         <div className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[220px] sm:h-[250px] md:h-[350px] lg:h-[450px] xl:h-[550px]">
+         <div className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[260px] sm:h-[300px] md:h-[420px] lg:h-[540px] xl:h-[640px]">
            <HeroAnimation userLevel={micLevel} assistantLevel={assistantLevel} />
          </div>
          
