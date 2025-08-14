@@ -592,7 +592,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                  transparent: true,
              });
                           // Esfera optimizada: menos segmentos para mejor rendimiento
-              const shellGeometry = new THREE.SphereGeometry(12, 64, 64);
+              const shellGeometry = new THREE.SphereGeometry(12, 32, 32);
              const shell = new THREE.Mesh(shellGeometry, shellMaterial);
              scene.add(shell);
  
@@ -617,11 +617,13 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
              const particleMaterial = new THREE.ShaderMaterial({
                  uniforms: {
                      uTime: { value: 0.0 },
-                     uSize: { value: 28.0 * renderer.getPixelRatio() }
+                     uSize: { value: 28.0 * renderer.getPixelRatio() },
+                     uNoiseAmp: { value: 0.0 }
                  },
                  vertexShader: `
                      uniform float uTime;
                      uniform float uSize;
+                     uniform float uNoiseAmp;
                      
                      vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
                      vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -678,7 +680,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                          vec4 modelPosition = modelMatrix * vec4(position, 1.0);
                          float time = uTime * 0.15;
                          float noiseFreq = 0.5;
-                         float noiseAmp = 1.5;
+                         float noiseAmp = 1.5 + uNoiseAmp; // audio-driven deformación
                          vec3 noisePos = vec3(
                              snoise(modelPosition.xyz * noiseFreq + time),
                              snoise(modelPosition.yzx * noiseFreq + time),
@@ -769,9 +771,14 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                      energyCore.position.y += (0 - energyCore.position.y) * 0.02;
                  }
 
-                 // Física ligera: resortes hacia posición original + dispersión por mouse
-                 const STIFFNESS = 0.025; // fuerza de retorno
-                 const DAMPING = 0.90;    // amortiguación
+                 // Mezcla de audio (usuario + asistente) previa a física
+                 const uLevelAudio = Math.min(Math.max(userLevelRef.current, 0), 1)
+                 const aLevelAudio = Math.min(Math.max(assistantLevelRef.current, 0), 1)
+                 const audioMixLevel = Math.max(uLevelAudio * 0.8, aLevelAudio * 1.0)
+
+                 // Física ligera: resortes hacia posición original + dispersión por mouse y audio
+                 const STIFFNESS = 0.02;  // retorno un poco más firme
+                 const DAMPING = 0.92;    // amortiguación ligeramente mayor
                  // Dirección del mouse en espacio mundo (aprox)
                  const mouseDir = new THREE.Vector3(mouseRef.current.x, mouseRef.current.y, 0.5)
                    .unproject(camera)
@@ -792,15 +799,25 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                    velocities[i + 1] += (oy - py) * STIFFNESS;
                    velocities[i + 2] += (oz - pz) * STIFFNESS;
 
-                   // Empuje radial, reforzado en dirección del mouse
+                   // Empuje radial, reforzado en dirección del mouse (aplica a toda la esfera con base alta)
                    if (isHoveringRef.current) {
                      const len = Math.sqrt(px * px + py * py + pz * pz) || 1.0;
                      const ux = px / len; const uy = py / len; const uz = pz / len;
                      const closeness = Math.max(0, ux * mouseDir.x + uy * mouseDir.y + uz * mouseDir.z); // 0..1
-                     const push = 0.02 + 0.12 * closeness; // fuerza de dispersión
+                     const push = 0.05 + 0.22 * closeness; // fuerza de dispersión reducida
                      velocities[i] += ux * push;
                      velocities[i + 1] += uy * push;
                      velocities[i + 2] += uz * push;
+                   }
+
+                   // Empuje radial por audio (usuario/IA)
+                   if (audioMixLevel > 0.02) {
+                     const lenA = Math.sqrt(px * px + py * py + pz * pz) || 1.0;
+                     const uxA = px / lenA; const uyA = py / lenA; const uzA = pz / lenA;
+                     const pushAudio = audioMixLevel * 0.12; // fuerza de dispersión por audio reducida
+                     velocities[i] += uxA * pushAudio;
+                     velocities[i + 1] += uyA * pushAudio;
+                     velocities[i + 2] += uzA * pushAudio;
                    }
 
                    // Amortiguación
@@ -822,9 +839,15 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                  // Suavizado exponencial para evitar picos y reducir costos de repintado
                  smoothedMixRef.current += (rawMix - smoothedMixRef.current) * 0.12
                  const mix = smoothedMixRef.current
-                 // Deformación sutil y limitada
-                 const scaleFactor = 1.2 + Math.min(0.08, mix * 0.09)
+
+                 // Inyectar audio en shader para deformación por ruido
+                 particleMaterial.uniforms.uNoiseAmp.value = Math.min(1.5, mix * 1.2)
+
+                 // Aumentar deformación general cuando hay hover
+                 const hoverBoost = isHoveringRef.current ? 0.06 : 0.0
+                 const scaleFactor = 1 + Math.min(0.12, mix * 0.09 + hoverBoost)
                  shell.scale.setScalar(scaleFactor)
+
                  // Actualiza el envMap con menos frecuencia para mejor rendimiento
                  if (frameCountRef.current % 20 === 0) {
                    const prevVisible = shell.visible
@@ -832,9 +855,12 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                    cubeCamera.update(renderer, scene);
                    shell.visible = prevVisible;
                  }
-                 // Actualiza el tamaño de partícula acorde a energía (ligero)
-                 particleMaterial.uniforms.uSize.value = (28.0 + mix * 25.0) * renderer.getPixelRatio()
-                 
+                 // Partículas más grandes durante dispersión (hover o audio)
+                 const dispersionActive = isHoveringRef.current || audioMixLevel > 0.05
+                 const baseSize = dispersionActive ? 32.0 : 30.0
+                 const sizeBoost = dispersionActive ? 30.0 : 28.0
+                 particleMaterial.uniforms.uSize.value = (baseSize + mix * sizeBoost) * renderer.getPixelRatio()
+
                  //----------------------------- la esfera se ve con el movimiento fluido
                  shell.visible = false; 
                  cubeCamera.update(renderer, scene);
