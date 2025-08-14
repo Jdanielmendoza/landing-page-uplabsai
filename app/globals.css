@@ -13,6 +13,22 @@ body {
 }
 
 @layer base {
+  /* Animación personalizada para el botón Agendar Reunión */
+  @keyframes ultra-slow-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+  
+  .ultra-slow-pulse {
+    animation: ultra-slow-pulse 4s ease-in-out infinite !important;
+  }
+  
   :root {
     --background: 0 0% 7%; /* #121212 */
     --foreground: 0 0% 100%;

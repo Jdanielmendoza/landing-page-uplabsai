@@ -225,7 +225,7 @@ const Header = () => {
             </button>
             
             <Link 
-              href="/meeeting/form/1" 
+              href="/consulting" 
               className="px-4 py-2 text-sm font-medium rounded-xl transition-all duration-300 ease-out transform hover:scale-110 text-white bg-[#5E17EB] hover:bg-[#5E17EB]/90"
             >
               Agendar Reunión
@@ -278,7 +278,7 @@ const Header = () => {
           </button>
           
           <Link 
-            href="/meeeting/form/1" 
+            href="/consulting" 
             className="block w-full text-left text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg bg-[#5E17EB] hover:bg-[#5E17EB]/90 px-3"
           >
             Agendar Reunión
@@ -437,8 +437,8 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                      void main() {
                          float dist = distance(gl_PointCoord, vec2(0.5));
                          float strength = smoothstep(0.5, 0.0, dist);
-                         vec3 color1 = vec3(0.51, 0.93, 1.0); // 82ECFF
-                         vec3 color2 = vec3(0.62, 0.0, 1.0); // 9D00FF
+                         vec3 color1 = vec3(0.84, 0.51, 1.00); // D782FF
+                         vec3 color2 = vec3(0.33, 0.00, 1.00); // 5500FF
                          vec3 mixedColor = mix(color1, color2, sin(uTime + gl_FragCoord.x * 0.01) * 0.5 + 0.5);
                          gl_FragColor = vec4(mixedColor, strength);
                      }
@@ -810,7 +810,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
          <div className="flex flex-col items-center gap-4 pt-8 sm:pt-8 md:pt-12 lg:pt-16 px-4">
            <Button 
              onClick={handleVoiceClick}
-             id="cta-hero-agente-ia" data-section="hero" className="group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 overflow-hidden ring-1 ring-white/10"
+             id="cta-hero-agente-ia" data-section="hero" className="group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 overflow-hidden ring-1 ring-white/10"
              aria-label={isCalling ? "Finalizar llamada con agente IA" : isStarting ? "Conectando con la IA" : "Habla con nuestro agente de voz"}
              disabled={isStarting}
            >
@@ -828,19 +828,8 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                </span>
              </div>
            </Button>
-           <div className="flex justify-center">
-             <Button 
-               asChild
-               className="group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
-               aria-label="Agendar Reunion"
-             >
-              <Link id="cta-hero-agendar-reunion" data-section="hero" href="/meeeting/form/1">
-                 <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-presentation h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="3" width="18" height="12" rx="2"></rect><path d="M12 15v6"></path><path d="M7 21h10"></path><path d="M7 9l3 3 3-4 3 2"></path></svg>
-                   <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunion</span>
-                 </div>
-               </Link>
-             </Button>
+           <div className="flex justify-center mt-2">
+             <DelayedButton />
            </div>
          </div>
        </div>
@@ -848,8 +837,32 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
    )
  }
 
+// Componente del botón "Agendar Reunión" con animación de Partículas y Glow
+const DelayedButton = () => {
+  const [isVisible, setIsVisible] = useState(false)
+  
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 2000)
+    return () => clearTimeout(timer)
+  }, [])
+  
+  return (
+    <Button 
+      asChild
+      className="mt-2.5 group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-1000 border border-white/10 w-[350px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-110 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 opacity-100 scale-100 blur-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 animate-[bounce_2s_ease-in-out_infinite]"
+      aria-label="Agendar Reunion"
+    >
+     <Link id="cta-hero-agendar-reunion" data-section="hero" href="/consulting">
+        <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunion</span>
+        </div>
+      </Link>
+    </Button>
+  )
+}
 
-  const Methodology = () => (
+const Methodology = () => (
           <section id="metodologia" className="relative bg-gradient-to-br from-[#897FD2]/10 via-[#897FD2]/8 to-[#897FD2]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
       {/* Parallax Background Elements */}
       <div className="absolute inset-0 opacity-10">
@@ -909,12 +922,12 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
         <a
           id="cta-metodologia-agendar-reunion"
           data-section="metodologia"
-          href="/meeeting/form/1"
+          href="/consulting"
           aria-label="Agendar Reunión"
           className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
         >
           <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase h-6 w-6 sm:h-7 sm:w-7 text-white/90"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
             <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunión</span>
           </div>
         </a>
@@ -1021,21 +1034,7 @@ const Solutions = () => {
                     </div>
                  </div>
 
-                 {/* Botón independiente: Consultoría */}
-                 <div className="mt-16 sm:mt-16 md:mt-20 flex justify-center">
-                   <a
-                     id="cta-soluciones-consultoria"
-                     data-section="soluciones"
-                     href="/consulting"
-                     aria-label="Consultoría"
-                     className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
-                   >
-                     <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase h-6 w-6 sm:h-7 sm:w-7 text-white/90"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-                      <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Consultoría</span>
-                     </div>
-                   </a>
-                 </div>
+
             </div>
         </section>
     )
@@ -1140,7 +1139,7 @@ const Solutions = () => {
           </Parallax>
             </div>
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 sm:mb-6 leading-tight">Beneficos Clave</h2>
+                         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 sm:mb-6 leading-tight">Beneficios Clave</h2>
          <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Diferenciadores reales y medibles</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-x-8 sm:gap-y-14 md:gap-x-10 md:gap-y-16 text-center">
             {finalOrder.map(item => (
@@ -1153,20 +1152,7 @@ const Solutions = () => {
           </div>
             ))}
         </div>
-          <div className="mt-16 sm:mt-16 md:mt-20 flex justify-center">
-            <a
-              id="cta-ventajas-consultoria"
-              data-section="ventajas"
-              href="/consulting"
-              aria-label="Consultoría"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
-            >
-              <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase h-6 w-6 sm:h-7 sm:w-7 text-white/90"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-                <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Consultoría</span>
-              </div>
-            </a>
-        </div>
+
         </div>
     </section>
 )
@@ -1452,7 +1438,7 @@ const AgentTypes = () => {
           <a
             id="cta-agentes-agendar-reunion"
             data-section="agentes"
-            href="/meeeting/form/1"
+            href="/consulting"
             aria-label="Agendar Reunión"
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
           >
@@ -1527,20 +1513,7 @@ const Results = () => {
                         </div>
                     ))}
                 </div>
-                <div className="mt-16 sm:mt-16 md:mt-20 flex justify-center">
-                  <a
-                    id="cta-resultados-consultoria"
-                    data-section="resultados"
-                    href="/consulting"
-                    aria-label="Consultoría"
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!w-7 sm:[&_svg]:!h-7"
-                  >
-                    <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase h-6 w-6 sm:h-7 sm:w-7 text-white/90"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-                      <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Consultoría</span>
-                    </div>
-                  </a>
-                </div>
+
             </div>
         </section>
     )
@@ -1609,7 +1582,7 @@ const IndustrySuccess = () => {
           </Parallax>
         </div>
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight">Casos de Éxito Comprobados</h2>
+                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight">Más Información</h2>
         <div className="flex justify-center mb-6 sm:mb-8 px-4">
           <div className="flex flex-wrap justify-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 p-2 rounded-2xl shadow-2xl shadow-black/20">
             {tabs.map(tab => (
@@ -1662,20 +1635,7 @@ const IndustrySuccess = () => {
             );
           })}
         </div>
-        <div className="mt-16 sm:mt-16 md:mt-20 flex justify-center">
-          <a
-            id="cta-exito-consultoria"
-            data-section="exito"
-            href="/consulting"
-            aria-label="Consultoría"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
-          >
-            <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase h-6 w-6 sm:h-7 sm:w-7 text-white/90"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-              <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Consultoría</span>
-            </div>
-          </a>
-        </div>
+
       </div>
     </section>
   )
@@ -1741,9 +1701,7 @@ const ConsultoriaSection = () => {
                     <span className="text-gray-300">Roadmap de implementación</span>
                   </div>
                 </div>
-               <Link href="/consulting" className="w-full mt-6 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 inline-block text-center">
-                  Solicitar Consultoría
-                </Link>
+
               </div>
             </div>
 
@@ -1786,9 +1744,7 @@ const ConsultoriaSection = () => {
                     <span className="text-gray-300">30 minutos</span>
                   </div>
                 </div>
-                <Link href="/meeeting/form/1" className="w-full mt-6 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 inline-block text-center">
-                  Agendar Demo
-                </Link>
+
               </div>
             </div>
 
@@ -1824,14 +1780,27 @@ const ConsultoriaSection = () => {
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
                     <span className="text-gray-300">Respuesta inmediata</span>
+                                          </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <Link href="/meeeting/form/1" className="w-full mt-6 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 inline-block text-center">
-                  Contactar Soporte
-                </Link>
-              </div>
-            </div>
           </div>
+        </div>
+
+        {/* Botón independiente: Agendar Reunión */}
+        <div className="mt-16 sm:mt-16 md:mt-20 flex justify-center">
+          <a
+            id="cta-consultoria-agendar-reunion"
+            data-section="consultoria"
+            href="/consulting"
+            aria-label="Agendar Reunión"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
+          >
+            <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunión</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -2102,169 +2071,10 @@ const CTAForm = () => {
     )
 }
 
-const TeamSection = () => {
-  return (
-          <section id="team" className="relative bg-gradient-to-br from-[#6B4BFF]/10 via-[#6B4BFF]/8 to-[#6B4BFF]/12 py-8 sm:py-10 md:py-12 lg:py-14 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
-      {/* Background subtle circles */}
-      <div className="absolute inset-0 opacity-10">
-        <Parallax translateY={[-90, 90]} speed={0} className="absolute top-24 left-16">
-          <div className="w-36 h-36 bg-[#7E22CE]/60 rounded-full blur-3xl"></div>
-        </Parallax>
-        <Parallax translateY={[80, -80]} speed={0} className="absolute bottom-24 right-16">
-          <div className="w-28 h-28 bg-[#6AB7FF]/60 rounded-full blur-2xl"></div>
-        </Parallax>
-      </div>
-
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="group relative bg-gradient-to-r from-indigo-600/30 to-purple-600/30 border border-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-xl overflow-hidden transform-gpu transition-transform duration-300 ease-out hover:scale-[1.02]">
-          {/* Decorative soft halo */}
-          <div className="pointer-events-none absolute -top-8 -right-8 w-40 h-40 rounded-full bg-white/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-white/10 blur-3xl" />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            {/* Photo circle */}
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden ring-2 ring-white/10 shadow-lg bg-black/30">
-                <img src="/placeholder-user.jpg" alt="Team" className="w-full h-full object-cover" />
-                {/* Empty circle note: replace image as needed */}
-              </div>
-            </div>
-
-            {/* Content */}
-            <div className="lg:col-span-8 text-center lg:text-left">
-             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-3">Team</h2>
-              <div className="space-y-3 text-xs sm:text-sm lg:text-base text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light italic">
-                <p>
-                  En Uplabs, contamos con un equipo de expertos en IA y diseño de experiencia de usuario con una sólida trayectoria en el sector.
-                </p>
-                <p>
-                  Hemos liderado proyectos exitosos, optimizando procesos y elevando la satisfacción del cliente en diversas industrias. Ponemos toda esta experiencia y conocimiento a tu servicio para que tu empresa pueda alcanzar sus objetivos.
-                </p>
-              </div>
-
-              {/* Small avatars row (placeholders) */}
-              <div className="mt-4 flex justify-center lg:justify-start -space-x-2">
-                {["/placeholder-user.jpg","/placeholder-user.jpg","/placeholder-user.jpg"].map((src, i) => (
-                  <img key={i} src={src} alt="Member" className="w-8 h-8 rounded-full ring-2 ring-white/10 object-cover" />
-                ))}
-              </div>
-
-                             {/* Consultoría Button */}
-               <div className="mt-6 flex justify-center lg:justify-end">
-                 <Link
-                   id="cta-team-consultoria"
-                   data-section="team"
-                   href="/consulting"
-                   aria-label="Consultoría"
-                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl px-3 py-2 text-sm transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-lg hover:shadow-purple-500/20 hover:scale-105 transform-gpu [&_svg]:!w-4 [&_svg]:!h-4"
-                 >
-                   <div className="relative z-10 flex items-center gap-2">
-                     <Briefcase className="h-4 w-4 text-white/90" />
-                     <span className="relative z-10 font-medium">Consultoría</span>
-                   </div>
-                 </Link>
-               </div>
-            </div>
-          </div>
-
-          {/* Bottom gradient stripe (franja) */}
-          <div className="absolute left-4 right-4 -bottom-2 h-1 rounded-full bg-gradient-to-r from-indigo-400 via-purple-500 to-fuchsia-500 blur-sm opacity-80"></div>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 
-// Footer Corporativo
-const Footer = () => (
-  <footer className="relative overflow-hidden border-t border-white/10 bg-[#05000E]/60 backdrop-blur-xl text-gray-400 text-sm">
-    {/* Decorative Blurs */}
-    <div className="pointer-events-none absolute inset-0">
-      <div className="absolute -top-40 -left-40 h-[28rem] w-[28rem] bg-[#5E17EB]/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 h-[30rem] w-[30rem] bg-[#3b82f6]/8 rounded-full blur-[160px]" />
-    </div>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
-      <div>
-        <div className="mb-4">
-          <img src="/logo-uplabs-svg.svg" alt="UPLABS AI" className="h-8" />
-        </div>
-        <p className="leading-relaxed">
-          Automatizamos procesos de generación de leads, atención al cliente y
-          optimización operativa mediante agentes de voz y texto impulsados por IA.
-        </p>
-      </div>
-      <div className="space-y-3">
-                <h4 className="text-white font-semibold mb-3">Soluciones</h4>
-        <Link href="/home?section=soluciones" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Generación de Leads</Link>
-        <Link href="/home?section=soluciones" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Atención al Cliente</Link>
-        <Link href="/home?section=soluciones" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Cobranzas</Link>
-        <Link href="/home?section=soluciones" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Encuestas</Link>
-         <div className="pt-1">
-          <Link href="/consulting" className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-white transition-colors hover:bg-white/10">
-             Consultoría
-           </Link>
-         </div>
-      </div>
-      <div className="space-y-3">
-        <h4 className="text-white font-semibold mb-3">Empresa</h4>
-        <Link href="/home?section=metodologia" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Metodología</Link>
-        <Link href="/home?section=ventajas" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Beneficos Clave</Link>
-        <Link href="/home?section=resultados" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Métricas de Impacto</Link>
-        <Link href="/home?section=team" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Team</Link>
-        <Link href="/meeeting/form/1" className="block hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-105">Contacto</Link>
-      </div>
-      <div className="space-y-3">
-        <h4 className="text-white font-semibold mb-3">Certificaciones</h4>
-        <div className="space-y-2">
-          <div className="flex items-center space-x-2 transition-transform duration-300 hover:scale-105">
-            <ShieldCheck className="h-4 w-4 text-green-400" />
-            <span>ISO 27001 - Seguridad</span>
-          </div>
-          <div className="flex items-center space-x-2 transition-transform duration-300 hover:scale-105">
-            <ShieldCheck className="h-4 w-4 text-green-400" />
-            <span>SOC 2 Type II</span>
-          </div>
-          <div className="flex items-center space-x-2 transition-transform duration-300 hover:scale-105">
-            <ShieldCheck className="h-4 w-4 text-green-400" />
-            <span>GDPR Compliance</span>
-          </div>
-          <div className="flex items-center space-x-2 transition-transform duration-300 hover:scale-105">
-            <ShieldCheck className="h-4 w-4 text-green-400" />
-            <span>HIPAA Ready</span>
-          </div>
-        </div>
-      </div>
-      <div className="space-y-3">
-        <h4 className="text-white font-semibold mb-3">Contacto</h4>
-        <div className="space-y-2">
-          <div className="flex items-center space-x-2 transition-transform duration-300 hover:scale-105">
-            <Mail className="h-4 w-4 text-purple-400" />
-            <span>contacto@uplabs.ai</span>
-          </div>
-          <div className="flex items-center space-x-2 transition-transform duration-300 hover:scale-105">
-            <svg className="h-4 w-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span>Nueva York, EE. UU.</span>
-          </div>
-        </div>
-        <div className="flex space-x-4 mt-4">
-          <Link href="https://www.linkedin.com/company/uplabs-ai/" target="_blank" className="hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-110">
-            <Linkedin className="h-5 w-5" />
-          </Link>
-          <Link href="https://www.instagram.com" target="_blank" className="hover:text-white transition-colors transform-gpu transition-transform duration-300 hover:scale-110">
-            <Instagram className="h-5 w-5" />
-          </Link>
-        </div>
-      </div>
-    </div>
-    <div className="border-t border-[#374151]/40 py-4 text-center text-xs text-gray-500">
-      © {new Date().getFullYear()} UPLABS AI · Todos los derechos reservados
-    </div>
-  </footer>
-)
+
+
 
 export default function LandingPage() {
   return (
@@ -2317,7 +2127,6 @@ function LandingPageContent() {
             <IndustrySuccess />
         <ConsultoriaSection />
             <CTAForm />
-            <TeamSection />
         </main>
       </div>
   )

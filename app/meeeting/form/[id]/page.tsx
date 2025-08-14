@@ -143,7 +143,7 @@ const MeetingFormPage = () => {
             <h2 className="mt-12 sm:mt-16 md:mt-20 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
               <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Agendar Reunión</span>
             </h2>
-            <div className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border bg-[#05000E]/90 border-[#1A1A1C] p-6 sm:p-8 backdrop-blur-md">
+            <div className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border bg-[#1C1C1C] border-[#374151] p-6 sm:p-8 backdrop-blur-md">
               <div className="flex items-center justify-between mb-4 sm:mb-6">
                 <button onClick={goBack} aria-label="Volver" className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-gray-200">
                   <ArrowLeft className="w-5 h-5" />
@@ -158,14 +158,14 @@ const MeetingFormPage = () => {
                     value={textValue}
                     onChange={(e) => { setTextValue(e.target.value); persist({ text: e.target.value }) }}
                     placeholder={question.placeholder}
-                    className="h-11 bg-[#1A1A1C] border-[#374151] text-white placeholder:text-gray-400 focus:border-[#5E17EB] focus:ring-1 focus:ring-[#5E17EB]"
+                    className="h-11 bg-[#2a2a2c] border-[#47505C] text-white placeholder:text-gray-400 focus:border-[#5E17EB] focus:ring-1 focus:ring-[#5E17EB]"
                   />
                 )}
 
                 {question.type === 'radio' && (
                   <RadioGroup value={radioValue} onValueChange={(v) => { setRadioValue(v); persist({ radio: v }) }} className={`grid gap-3 mt-2 ${radioGridCols}`}>
                     {question.options?.map((opt) => (
-                      <label key={opt.value} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#1A1A1C] p-3 hover:bg-white/5 cursor-pointer">
+                      <label key={opt.value} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#2a2a2c] p-3 hover:bg-[#374151] cursor-pointer">
                         <RadioGroupItem value={opt.value} className="border-[#4B5563] text-[#5E17EB]" />
                         <span className="text-gray-200 text-sm">{opt.label}</span>
                       </label>
@@ -176,7 +176,7 @@ const MeetingFormPage = () => {
                 {question.type === 'checkbox' && (
                   <div className={`grid gap-3 mt-2 ${radioGridCols}`}>
                     {question.options?.map((opt) => (
-                      <label key={opt.value} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#1A1A1C] p-3 hover:bg-white/5 cursor-pointer">
+                      <label key={opt.value} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#2a2a2c] p-3 hover:bg-[#374151] cursor-pointer">
                         <Checkbox
                           checked={!!checks[opt.value]}
                           onCheckedChange={(c) => {
@@ -194,7 +194,7 @@ const MeetingFormPage = () => {
                         value={textValue}
                         onChange={(e) => { setTextValue(e.target.value); persist({ text: e.target.value }) }}
                         placeholder="Otro (especificar)"
-                        className="h-11 bg-[#1A1A1C] border-[#374151] text-white placeholder:text-gray-400 focus:border-[#5E17EB] focus:ring-1 focus:ring-[#5E17EB] mt-1"
+                        className="h-11 bg-[#2a2a2c] border-[#47505C] text-white placeholder:text-gray-400 focus:border-[#5E17EB] focus:ring-1 focus:ring-[#5E17EB] mt-1"
                       />
                     )}
                   </div>

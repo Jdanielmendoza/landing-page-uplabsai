@@ -676,87 +676,7 @@ const ContactInfo = () => (
   </section>
 )
 
-// Footer Component
-const Footer = () => (
-  <footer className="relative overflow-hidden border-t border-white/10 bg-[#05000E]/60 backdrop-blur-xl text-gray-400 text-sm">
-    <div className="pointer-events-none absolute inset-0">
-      <div className="absolute -top-40 -left-40 h-[28rem] w-[28rem] bg-[#5E17EB]/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 h-[30rem] w-[30rem] bg-[#3b82f6]/8 rounded-full blur-[160px]" />
-    </div>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
-      <div>
-        <div className="mb-4">
-          <img src="/logo-uplabs-svg.svg" alt="UPLABS AI" className="h-8" />
-        </div>
-        <p className="leading-relaxed">
-          Automatizamos procesos de generación de leads, atención al cliente y
-          optimización operativa mediante agentes de voz y texto impulsados por IA.
-        </p>
-      </div>
-      <div className="space-y-3">
-        <h4 className="text-white font-semibold mb-3">Soluciones</h4>
-        <Link href="/home#soluciones" className="block hover:text-white transition-colors">Generación de Leads</Link>
-        <Link href="/home#soluciones" className="block hover:text-white transition-colors">Atención al Cliente</Link>
-        <Link href="/home#soluciones" className="block hover:text-white transition-colors">Optimización de Cobranzas</Link>
-        <Link href="/home#soluciones" className="block hover:text-white transition-colors">Encuestas Inteligentes</Link>
-      </div>
-      <div className="space-y-3">
-        <h4 className="text-white font-semibold mb-3">Empresa</h4>
-        <Link href="/home#metodologia" className="block hover:text-white transition-colors">Metodología</Link>
-        <Link href="/home#ventajas" className="block hover:text-white transition-colors">Ventajas</Link>
-        <Link href="/home#resultados" className="block hover:text-white transition-colors">Resultados</Link>
-        <Link href="/contact" className="block hover:text-white transition-colors">Contacto</Link>
-        <Link href="/about" className="block hover:text-white transition-colors">Sobre Nosotros</Link>
-        <Link href="/team" className="block hover:text-white transition-colors">Nuestro Equipo</Link>
-      </div>
-      <div className="space-y-3">
-        <h4 className="text-white font-semibold mb-3">Certificaciones</h4>
-        <div className="space-y-2">
-          <div className="flex items-center space-x-2">
-            <ShieldCheck className="h-4 w-4 text-green-400" />
-            <span>ISO 27001 - Seguridad</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <ShieldCheck className="h-4 w-4 text-green-400" />
-            <span>SOC 2 Type II</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <ShieldCheck className="h-4 w-4 text-green-400" />
-            <span>GDPR Compliance</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <ShieldCheck className="h-4 w-4 text-green-400" />
-            <span>HIPAA Ready</span>
-          </div>
-        </div>
-      </div>
-      <div className="space-y-3">
-        <h4 className="text-white font-semibold mb-3">Contacto</h4>
-        <div className="space-y-2">
-          <div className="flex items-center space-x-2">
-            <Mail className="h-4 w-4 text-purple-400" />
-            <span>contacto@uplabs.ai</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <MapPin className="h-4 w-4 text-purple-400" />
-            <span>Santa Cruz, Bolivia</span>
-          </div>
-        </div>
-        <div className="flex space-x-4 mt-4">
-          <Link href="https://www.linkedin.com/company/uplabs-ai/" target="_blank" className="hover:text-white transition-colors">
-            <Linkedin className="h-5 w-5" />
-          </Link>
-          <Link href="https://twitter.com" target="_blank" className="hover:text-white transition-colors">
-            <Twitter className="h-5 w-5" />
-          </Link>
-        </div>
-      </div>
-    </div>
-    <div className="border-t border-[#374151]/40 py-4 text-center text-xs text-gray-500">
-      © {new Date().getFullYear()} UPLABS AI · Todos los derechos reservados
-    </div>
-  </footer>
-)
+
 
 export default function ContactPage() {
   return (
@@ -769,7 +689,6 @@ export default function ContactPage() {
           <ContactForm />
           <ContactInfo />
         </main>
-        <Footer />
       </div>
     </ParallaxProvider>
   )
