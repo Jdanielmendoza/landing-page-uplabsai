@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Checkbox } from '@/components/ui/checkbox'
+import { gsap } from 'gsap'
 
 type QuestionOption = { value: string; label: string }
 type Question = {
@@ -107,6 +108,32 @@ const MeetingFormPage = () => {
   const [error, setError] = React.useState<string>('')
   const STORAGE_KEY = 'meeting_form_v1'
 
+  const contentRef = React.useRef<HTMLDivElement>(null)
+  const progressFillRef = React.useRef<HTMLDivElement>(null)
+
+  React.useLayoutEffect(() => {
+    if (contentRef.current) {
+      gsap.fromTo(contentRef.current, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' })
+    }
+    if (progressFillRef.current) {
+      const pct = (question.id / TOTAL_STEPS) * 100
+      gsap.to(progressFillRef.current, { width: `${pct}%`, duration: 0.35, ease: 'power2.out' })
+    }
+  }, [question.id])
+
+  React.useLayoutEffect(() => {
+    const el = document.getElementById('cta-meeting-continue')
+    if (!el) return
+    const onEnter = () => gsap.to(el, { y: -2, scale: 1.02, boxShadow: '0 0 24px rgba(116,35,255,.25)', duration: 0.18 })
+    const onLeave = () => gsap.to(el, { y: 0, scale: 1, boxShadow: '0 0 0 rgba(0,0,0,0)', duration: 0.18 })
+    el.addEventListener('mouseenter', onEnter)
+    el.addEventListener('mouseleave', onLeave)
+    return () => {
+      el.removeEventListener('mouseenter', onEnter)
+      el.removeEventListener('mouseleave', onLeave)
+    }
+  }, [])
+
   React.useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
@@ -203,13 +230,13 @@ const MeetingFormPage = () => {
             <div className="mb-6">
               <div className="text-xs text-gray-400">Pregunta {question.id} de {TOTAL_STEPS}</div>
               <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-[#5E17EB] to-[#7423FF]" style={{ width: `${(question.id / TOTAL_STEPS) * 100}%` }} />
+                <div ref={progressFillRef} id="progress-fill" className="h-full bg-gradient-to-r from-[#5E17EB] to-[#7423FF]" style={{ width: 0 }} />
               </div>
             </div>
             <h2 className="mt-12 sm:mt-16 md:mt-20 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
               <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Agendar Reunión</span>
             </h2>
-            <div className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border bg-[#1C1C1C] border-[#374151] p-6 sm:p-8 backdrop-blur-md">
+            <div ref={contentRef} className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border bg-[#1C1C1C] border-[#374151] p-6 sm:p-8 backdrop-blur-md">
               <div className="flex items-center justify-between mb-4 sm:mb-6">
                 <button onClick={goBack} aria-label="Volver" className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-gray-200">
                   <ArrowLeft className="w-5 h-5" />

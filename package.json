@@ -45,6 +45,7 @@
     "cmdk": "1.0.4",
     "date-fns": "latest",
     "embla-carousel-react": "8.5.1",
+    "gsap": "^3.13.0",
     "html2canvas": "latest",
     "immer": "latest",
     "input-otp": "1.4.1",

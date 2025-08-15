@@ -4,6 +4,7 @@ import React from 'react'
 import { Parallax } from 'react-scroll-parallax'
 import Cal, { getCalApi } from '@calcom/embed-react'
 import { useRouter } from 'next/navigation'
+import { gsap } from 'gsap'
 
 // Human-friendly mapping of questions and option labels
 const QUESTIONS_META: Array<{
@@ -65,6 +66,12 @@ const CalendarPage = () => {
     })()
   }, [])
 
+  React.useLayoutEffect(() => {
+    const el = document.querySelector('.calendar-shell') as HTMLElement | null
+    if (!el) return
+    gsap.fromTo(el, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' })
+  }, [])
+
   return (
     <div className="bg-black text-white">
       <main className="relative bg-[#0A0A0A]">
@@ -84,7 +91,7 @@ const CalendarPage = () => {
             </h1>
             <p className="text-gray-400 mt-3">Agenda tu Discovery Call (45m) por Google Meet. Zona horaria detectada automáticamente.</p>
 
-            <div className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md p-2 sm:p-4 w-full" style={{ height: '70vh', minHeight: 560 }}>
+            <div className="calendar-shell mt-10 sm:mt-12 md:mt-14 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md p-2 sm:p-4 w-full" style={{ height: '70vh', minHeight: 560 }}>
               <Cal namespace="discovery-call-es"
                 calLink="uplabs-ai/discovery-call-es"
                 style={{ width: "100%", height: "100%", overflow: "scroll" }}

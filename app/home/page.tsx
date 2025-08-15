@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect, useRef, Suspense } from "react"
+import React, { useState, useEffect, useRef, useLayoutEffect, Suspense } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -56,6 +56,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ParallaxProvider, Parallax } from 'react-scroll-parallax';
 import Vapi from '@vapi-ai/web'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+const TRIGGER_START = 'top 85%'
 
 // Componente para selector de país con código telefónico
 const PhoneCountrySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
@@ -651,7 +655,29 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
    const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null)
    const micStreamRef = useRef<MediaStream | null>(null)
    const meterIntervalRef = useRef<number | null>(null)
- 
+
+   useLayoutEffect(() => {
+     let cleanup: (() => void) | undefined
+     ;(async () => {
+       const { gsap } = await import('gsap')
+       const tl = gsap.timeline({
+         scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=70%', scrub: true }
+       })
+       tl.to('#hero-canvas', { y: -60, scale: 0.9, opacity: 0.95, duration: 1 }, 0)
+         .to('#hero-title', { y: -40, duration: 1 }, 0)
+         .to('#hero-sub', { y: -30, opacity: 0.85, duration: 1 }, 0)
+       const cta = document.getElementById('cta-hero-agente-ia')
+       if (cta) {
+         const enter = () => gsap.to(cta, { y: -3, scale: 1.05, boxShadow: '0 0 42px rgba(116,35,255,.45)', duration: .22, ease: 'power2.out' })
+         const leave = () => gsap.to(cta, { y: 0, scale: 1, boxShadow: '0 0 0 rgba(0,0,0,0)', duration: .22, ease: 'power2.out' })
+         cta.addEventListener('mouseenter', enter)
+         cta.addEventListener('mouseleave', leave)
+         cleanup = () => { cta.removeEventListener('mouseenter', enter); cta.removeEventListener('mouseleave', leave) }
+       }
+     })()
+     return () => { cleanup?.() }
+   }, [])
+
    const requestMicrophone = async () => {
      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
      micStreamRef.current = stream
@@ -763,7 +789,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
    }
  
    return (
-     <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden bg-black pt-16 sm:pt-20">
+     <section id="hero" className="relative min-h-screen flex items-center justify-center text-center overflow-hidden bg-black pt-16 sm:pt-20">
        {/* Mobile-optimized background */}
        <div 
          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] sm:w-[150%] h-[120%] sm:h-[150%] opacity-45"
@@ -785,9 +811,9 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
        <div className="absolute inset-0 bg-black/50" />
        
        {/* Mobile-optimized content */}
-       <div className="relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-4 sm:space-y-6 md:space-y-8">
+       <div id="hero-group" className="relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-4 sm:space-y-6 md:space-y-8">
          {/* Mobile-optimized title */}
-         <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
+         <h1 id="hero-title" className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
            Inteligencia Artificial para
            <br className="block sm:hidden" />
            <br className="hidden sm:block" />
@@ -797,12 +823,12 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
          </h1>
          
          {/* Mobile-optimized description */}
-         <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
+         <p id="hero-sub" className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
            Incrementa productividad y transforma tu negocio
          </p>
          
          {/* Mobile-optimized animation container */}
-         <div className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[260px] sm:h-[300px] md:h-[420px] lg:h-[540px] xl:h-[640px]">
+         <div id="hero-canvas" className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[260px] sm:h-[300px] md:h-[420px] lg:h-[540px] xl:h-[640px]">
            <HeroAnimation userLevel={micLevel} assistantLevel={assistantLevel} />
          </div>
          
@@ -862,7 +888,17 @@ const DelayedButton = () => {
   )
 }
 
-const Methodology = () => (
+const Methodology = () => {
+  useLayoutEffect(() => {
+    (async () => {
+      const { gsap } = await import('gsap')
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+      gsap.registerPlugin(ScrollTrigger)
+      gsap.fromTo('#metodologia .meth-card', { y: 80, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: .75, ease: 'power3.out', stagger: .12, immediateRender: false, scrollTrigger: { trigger: '#metodologia', start: TRIGGER_START, once: true } })
+      gsap.fromTo('#metodologia .step-num', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.7)', stagger: .1, scrollTrigger: { trigger: '#metodologia', start: TRIGGER_START, once: true } })
+    })()
+  }, [])
+  return (
           <section id="metodologia" className="relative bg-gradient-to-br from-[#897FD2]/10 via-[#897FD2]/8 to-[#897FD2]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
       {/* Parallax Background Elements */}
       <div className="absolute inset-0 opacity-10">
@@ -875,50 +911,50 @@ const Methodology = () => (
       </div>
     <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
       <Parallax translateY={[-10, 10]}>
-                       <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">Metodología</h2>
+                       <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Metodología</h2>
         <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Integramos IA a tu empresa en 3 pasos</p>
       </Parallax>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
-         <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
+         <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(124, 58, 237, 0.15), transparent 100%)"}}></div>
           <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="relative z-10">
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
-              <span className="text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">1</span>
+              <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">1</span>
             </div>
             <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Diagnóstico</h3>
               <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">Entendemos tus procesos e identificamos oportunidades de integración IA con un alto ROI</p>
           </div>
         </div>
-                 <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
+                 <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(124, 58, 237, 0.15), transparent 100%)"}}></div>
            <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
            <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="relative z-10">
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
-              <span className="text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">2</span>
+              <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">2</span>
             </div>
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Adaptación</h3>
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors.duration-300 group-hover:text-purple-100">Adaptación</h3>
                <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">Ajustamos nuestras soluciones a tus procesos y sistemas</p>
           </div>
         </div>
-         <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
+         <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(124, 58, 237, 0.15), transparent 100%)"}}></div>
           <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="relative z-10">
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
-              <span className="text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">3</span>
+              <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">3</span>
             </div>
             <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Implementación</h3>
               <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">Guiamos a tu equipo en la adopción del sistema hasta la fase de soporte posintegración</p>
           </div>
         </div>
-
+ 
         
       </div>
-      <div className="mt-16 sm:mt-16 md:mt-20 flex justify-center">
+      <div className="mt-16 sm:mt-16 md:mt-20 flex.justify-center">
         <a
           id="cta-metodologia-agendar-reunion"
           data-section="metodologia"
@@ -933,10 +969,11 @@ const Methodology = () => (
         </a>
       </div>
     </div>
-  </section>
-)
-
-const Solutions = () => {
+    </section>
+ )
+}
+ 
+ const Solutions = () => {
     const solutions = [
         { title: "Generación de Leads", description: "Agentes IA diseñados con psicología de ventas para calificar, clasificar y gestionar leads entrantes. Registro automático del prospecto en cada fase, visible en tu sistema de gestión de clientes.", icon: <DollarSign className="h-6 w-6 text-indigo-400"/>, featured: true },
         { title: "Atención al Cliente", description: "Agentes IA entrenados con la información de tu negocio para resolver consultas frecuentes, registrar interesados y ejecutar estrategias de remarketing", icon: <HeartHandshake className="h-6 w-6 text-indigo-400"/> },
@@ -944,27 +981,68 @@ const Solutions = () => {
         { title: "Encuestas", description: "Agentes IA de voz y texto para encuestamiento masivo con importación de data en tiempo real, detección de emociones y alertas procesables para intervención humana", icon: <MessageCircleQuestion className="h-6 w-6 text-indigo-400"/> },
         { title: "Automatización de Procesos", description: "Relevamos tus procesos clave, identificamos oportunidades de optimización y construimos innovación sobre tu operatividad actual.", icon: <BotMessageSquare className="h-6 w-6 text-indigo-400"/> },
     ]
-                    return (
-          <section id="soluciones" className="relative bg-gradient-to-br from-[#AA89FA]/10 via-[#AA89FA]/8 to-[#AA89FA]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
-            {/* Parallax Background Elements */}
-            <div className="absolute inset-0 opacity-10">
-              <Parallax translateY={[-100, 100]} speed={0} className="absolute top-32 right-20">
-                <div className="w-40 h-40 bg-[#89FAB7]/60 rounded-full blur-3xl animate-pulse"></div>
-              </Parallax>
-              <Parallax translateY={[80, -80]} speed={0} className="absolute bottom-32 left-20">
-                <div className="w-28 h-28 bg-[#A370FF]/60 rounded-full blur-2xl animate-pulse"></div>
-              </Parallax>
-            </div>
-             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 text-center">
+    
+    useLayoutEffect(() => {
+      (async () => {
+        const { gsap } = await import('gsap')
+        const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+        gsap.registerPlugin(ScrollTrigger)
+        // Streaming reveal for solution cards
+        gsap.set('.solution-card', { opacity: 0, y: 40, scale: 0.96 })
+        ScrollTrigger.batch('.solution-card', {
+          start: TRIGGER_START,
+          onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power3.out', stagger: { each: 0.08 } }),
+          onLeaveBack: batch => gsap.to(batch, { opacity: 0.6, y: 20, duration: 0.4, ease: 'power2.out' }),
+          once: false,
+        })
+        // Clip/glow remains for first entry
+        const cards = gsap.utils.toArray<HTMLElement>('.solution-card')
+        cards.forEach(card => {
+          gsap.fromTo(card, { clipPath: 'inset(0 100% 0 0)' }, {
+            clipPath: 'inset(0 0% 0 0)', duration: 0.7, ease: 'power2.out',
+            scrollTrigger: { trigger: card, start: TRIGGER_START, once: true }
+          })
+        })
+        // Tilt-on-mouse WOW
+        cards.forEach(card => {
+          const onMove = (e: MouseEvent) => {
+            const rect = card.getBoundingClientRect()
+            const cx = rect.left + rect.width / 2
+            const cy = rect.top + rect.height / 2
+            const dx = (e.clientX - cx) / rect.width
+            const dy = (e.clientY - cy) / rect.height
+            gsap.to(card, { rotationY: dx * -12, rotationX: dy * 12, transformPerspective: 900, transformOrigin: 'center', duration: 0.3, ease: 'power2.out' })
+          }
+          const onLeave = () => gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.45, ease: 'power3.out' })
+          card.addEventListener('mousemove', onMove)
+          card.addEventListener('mouseleave', onLeave)
+          ;(card as any)._tiltCleanup = () => { card.removeEventListener('mousemove', onMove); card.removeEventListener('mouseleave', onLeave) }
+        })
+        return () => { cards.forEach((c: any) => c?._tiltCleanup?.()) }
+      })()
+    }, [])
+
+    return (
+      <section id="soluciones" className="relative bg-gradient-to-br from-[#AA89FA]/10 via-[#AA89FA]/8 to-[#AA89FA]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
+        {/* Parallax Background Elements */}
+        <div className="absolute inset-0 opacity-10">
+          <Parallax translateY={[-100, 100]} speed={0} className="absolute top-32 right-20">
+            <div className="w-40 h-40 bg-[#89FAB7]/60 rounded-full blur-3xl animate-pulse"></div>
+          </Parallax>
+          <Parallax translateY={[80, -80]} speed={0} className="absolute bottom-32 left-20">
+            <div className="w-28 h-28 bg-[#A370FF]/60 rounded-full blur-2xl animate-pulse"></div>
+          </Parallax>
+        </div>
+         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 text-center">
                  <Parallax translateY={[-8, 8]}>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">Soluciones</h2>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Soluciones</h2>
                                         <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-4xl mx-auto leading-relaxed">Agentes y automatizaciones construidos con IA para escalar la eficiencia operativa</p>
                  </Parallax>
                  
                  {/* Grid unificado - 12 columnas con tamaños por popularidad */}
                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
                      {/* Generación de Leads - grande (col-span-8) */}
-                    <div className="md:col-span-8 group relative bg-gradient-to-br from-[#897FD2]/20 to-[#AA89FA]/10 border border-[#897FD2]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#897FD2]/30 hover:border-[#897FD2]/50 hover:shadow-2xl hover:shadow-[#897FD2]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-8 group relative bg-gradient-to-br from-[#897FD2]/20 to-[#AA89FA]/10 border border-[#897FD2]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#897FD2]/30 hover:border-[#897FD2]/50 hover:shadow-2xl hover:shadow-[#897FD2]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(137, 127, 210, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#897FD2]/20 to-[#897FD2]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#AA89FA]/20 to-[#AA89FA]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -978,7 +1056,7 @@ const Solutions = () => {
                     </div>
  
                      {/* Atención al Cliente - mediana (col-span-4) */}
-                    <div className="md:col-span-4 group relative bg-gradient-to-br from-[#FF89ED]/20 to-[#FF89ED]/10 border border-[#FF89ED]/30 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#FF89ED]/30 hover:border-[#FF89ED]/50 hover:shadow-2xl hover:shadow-[#FF89ED]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-4 group relative bg-gradient-to-br from-[#FF89ED]/20 to-[#FF89ED]/10 border border-[#FF89ED]/30 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#FF89ED]/30 hover:border-[#FF89ED]/50 hover:shadow-2xl hover:shadow-[#FF89ED]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(255, 137, 237, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#FF89ED]/20 to-[#FF89ED]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#FF89ED]/20 to-[#FF89ED]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -992,7 +1070,7 @@ const Solutions = () => {
                     </div>
  
                      {/* Automatización de Procesos - mediana (col-span-6) */}
-                    <div className="md:col-span-6 group relative bg-gradient-to-br from-[#6AB7FF]/20 to-[#6AB7FF]/10 border border-[#6AB7FF]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#6AB7FF]/30 hover:border-[#6AB7FF]/50 hover:shadow-2xl hover:shadow-[#6AB7FF]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-6 group relative bg-gradient-to-br from-[#6AB7FF]/20 to-[#6AB7FF]/10 border border-[#6AB7FF]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#6AB7FF]/30 hover:border-[#6AB7FF]/50 hover:shadow-2xl hover:shadow-[#6AB7FF]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(106, 183, 255, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#6AB7FF]/20 to-[#6AB7FF]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#6AB7FF]/20 to-[#6AB7FF]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1006,7 +1084,7 @@ const Solutions = () => {
                     </div>
  
                      {/* Cobranzas - pequeña (col-span-3) */}
-                    <div className="md:col-span-3 group relative bg-gradient-to-br from-[#89FAB7]/20 to-[#89FAB7]/10 border border-[#89FAB7]/30 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#89FAB7]/30 hover:border-[#89FAB7]/50 hover:shadow-2xl hover:shadow-[#89FAB7]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-3 group relative bg-gradient-to-br from-[#89FAB7]/20 to-[#89FAB7]/10 border border-[#89FAB7]/30 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#89FAB7]/30 hover:border-[#89FAB7]/50 hover:shadow-2xl hover:shadow-[#89FAB7]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(137, 250, 183, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#89FAB7]/20 to-[#89FAB7]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#89FAB7]/20 to-[#89FAB7]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1020,7 +1098,7 @@ const Solutions = () => {
                     </div>
  
                      {/* Encuestas - pequeña (col-span-3) */}
-                    <div className="md:col-span-3 group relative bg-gradient-to-br from-[#A370FF]/20 to-[#A370FF]/10 border border-[#A370FF]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#A370FF]/30 hover:border-[#A370FF]/50 hover:shadow-2xl hover:shadow-[#A370FF]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-3 group relative bg-gradient-to-br from-[#A370FF]/20 to-[#A370FF]/10 border border-[#A370FF]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#A370FF]/30 hover:border-[#A370FF]/50 hover:shadow-2xl hover:shadow-[#A370FF]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(163, 112, 255, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#A370FF]/20 to-[#A370FF]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#A370FF]/20 to-[#A370FF]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1127,6 +1205,16 @@ const Solutions = () => {
       finalOrder[idxServAfter] = temp2
     }
 
+    useLayoutEffect(() => {
+      (async () => {
+        const { gsap } = await import('gsap')
+        const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+        gsap.registerPlugin(ScrollTrigger)
+        gsap.fromTo('#ventajas .adv-card', { y: 70, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: .6, ease: 'power3.out', stagger: .1, immediateRender: false, scrollTrigger: { trigger: '#ventajas', start: TRIGGER_START, once: true } })
+        gsap.fromTo('#ventajas .adv-card svg', { rotate: -45, opacity: 0 }, { rotate: 0, opacity: 1, duration: .6, ease: 'back.out(1.7)', stagger: .08, scrollTrigger: { trigger: '#ventajas', start: TRIGGER_START, once: true } })
+      })()
+    }, [])
+
     return (
       <section id="ventajas" className="relative bg-gradient-to-br from-[#FF89ED]/10 via-[#FF89ED]/8 to-[#FF89ED]/12 py-12 sm:py-16 md:py-20 lg:py-24 xl:py-24 text-white overflow-hidden" style={{ scrollMarginTop: '100px' }}>
         {/* Parallax Background Elements */}
@@ -1139,11 +1227,11 @@ const Solutions = () => {
           </Parallax>
             </div>
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 sm:mb-6 leading-tight">Beneficios Clave</h2>
+                         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 sm:mb-6 leading-tight" data-split>Beneficios Clave</h2>
          <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Diferenciadores reales y medibles</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-x-8 sm:gap-y-14 md:gap-x-10 md:gap-y-16 text-center">
             {finalOrder.map(item => (
-              <div key={item.key} className="group cursor-pointer">
+              <div key={item.key} className="adv-card group cursor-pointer">
             <div className="mb-2 sm:mb-3 flex justify-center">
                   {item.icon}
             </div>
@@ -1223,6 +1311,21 @@ const AgentTypes = () => {
   }
 
   // Removed tabDescriptions as per request to hide descriptive blurbs under tabs
+
+  useLayoutEffect(() => {
+    (async () => {
+      const { gsap } = await import('gsap')
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+      gsap.registerPlugin(ScrollTrigger)
+      gsap.set('#agentes .agents-grid > *', { opacity: 0, y: 30 })
+      ScrollTrigger.batch('#agentes .agents-grid > *', {
+        start: TRIGGER_START,
+        onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: { each: 0.05 } }),
+        onLeaveBack: batch => gsap.to(batch, { opacity: 0.5, y: 15, duration: 0.3 }),
+        once: false,
+      })
+    })()
+  }, [])
 
   return (
     <section id="agentes" className="relative bg-gradient-to-br from-[#0A0A0A]/90 via-[#0A0A0A]/95 to-[#0A0A0A]/90 py-16 sm:py-20 lg:py-24 overflow-hidden">
@@ -1348,7 +1451,7 @@ const AgentTypes = () => {
                 className={`transition-all duration-500 ease-in-out ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 style={{ display: isActive ? 'block' : 'none' }}
               >
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6 agents-grid">
                   {/* Card Grande */}
                   <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm overflow-hidden transform-gpu transition-all duration-500 hover:scale-[1.02] hover:border-white/20 col-span-1 md:col-span-2 lg:col-span-3 lg:row-span-2">
                     <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-[#5E17EB]/20 to-[#5E17EB]/10 blur-3xl transition-all duration-700 group-hover:scale-150" />
@@ -1480,8 +1583,41 @@ const Results = () => {
             icon: <Target className="text-3xl text-white" />
         },
     ]
-                    return (
-                      <section id="resultados" className="relative bg-gradient-to-br from-[#A370FF]/10 via-[#A370FF]/8 to-[#A370FF]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
+
+    useLayoutEffect(() => {
+      (async () => {
+        const { gsap } = await import('gsap')
+        const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+        gsap.registerPlugin(ScrollTrigger)
+        // Streaming reveal for result cards
+        gsap.set('#resultados .result-card', { opacity: 0, y: 36, scale: 0.96 })
+        ScrollTrigger.batch('#resultados .result-card', {
+          start: TRIGGER_START,
+          onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'power3.out', stagger: { each: 0.08 } }),
+          onLeaveBack: batch => gsap.to(batch, { opacity: 0.6, y: 18, duration: 0.35, ease: 'power2.out' }),
+          once: false,
+        })
+        // Count-up numbers on first entry per card
+        const values = Array.from(document.querySelectorAll<HTMLSpanElement>('#resultados .result-value'))
+        values.forEach(node => {
+          const target = parseFloat(node.dataset.target || '0') || 0
+          const prefix = node.dataset.prefix || ''
+          const suffix = node.dataset.suffix || ''
+          const obj = { val: 0 }
+          gsap.to(obj, {
+            val: target,
+            duration: 1.3,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: node.closest('.result-card') || '#resultados', start: TRIGGER_START, once: true },
+            onUpdate: () => { node.textContent = `${prefix}${Math.round(obj.val)}${suffix}` },
+            onComplete: () => { gsap.fromTo(node, { scale: 1 }, { scale: 1.18, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }) }
+          })
+        })
+      })()
+    }, [])
+
+    return (
+      <section id="resultados" className="relative bg-gradient-to-br from-[#A370FF]/10 via-[#A370FF]/8 to-[#A370FF]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
             {/* Parallax Background Elements */}
             <div className="absolute inset-0 opacity-10">
               <Parallax translateY={[-120, 120]} speed={0} className="absolute top-24 left-24">
@@ -1492,26 +1628,35 @@ const Results = () => {
               </Parallax>
             </div>
                  <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                 <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">Métricas de Impacto</h2>
+                 <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Métricas de Impacto</h2>
                  <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Impacto medible en las métricas que definen tu negocio</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                    {results.map((r,i) => (
-                         <div key={i} className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-blue-400/20 rounded-xl p-4 sm:p-6 backdrop-blur-sm text-center overflow-hidden transition-all duration-500 ease-out hover:bg-white/10 hover:border-blue-400/40 hover:shadow-2xl hover:shadow-blue-500/20 hover:scale-105 transform-gpu">
-                            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(59, 130, 246, 0.15), transparent 100%)"}}></div>
-                            <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-blue-500/10 to-blue-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
-                            <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-blue-500/10 to-blue-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
-                            <div className="relative z-10">
-                                <div className="mb-4 flex justify-center">
-                                    <div className="inline-block bg-white/10 p-3 rounded-lg transition-all duration-300 group-hover:bg-white/20 group-hover:scale-110">
-                                        {r.icon}
+                    {results.map((r,i) => {
+                      const raw = r.value
+                      const isPercent = raw.endsWith('%')
+                      const isX = raw.startsWith('x')
+                      const target = parseFloat(raw.replace(/[^\d.]/g, '')) || 0
+                      const prefix = isX ? 'x' : ''
+                      const suffix = isPercent ? '%' : ''
+                      return (
+                              <div key={i} className="result-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-blue-400/20 rounded-xl p-4 sm:p-6 backdrop-blur-sm text-center overflow-hidden transition-all duration-500 ease-out hover:bg-white/10 hover:border-blue-400/40 hover:shadow-2xl hover:shadow-blue-500/20 hover:scale-105 transform-gpu">
+                                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(59, 130, 246, 0.15), transparent 100%)"}}></div>
+                                <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-blue-500/10 to-blue-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
+                                <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-blue-500/10 to-blue-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
+                                <div className="relative z-10">
+                                    <div className="mb-4 flex justify-center">
+                                        <div className="inline-block bg-white/10 p-3 rounded-lg transition-all duration-300 group-hover:bg-white/20 group-hover:scale-110">
+                                            {r.icon}
+                                        </div>
                                     </div>
+                                    <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-3 transition-colors duration-300 group-hover:text-blue-100">
+                                      <span className="result-value" data-target={target} data-prefix={prefix} data-suffix={suffix}>{raw}</span>
+                                    </p>
+                                    <p className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-white transition-colors duration-300 group-hover:text-blue-50">{r.label}</p>
+                                    <div className="text-gray-400 text-xs sm:text-sm md:text-base mt-1 sm:mt-2 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">{r.sublabel}</div>
                                 </div>
-                                <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-3 transition-colors duration-300 group-hover:text-blue-100">{r.value}</p>
-                                <p className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-white transition-colors duration-300 group-hover:text-blue-50">{r.label}</p>
-                                <div className="text-gray-400 text-xs sm:text-sm md:text-base mt-1 sm:mt-2 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">{r.sublabel}</div>
                             </div>
-                        </div>
-                    ))}
+                  )})}
                 </div>
 
             </div>
@@ -1570,7 +1715,24 @@ const IndustrySuccess = () => {
       subText: "Ecommerce Manager, Retail"
     }
   }
-      return (
+      useLayoutEffect(() => {
+    (async () => {
+      const { gsap } = await import('gsap');
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo('#exito h2', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: '#exito', start: TRIGGER_START, once: true } });
+      gsap.set('#exito .industry-button', { opacity: 0, y: 12 });
+      ScrollTrigger.batch('#exito .industry-button', { start: TRIGGER_START, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 0.35, stagger: { each: 0.04 } }) });
+    })();
+  }, []);
+  useEffect(() => {
+    (async () => {
+      const { gsap } = await import('gsap');
+      gsap.fromTo('#exito .industry-panel.is-active .group', { y: 20, opacity: 0, rotateX: -6 }, { y: 0, opacity: 1, rotateX: 0, duration: 0.5, ease: 'power3.out' });
+    })();
+  }, [activeTab]);
+
+  return (
       <section id="exito" className="relative bg-gradient-to-br from-[#6AB7FF]/10 via-[#6AB7FF]/8 to-[#6AB7FF]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
         {/* Parallax Background Elements */}
         <div className="absolute inset-0 opacity-10">
@@ -1582,8 +1744,8 @@ const IndustrySuccess = () => {
           </Parallax>
         </div>
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight">Más Información</h2>
-        <div className="flex justify-center mb-6 sm:mb-8 px-4">
+                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight" data-split>Más Información</h2>
+        <div className="flex justify-center mb-6 sm:mb-8 px-4 industry-tabs">
           <div className="flex flex-wrap justify-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 p-2 rounded-2xl shadow-2xl shadow-black/20">
             {tabs.map(tab => (
               <button 
@@ -1607,13 +1769,13 @@ const IndustrySuccess = () => {
             
             return (
               <div
-                key={tab}
-                className={`absolute w-full max-w-3xl transition-all duration-500 ease-in-out ${
-                  isActive 
-                    ? 'opacity-100 z-10' 
-                    : 'opacity-0 z-0'
-                }`}
-              >
+                  key={tab}
+                  className={`industry-panel absolute w-full max-w-3xl transition-all duration-500 ease-in-out ${
+                    isActive 
+                      ? 'is-active opacity-100 z-10' 
+                      : 'opacity-0 z-0'
+                  }`}
+                >
                 <div className="group relative bg-gradient-to-r from-purple-600/50 to-indigo-600/50 border border-white/10 backdrop-blur-sm p-6 sm:p-8 rounded-xl transition-transform duration-300 ease-out transform-gpu hover:scale-[1.02]">
                   <div className="flex items-start gap-4 sm:gap-6">
                     <div className="inline-flex items-center justify-center bg-white/10 p-3 sm:p-4 rounded-lg">
@@ -1642,6 +1804,14 @@ const IndustrySuccess = () => {
 }
 
 const ConsultoriaSection = () => {
+  useLayoutEffect(() => {
+    (async () => {
+      const { gsap } = await import('gsap')
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+      gsap.registerPlugin(ScrollTrigger)
+      gsap.fromTo('#consultoria .consult-card', { y: 80, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: .7, ease: 'power3.out', stagger: .11, immediateRender: false, scrollTrigger: { trigger: '#consultoria', start: TRIGGER_START, once: true } })
+    })()
+  }, [])
   return (
     <section id="consultoria" className="relative bg-gradient-to-br from-[#0A0A0A]/90 via-[#0A0A0A]/95 to-[#0A0A0A]/90 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
       <div className="absolute inset-0 opacity-10">
@@ -1665,7 +1835,7 @@ const ConsultoriaSection = () => {
         <div className="pt-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Card: Consultoría Estratégica */}
-            <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-2">
+            <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-2">
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
               <div className="relative z-10">
                 <div className="mb-6 inline-block bg-white/10 p-4 rounded-xl transition-all duration-300 group-hover:bg-white/20 group-hover:scale-110">
@@ -1706,7 +1876,7 @@ const ConsultoriaSection = () => {
             </div>
 
             {/* Card: Demo Personalizada */}
-            <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-1">
+            <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-1">
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-blue-500/10 to-blue-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
               <div className="relative z-10">
                 <div className="mb-6 inline-block bg-white/10 p-4 rounded-xl transition-all duration-300 group-hover:bg-white/20 group-hover:scale-110">
@@ -1749,7 +1919,7 @@ const ConsultoriaSection = () => {
             </div>
 
             {/* Card: Soporte Técnico */}
-            <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-3">
+            <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-3">
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-green-500/10 to-green-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
               <div className="relative z-10">
                 <div className="mb-6 inline-block bg-white/10 p-4 rounded-xl transition-all duration-300 group-hover:bg-white/20 group-hover:scale-110">
@@ -1872,6 +2042,23 @@ const CTAForm = () => {
          }
      }
 
+     useLayoutEffect(() => {
+       (async () => {
+         const { gsap } = await import('gsap')
+         const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+         gsap.registerPlugin(ScrollTrigger)
+         // Container reveal
+         gsap.fromTo('#contacto .group', { y: 60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '#contacto', start: TRIGGER_START, once: true } })
+         // Fields stagger
+         gsap.set('#contacto input, #contacto textarea, #contacto button[type="submit"]', { opacity: 0, y: 20 })
+         ScrollTrigger.batch('#contacto input, #contacto textarea, #contacto button[type="submit"]', {
+           start: TRIGGER_START,
+           onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: { each: 0.05 } }),
+           once: true,
+         })
+       })()
+     }, [])
+
                 return (
           <section id="contacto" className="hidden relative bg-gradient-to-br from-[#9CA3AF]/10 via-[#9CA3AF]/8 to-[#9CA3AF]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
             {/* Parallax Background Elements */}
@@ -1889,14 +2076,14 @@ const CTAForm = () => {
                      <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl"></div>
                      <div className="relative z-10">
                          <div className="text-center mb-6 sm:mb-8 md:mb-12">
-                             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6 leading-tight">Escala tu Negocio con Nosotros</h2>
+                             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Escala tu Negocio con Nosotros</h2>
                              <p className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto">Recibe una llamada para implementar IA funcional adaptada a tu empresa</p>
                          </div>
                          
                          {isSubmitted ? (
                              <div className="text-center py-12">
                                  <div className="mb-6">
-                                     <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                     <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 success-pulse">
                                          <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                                          </svg>
@@ -2076,6 +2263,8 @@ const CTAForm = () => {
 
 
 
+
+
 export default function LandingPage() {
   return (
     <Suspense fallback={<div className="bg-black min-h-screen flex items-center justify-center"><div className="text-white">Cargando...</div></div>}>
@@ -2115,6 +2304,11 @@ function LandingPageContent() {
     return () => clearTimeout(timer)
   }, [searchParams])
   
+  // Cool text animations (split per character)
+  useLayoutEffect(() => {
+    return; // text animations disabled
+  }, []);
+
   return (
       <div className="bg-black">
         <main>
@@ -2131,3 +2325,5 @@ function LandingPageContent() {
       </div>
   )
 }
+
+
