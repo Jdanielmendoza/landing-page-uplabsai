@@ -61,6 +61,40 @@ const QUESTIONS: Question[] = [
   { id: 8, title: '¿Qué sistema de CRM utiliza actualmente tu empresa (si aplica)?', required: true, type: 'input', placeholder: 'Ej: HubSpot, SAP, Salesforce, Middleware...' },
 ]
 
+const WEBHOOK_URL = 'https://uplabsain8n.com/webhook/b097daa8-f42c-4bf0-88de-3537f3f05062'
+
+function buildReadableAnswers(storageKey: string) {
+  try {
+    const raw = localStorage.getItem(storageKey)
+    if (!raw) return null
+    const saved: Record<number, { text?: string; radio?: string; checks?: Record<string, boolean> }> = JSON.parse(raw)
+    const readable: Record<string, string> = {}
+    for (const q of QUESTIONS) {
+      const entry = saved[q.id] || {}
+      let answer = ''
+      if (q.type === 'input') {
+        answer = (entry.text || '').trim()
+      } else if (q.type === 'radio') {
+        const val = entry.radio || ''
+        const label = q.options?.find(o => o.value === val)?.label
+        answer = label || val
+      } else if (q.type === 'checkbox') {
+        const checks = entry.checks || {}
+        const selected = (q.options || [])
+          .filter(o => checks[o.value])
+          .map(o => o.label)
+        const other = (entry.text || '').trim()
+        if (other) selected.push(`Otro: ${other}`)
+        answer = selected.join(', ')
+      }
+      readable[`${q.id}. ${q.title}`] = answer || '(sin respuesta)'
+    }
+    return readable
+  } catch {
+    return null
+  }
+}
+
 const FunnelFormPage = () => {
   const params = useParams() as { id?: string | string[] }
   const router = useRouter()
@@ -97,7 +131,7 @@ const FunnelFormPage = () => {
     } catch {}
   }
 
-  const validateAndContinue = () => {
+  const validateAndContinue = async () => {
     if (question.required) {
       if (question.type === 'input' && !textValue.trim()) return setError('Este campo es requerido')
       if (question.type === 'radio' && !radioValue) return setError('Selecciona una opción')
@@ -111,7 +145,39 @@ const FunnelFormPage = () => {
     persist({ text: textValue, radio: radioValue, checks })
     const next = step + 1
     if (next <= TOTAL_STEPS) router.push(`/meeeting/form/${next}`)
-    else router.push('/consulting/calendar')
+    else {
+      try {
+        const funnelReadable = buildReadableAnswers('funnel_form_v1')
+        const meetingReadable = buildReadableAnswers('meeting_form_v1')
+        const funnelRaw = localStorage.getItem('funnel_form_v1')
+        const meetingRaw = localStorage.getItem('meeting_form_v1')
+        const payload = {
+          source: 'uplabsai-landing',
+          event: 'form_complete',
+          stage: 'funnel',
+          timestamp: new Date().toISOString(),
+          url: typeof window !== 'undefined' ? window.location.href : '',
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
+          funnelAnswersReadable: funnelReadable,
+          meetingAnswersReadable: meetingReadable,
+          funnelAnswersRaw: funnelRaw ? JSON.parse(funnelRaw) : null,
+          meetingAnswersRaw: meetingRaw ? JSON.parse(meetingRaw) : null,
+        }
+        const controller = new AbortController()
+        const timeoutId = setTimeout(() => controller.abort(), 3000)
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true,
+          signal: controller.signal,
+          mode: 'cors',
+        })
+        clearTimeout(timeoutId)
+      } catch {}
+      router.push('/consulting/calendar')
+    }
   }
 
   const goBack = () => {

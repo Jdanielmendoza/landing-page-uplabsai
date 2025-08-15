@@ -2,39 +2,67 @@
 
 import React from 'react'
 import { Parallax } from 'react-scroll-parallax'
+import Cal, { getCalApi } from '@calcom/embed-react'
+import { useRouter } from 'next/navigation'
+
+// Human-friendly mapping of questions and option labels
+const QUESTIONS_META: Array<{
+  id: number
+  title: string
+  type: 'input' | 'radio' | 'checkbox'
+  options?: Record<string, string>
+}> = [
+  { id: 1, title: 'Nombre y empresa', type: 'input' },
+  { id: 2, title: 'Número de empleados', type: 'radio', options: { '1-5': '1–5', '6-20': '6–20', '21-50': '21–50', '50+': 'Más de 50' } },
+  { id: 3, title: 'Facturación mensual aproximada', type: 'radio', options: { '<10k': 'Menos de $10,000', '10-50k': '$10,000 – $50,000', '50-150k': '$50,000 – $150,000', '>150k': 'Más de $150,000' } },
+  { id: 4, title: 'Cargo en la empresa', type: 'radio', options: { ceo: 'Fundador / CEO', director: 'Gerente / Director', marketing: 'Encargado de Marketing / Comercial', otro: 'Otro' } },
+  { id: 5, title: 'Procesos a automatizar con IA', type: 'checkbox', options: { atencion: 'Atención al cliente', leads: 'Generación de Leads', ventas360: 'Ventas 360', encuestas: 'Encuestas de satisfacción (NPS/CSAT)', cobranza: 'Cobranza o seguimiento de pagos' } },
+  { id: 6, title: '¿Usa IA/Automatización actualmente?', type: 'radio', options: { si: 'Sí', no: 'No', proceso: 'Estamos en proceso' } },
+  { id: 7, title: '¿Puede invertir desde $3,000 USD?', type: 'radio', options: { si: 'Sí, inmediatamente', no: 'No en este momento' } },
+  { id: 8, title: 'CRM actual (si aplica)', type: 'input' },
+]
+
+function buildReadableAnswers(storageKey: string) {
+  try {
+    const raw = localStorage.getItem(storageKey)
+    if (!raw) return null
+    const saved: Record<number, { text?: string; radio?: string; checks?: Record<string, boolean> }> = JSON.parse(raw)
+    const readable: Record<string, string> = {}
+    for (const meta of QUESTIONS_META) {
+      const entry = saved[meta.id] || {}
+      let answer = ''
+      if (meta.type === 'input') {
+        answer = (entry.text || '').trim()
+      } else if (meta.type === 'radio') {
+        const val = entry.radio || ''
+        answer = (meta.options && meta.options[val]) || val
+      } else if (meta.type === 'checkbox') {
+        const checks = entry.checks || {}
+        const selected = Object.entries(checks)
+          .filter(([, v]) => Boolean(v))
+          .map(([k]) => (meta.options && meta.options[k]) || k)
+        const other = (entry.text || '').trim()
+        if (other) selected.push(`Otro: ${other}`)
+        answer = selected.join(', ')
+      }
+      readable[`${meta.id}. ${meta.title}`] = answer || '(sin respuesta)'
+    }
+    return readable
+  } catch {
+    return null
+  }
+}
+
+const WEBHOOK_URL = 'https://uplabsain8n.com/webhook/b097daa8-f42c-4bf0-88de-3537f3f05062'
 
 const CalendarPage = () => {
+  useRouter() // kept in case of future navigation needs
+
   React.useEffect(() => {
-    const link = document.createElement('link')
-    link.rel = 'stylesheet'
-    link.href = 'https://app.cal.com/embed/embed.css'
-    document.head.appendChild(link)
-
-    ;(async () => {
-      try {
-        const script = document.createElement('script')
-        script.src = 'https://app.cal.com/embed/embed.js'
-        script.async = true
-        script.onload = () => {
-          // @ts-ignore
-          if (window.Cal) {
-            // @ts-ignore
-            window.Cal('ui', { theme: 'dark' })
-            // @ts-ignore
-            window.Cal('inline', {
-              elementOrSelector: '#cal-inline',
-              calLink: 'your-org/discovery-call',
-              config: { layout: 'month_view', theme: 'dark', hideEventTypeDetails: true },
-            })
-          }
-        }
-        document.body.appendChild(script)
-      } catch {}
+    ; (async function () {
+      const cal = await getCalApi({ namespace: 'discovery-call-es' })
+      cal('ui', { theme: 'dark', hideEventTypeDetails: true, layout: 'month_view' })
     })()
-
-    return () => {
-      document.head.removeChild(link)
-    }
   }, [])
 
   return (
@@ -46,7 +74,7 @@ const CalendarPage = () => {
               <div className="w-40 h-40 bg-[#7423FF]/40 rounded-full blur-3xl animate-pulse" />
             </Parallax>
             <Parallax translateY={[80, -80]} speed={0} className="absolute bottom-24 right-24">
-              <div className="w-32 h-32 bg-[#6AB7FF]/40 rounded-full blur-2xl animate-pulse" />
+              <div className="w-32 h-32 bg-\[#6AB7FF\]/40 rounded-full blur-2xl animate-pulse" />
             </Parallax>
           </div>
 
@@ -54,21 +82,14 @@ const CalendarPage = () => {
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
               <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Selecciona fecha y hora</span>
             </h1>
-            <p className="text-gray-400 mt-3">Agenda tu Discovery Call (35m) por Google Meet. Zona horaria detectada automáticamente.</p>
+            <p className="text-gray-400 mt-3">Agenda tu Discovery Call (45m) por Google Meet. Zona horaria detectada automáticamente.</p>
 
-            <div className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md p-2 sm:p-4">
-              <div id="cal-inline" style={{ minWidth: '320px', height: '720px' }} />
-            </div>
-
-            <div className="mt-8 flex justify-center">
-              <a
-                id="cta-calendar-finish"
-                data-section="calendar"
-                href="/home"
-                className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-2xl bg-gradient-to-r from-[#5E17EB] to-[#7423FF] hover:from-[#5E17EB]/90 hover:to-[#7423FF]/90 transition-all hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-[1.02]"
-              >
-                <span className="text-sm font-medium">Finalizar</span>
-              </a>
+            <div className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md p-2 sm:p-4 w-full" style={{ height: '70vh', minHeight: 560 }}>
+              <Cal namespace="discovery-call-es"
+                calLink="uplabs-ai/discovery-call-es"
+                style={{ width: "100%", height: "100%", overflow: "scroll" }}
+                config={{ "layout": "month_view" }}
+              />
             </div>
           </div>
         </section>
