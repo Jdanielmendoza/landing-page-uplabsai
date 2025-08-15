@@ -49,7 +49,7 @@ const Header = () => {
                 className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10 flex items-center gap-2"
               >
                 <Lightbulb size={16} />
-                Soluciones
+                Solutions
               </button>
               <div className="h-4 w-0.5 bg-gradient-to-b from-[#5E17EB] via-white/50 to-[#7423FF]"></div>
               <button
@@ -57,7 +57,7 @@ const Header = () => {
                 className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10 flex items-center gap-2"
               >
                 <Star size={16} />
-                Más Información
+                More Information
               </button>
               <div className="h-4 w-0.5 bg-gradient-to-b from-[#5E17EB] via-white/50 to-[#7423FF]"></div>
               <Link
@@ -65,7 +65,7 @@ const Header = () => {
                 className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 flex items-center gap-2"
               >
                 <Calendar size={16} />
-                Agendar Reunión
+                Schedule Meeting
               </Link>
             </nav>
           </div>
@@ -89,21 +89,21 @@ const Header = () => {
                   className="px-4 py-3 text-left text-white hover:bg-white/10 rounded-xl transition-colors flex items-center gap-3"
                 >
                   <Lightbulb size={18} />
-                  Soluciones
+                  Solutions
                 </button>
                 <button
                   onClick={() => scrollToSection('exito')}
                   className="px-4 py-3 text-left text-white hover:bg-white/10 rounded-xl transition-colors flex items-center gap-3"
                 >
                   <Star size={18} />
-                  Más Información
+                  More Information
                 </button>
                 <Link
                   href="/consulting"
                   className="px-4 py-3 text-left text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 rounded-xl transition-all duration-300 hover:scale-105 transform-gpu flex items-center gap-3"
                 >
                   <Calendar size={18} />
-                  Agendar Reunión
+                  Schedule Meeting
                 </Link>
               </nav>
             </div>

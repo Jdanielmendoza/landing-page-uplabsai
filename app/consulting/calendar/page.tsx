@@ -13,14 +13,14 @@ const QUESTIONS_META: Array<{
   type: 'input' | 'radio' | 'checkbox'
   options?: Record<string, string>
 }> = [
-  { id: 1, title: 'Nombre y empresa', type: 'input' },
-  { id: 2, title: 'Número de empleados', type: 'radio', options: { '1-5': '1–5', '6-20': '6–20', '21-50': '21–50', '50+': 'Más de 50' } },
-  { id: 3, title: 'Facturación mensual aproximada', type: 'radio', options: { '<10k': 'Menos de $10,000', '10-50k': '$10,000 – $50,000', '50-150k': '$50,000 – $150,000', '>150k': 'Más de $150,000' } },
-  { id: 4, title: 'Cargo en la empresa', type: 'radio', options: { ceo: 'Fundador / CEO', director: 'Gerente / Director', marketing: 'Encargado de Marketing / Comercial', otro: 'Otro' } },
-  { id: 5, title: 'Procesos a automatizar con IA', type: 'checkbox', options: { atencion: 'Atención al cliente', leads: 'Generación de Leads', ventas360: 'Ventas 360', encuestas: 'Encuestas de satisfacción (NPS/CSAT)', cobranza: 'Cobranza o seguimiento de pagos' } },
-  { id: 6, title: '¿Usa IA/Automatización actualmente?', type: 'radio', options: { si: 'Sí', no: 'No', proceso: 'Estamos en proceso' } },
-  { id: 7, title: '¿Puede invertir desde $3,000 USD?', type: 'radio', options: { si: 'Sí, inmediatamente', no: 'No en este momento' } },
-  { id: 8, title: 'CRM actual (si aplica)', type: 'input' },
+  { id: 1, title: 'Name and company', type: 'input' },
+  { id: 2, title: 'Number of employees', type: 'radio', options: { '1-5': '1–5', '6-20': '6–20', '21-50': '21–50', '50+': 'More than 50' } },
+  { id: 3, title: 'Approximate monthly revenue', type: 'radio', options: { '<10k': 'Less than $10,000', '10-50k': '$10,000 – $50,000', '50-150k': '$50,000 – $150,000', '>150k': 'More than $150,000' } },
+  { id: 4, title: 'Position in the company', type: 'radio', options: { ceo: 'Founder / CEO', director: 'Manager / Director', marketing: 'Marketing / Sales Manager', otro: 'Other' } },
+  { id: 5, title: 'Processes to automate with AI', type: 'checkbox', options: { atencion: 'Customer Service', leads: 'Lead Generation', ventas360: 'Sales 360', encuestas: 'Satisfaction Surveys (NPS/CSAT)', cobranza: 'Collections or payment follow-up' } },
+  { id: 6, title: 'Currently uses AI/Automation?', type: 'radio', options: { si: 'Yes', no: 'No', proceso: 'We are in the process' } },
+  { id: 7, title: 'Can invest from $3,000 USD?', type: 'radio', options: { si: 'Yes, immediately', no: 'Not at this time' } },
+  { id: 8, title: 'Current CRM (if applicable)', type: 'input' },
 ]
 
 function buildReadableAnswers(storageKey: string) {
@@ -43,10 +43,10 @@ function buildReadableAnswers(storageKey: string) {
           .filter(([, v]) => Boolean(v))
           .map(([k]) => (meta.options && meta.options[k]) || k)
         const other = (entry.text || '').trim()
-        if (other) selected.push(`Otro: ${other}`)
+        if (other) selected.push(`Other: ${other}`)
         answer = selected.join(', ')
       }
-      readable[`${meta.id}. ${meta.title}`] = answer || '(sin respuesta)'
+      readable[`${meta.id}. ${meta.title}`] = answer || '(no answer)'
     }
     return readable
   } catch {
@@ -87,9 +87,9 @@ const CalendarPage = () => {
 
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
-              <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Selecciona fecha y hora</span>
+              <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Select date and time</span>
             </h1>
-            <p className="text-gray-400 mt-3">Agenda tu Discovery Call (45m) por Google Meet. Zona horaria detectada automáticamente.</p>
+            <p className="text-gray-400 mt-3">Schedule your Discovery Call (45m) via Google Meet. Time zone automatically detected.</p>
 
             <div className="calendar-shell mt-10 sm:mt-12 md:mt-14 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md p-2 sm:p-4 w-full" style={{ height: '70vh', minHeight: 560 }}>
               <Cal namespace="discovery-call-es"

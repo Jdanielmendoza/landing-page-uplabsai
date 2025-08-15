@@ -24,13 +24,13 @@ const Footer: React.FC = () => {
             </div>
             
             <p className="text-gray-300 mb-8 max-w-lg leading-relaxed">
-              Automatizamos procesos de generación de leads, atención al cliente y optimización operativa mediante agentes de voz y texto impulsados por IA.
+              We automate lead generation, customer service, and operational optimization processes through AI-powered voice and text agents.
             </p>
           </div>
 
           {/* Columna de Contacto */}
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-            <h3 className="text-white font-semibold mb-6">Contacto</h3>
+            <h3 className="text-white font-semibold mb-6">Contact</h3>
             
             <div className="space-y-4">
               <div className="flex items-center gap-3 p-3 bg-white/5 rounded-xl">
@@ -44,8 +44,8 @@ const Footer: React.FC = () => {
               <div className="flex items-center gap-3 p-3 bg-white/5 rounded-xl">
                 <MapPin className="w-5 h-5 text-green-400" />
                 <div>
-                  <div className="text-white text-sm font-medium">Oficina</div>
-                  <div className="text-gray-400 text-sm">Nueva York, EE. UU.</div>
+                  <div className="text-white text-sm font-medium">Office</div>
+                  <div className="text-gray-400 text-sm">New York, USA</div>
                 </div>
               </div>
             </div>
@@ -94,7 +94,7 @@ const Footer: React.FC = () => {
 
         <div className="border-t border-white/10 mt-12 pt-8 text-center">
           <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} UPLABS AI. Todos los derechos reservados.
+            © {new Date().getFullYear()} UPLABS AI. All rights reserved.
           </p>
         </div>
       </div>

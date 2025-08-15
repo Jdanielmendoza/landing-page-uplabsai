@@ -24,42 +24,42 @@ type Question = {
 const TOTAL_STEPS = 8
 
 const QUESTIONS: Question[] = [
-  { id: 1, title: '¿Cuál es tu nombre y el de tu empresa?', required: true, type: 'input', placeholder: 'Nombre de Empresa' },
-  { id: 2, title: '¿Cuántos empleados tiene tu empresa actualmente?', required: true, type: 'radio', options: [
+  { id: 1, title: 'What is your name and your company name?', required: true, type: 'input', placeholder: 'Company Name' },
+  { id: 2, title: 'How many employees does your company currently have?', required: true, type: 'radio', options: [
     { value: '1-5', label: '1–5' },
     { value: '6-20', label: '6–20' },
     { value: '21-50', label: '21–50' },
-    { value: '50+', label: 'Más de 50' },
+    { value: '50+', label: 'More than 50' },
   ]},
-  { id: 3, title: '¿Cuál es tu facturación mensual aproximada?', required: true, type: 'radio', options: [
-    { value: '<10k', label: 'Menos de $10,000' },
+  { id: 3, title: 'What is your approximate monthly revenue?', required: true, type: 'radio', options: [
+    { value: '<10k', label: 'Less than $10,000' },
     { value: '10-50k', label: '$10,000 – $50,000' },
     { value: '50-150k', label: '$50,000 – $150,000' },
-    { value: '>150k', label: 'Más de $150,000' },
+    { value: '>150k', label: 'More than $150,000' },
   ]},
-  { id: 4, title: '¿Cuál es tu cargo en la empresa?', required: true, type: 'radio', options: [
-    { value: 'ceo', label: 'Fundador / CEO' },
-    { value: 'director', label: 'Gerente / Director' },
-    { value: 'marketing', label: 'Encargado de Marketing / Comercial' },
-    { value: 'otro', label: 'Otro' },
+  { id: 4, title: 'What is your position in the company?', required: true, type: 'radio', options: [
+    { value: 'ceo', label: 'Founder / CEO' },
+    { value: 'director', label: 'Manager / Director' },
+    { value: 'marketing', label: 'Marketing / Sales Manager' },
+    { value: 'otro', label: 'Other' },
   ]},
-  { id: 5, title: '¿Qué tipo de procesos te gustaría automatizar con IA?', required: true, type: 'checkbox', options: [
-    { value: 'atencion', label: 'Atención al cliente' },
-    { value: 'leads', label: 'Generación de Leads' },
-    { value: 'ventas360', label: 'Ventas 360' },
-    { value: 'encuestas', label: 'Encuestas de satisfacción (NPS/CSAT)' },
-    { value: 'cobranza', label: 'Cobranza o seguimiento de pagos' },
+  { id: 5, title: 'What type of processes would you like to automate with AI?', required: true, type: 'checkbox', options: [
+    { value: 'atencion', label: 'Customer Service' },
+    { value: 'leads', label: 'Lead Generation' },
+    { value: 'ventas360', label: 'Sales 360' },
+    { value: 'encuestas', label: 'Satisfaction Surveys (NPS/CSAT)' },
+    { value: 'cobranza', label: 'Collections or payment follow-up' },
   ], allowOther: true },
-  { id: 6, title: '¿Tu empresa ya usa algún sistema de Inteligencia Artificial o Automatización?', required: true, type: 'radio', options: [
-    { value: 'si', label: 'Sí' },
+  { id: 6, title: 'Does your company already use any Artificial Intelligence or Automation system?', required: true, type: 'radio', options: [
+    { value: 'si', label: 'Yes' },
     { value: 'no', label: 'No' },
-    { value: 'proceso', label: 'Estamos en proceso' },
+    { value: 'proceso', label: 'We are in the process' },
   ]},
-  { id: 7, title: '¿Está dentro de tus posibilidades invertir desde $3,000 USD en una solución de automatización con IA?', required: true, type: 'radio', options: [
-    { value: 'si', label: 'Sí, inmediatamente' },
-    { value: 'no', label: 'No en este momento' },
+  { id: 7, title: 'Is it within your possibilities to invest from $3,000 USD in an AI automation solution?', required: true, type: 'radio', options: [
+    { value: 'si', label: 'Yes, immediately' },
+    { value: 'no', label: 'Not at this time' },
   ]},
-  { id: 8, title: '¿Qué sistema de CRM utiliza actualmente tu empresa (si aplica)?', required: true, type: 'input', placeholder: 'Ej: HubSpot, SAP, Salesforce, Middleware...' },
+  { id: 8, title: 'What CRM system does your company currently use (if applicable)?', required: true, type: 'input', placeholder: 'Ex: HubSpot, SAP, Salesforce, Middleware...' },
 ]
 
 const WEBHOOK_URL = 'https://uplabsain8n.com/webhook/b097daa8-f42c-4bf0-88de-3537f3f05062'
@@ -85,10 +85,10 @@ function buildReadableAnswers(storageKey: string) {
           .filter(o => checks[o.value])
           .map(o => o.label)
         const other = (entry.text || '').trim()
-        if (other) selected.push(`Otro: ${other}`)
+        if (other) selected.push(`Other: ${other}`)
         answer = selected.join(', ')
       }
-      readable[`${q.id}. ${q.title}`] = answer || '(sin respuesta)'
+      readable[`${q.id}. ${q.title}`] = answer || '(no answer)'
     }
     return readable
   } catch {
@@ -164,11 +164,11 @@ const FunnelFormPage = () => {
 
   const validateAndContinue = async () => {
     if (question.required) {
-      if (question.type === 'input' && !textValue.trim()) return setError('Este campo es requerido')
-      if (question.type === 'radio' && !radioValue) return setError('Selecciona una opción')
+      if (question.type === 'input' && !textValue.trim()) return setError('This field is required')
+      if (question.type === 'radio' && !radioValue) return setError('Select an option')
       if (question.type === 'checkbox') {
         const anyChecked = Object.values(checks).some(Boolean)
-        if (!anyChecked && !textValue.trim()) return setError('Selecciona al menos una opción')
+        if (!anyChecked && !textValue.trim()) return setError('Select at least one option')
       }
     }
     setError('')
@@ -237,20 +237,20 @@ const FunnelFormPage = () => {
           <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
             {/* Progress */}
             <div className="mb-6">
-              <div className="text-xs text-gray-400">Pregunta {question.id} de {TOTAL_STEPS}</div>
+              <div className="text-xs text-gray-400">Question {question.id} of {TOTAL_STEPS}</div>
               <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
                 <div ref={progressFillRef} id="progress-fill" className="h-full bg-gradient-to-r from-[#5E17EB] to-[#7423FF]" style={{ width: 0 }} />
               </div>
             </div>
             <h2 className="mt-12 sm:mt-16 md:mt-20 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
-              <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Agendar Reunión</span>
+              <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Schedule Meeting</span>
             </h2>
 
             <div ref={contentRef} className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border bg-[#05000E]/90 border-[#1A1A1C] p-6 sm:p-8 backdrop-blur-md shadow-2xl/20">
               <div className="flex items-center justify-between mb-4 sm:mb-6">
                 <button
                   onClick={goBack}
-                  aria-label="Volver"
+                  aria-label="Back"
                   className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-gray-200"
                 >
                   <ArrowLeft className="w-5 h-5" />
@@ -300,7 +300,7 @@ const FunnelFormPage = () => {
                       <Input
                         value={textValue}
                         onChange={(e) => { setTextValue(e.target.value); persist({ text: e.target.value }) }}
-                        placeholder="Otro (especificar)"
+                        placeholder="Other (specify)"
                         className="h-11 bg-[#1A1A1C] border-[#374151] text-white placeholder:text-gray-400 focus:border-[#5E17EB] focus:ring-1 focus:ring-[#5E17EB] mt-1"
                       />
                     )}
@@ -316,7 +316,7 @@ const FunnelFormPage = () => {
                   onClick={validateAndContinue}
                   className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-2xl bg-gradient-to-r from-[#5E17EB] to-[#7423FF] hover:from-[#5E17EB]/90 hover:to-[#7423FF]/90 transition-all w-full sm:w-auto"
                 >
-                  <span className="text-sm font-medium">Continuar</span>
+                  <span className="text-sm font-medium">Continue</span>
                 </button>
               </div>
             </div>

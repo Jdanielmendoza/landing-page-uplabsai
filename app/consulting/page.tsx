@@ -65,7 +65,7 @@ const Header = () => {
     }`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 md:py-4 flex justify-between items-center">
         <div className="flex items-center">
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:opacity-80 transition-opacity duration-200 touch-manipulation p-1" aria-label="Ir al inicio">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:opacity-80 transition-opacity duration-200 touch-manipulation p-1" aria-label="Go to top">
             <img src="/logo-uplabs-svg.svg" alt="UPLABS AI" className="h-5 sm:h-6 md:h-8" />
           </button>
         </div>
@@ -74,67 +74,67 @@ const Header = () => {
         <div className="hidden lg:flex items-center space-x-4">
           <nav className="flex items-center space-x-2 bg-white/5 backdrop-blur-md border border-white/10 p-2 rounded-2xl shadow-2xl shadow-black/20">
             <div className="relative flex items-center" onMouseLeave={() => setOpenSol(false)}>
-              <button onClick={() => scrollToSection('soluciones')} className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10">Soluciones</button>
-              <button aria-label="Abrir Soluciones" className="px-2 py-2 rounded-xl transition-colors text-gray-300 hover:text-white hover:bg-white/10" type="button" onMouseEnter={() => { setOpenSol(true); setOpenRec(false); setOpenEmp(false) }}>
+              <button onClick={() => scrollToSection('soluciones')} className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10">Solutions</button>
+              <button aria-label="Open Solutions" className="px-2 py-2 rounded-xl transition-colors text-gray-300 hover:text-white hover:bg-white/10" type="button" onMouseEnter={() => { setOpenSol(true); setOpenRec(false); setOpenEmp(false) }}>
                 <ChevronDown className="h-4 w-4 opacity-70" />
               </button>
               {/* Mega menú */}
               <div onMouseEnter={() => setOpenSol(true)} onMouseLeave={() => setOpenSol(false)} className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[min(100vw,1100px)] bg-black/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl transition-all duration-300 ease-out transform origin-top ${openSol ? 'opacity-100 visible scale-100' : 'opacity-0 invisible -translate-y-1 scale-95'}`}>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
                   <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">SOLUCIONES</div>
+                    <div className="text-sm font-semibold text-gray-400 mb-3">SOLUTIONS</div>
                     <div className="space-y-2">
                       <button onClick={() => scrollToSection('agentes')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
                         <Mic className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
                         <div>
-                          <div className="text-white text-sm font-medium">Agentes de Voz</div>
-                          <div className="text-gray-400 text-xs">Llamadas con IA + handoff humano</div>
+                          <div className="text-white text-sm font-medium">Voice Agents</div>
+                          <div className="text-gray-400 text-xs">AI calls + human handoff</div>
                         </div>
                       </button>
                       <button onClick={() => scrollToSection('agentes')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
                         <MessageSquare className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
                         <div>
-                          <div className="text-white text-sm font-medium">Agentes de Texto</div>
-                          <div className="text-gray-400 text-xs">Chat omnicanal con memoria</div>
+                          <div className="text-white text-sm font-medium">Text Agents</div>
+                          <div className="text-gray-400 text-xs">Omnichannel chat with memory</div>
                         </div>
                       </button>
                       <button onClick={() => scrollToSection('soluciones')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
                         <Cog className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
                         <div>
-                          <div className="text-white text-sm font-medium">Automatizaciones</div>
-                          <div className="text-gray-400 text-xs">RPA y orquestación de procesos</div>
+                          <div className="text-white text-sm font-medium">Automations</div>
+                          <div className="text-gray-400 text-xs">RPA and process orchestration</div>
                         </div>
                       </button>
                       <button onClick={() => scrollToSection('metodologia')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
                         <ScrollText className="w-4 h-4 text-[#C8B4FF] mt-0.5" />
                         <div>
-                          <div className="text-white text-sm font-medium">Consultoría</div>
-                          <div className="text-gray-400 text-xs">Estrategia y diseño conversacional</div>
+                          <div className="text-white text-sm font-medium">Consulting</div>
+                          <div className="text-gray-400 text-xs">Strategy and conversational design</div>
                         </div>
                       </button>
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">SECCIONES DEL HOME</div>
+                    <div className="text-sm font-semibold text-gray-400 mb-3">HOME SECTIONS</div>
                     <div className="grid grid-cols-2 gap-2">
-                      <button onClick={() => scrollToSection('metodologia')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><TargetIcon className="w-4 h-4 text-[#34D399]" /> Metodología</button>
-                      <button onClick={() => scrollToSection('soluciones')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Zap className="w-4 h-4 text-[#34D399]" /> Soluciones</button>
-                      <button onClick={() => scrollToSection('ventajas')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><ShieldCheck className="w-4 h-4 text-[#34D399]" /> Beneficios</button>
-                      <button onClick={() => scrollToSection('agentes')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><BotMessageSquare className="w-4 h-4 text-[#34D399]" /> Agentes IA</button>
-                      <button onClick={() => scrollToSection('resultados')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><BarChart3 className="w-4 h-4 text-[#34D399]" /> Métricas</button>
-                      <button onClick={() => scrollToSection('exito')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Award className="w-4 h-4 text-[#34D399]" /> Casos de Éxito</button>
+                      <button onClick={() => scrollToSection('metodologia')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><TargetIcon className="w-4 h-4 text-[#34D399]" /> Methodology</button>
+                      <button onClick={() => scrollToSection('soluciones')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Zap className="w-4 h-4 text-[#34D399]" /> Solutions</button>
+                      <button onClick={() => scrollToSection('ventajas')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><ShieldCheck className="w-4 h-4 text-[#34D399]" /> Benefits</button>
+                      <button onClick={() => scrollToSection('agentes')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><BotMessageSquare className="w-4 h-4 text-[#34D399]" /> AI Agents</button>
+                      <button onClick={() => scrollToSection('resultados')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><BarChart3 className="w-4 h-4 text-[#34D399]" /> Metrics</button>
+                      <button onClick={() => scrollToSection('exito')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Award className="w-4 h-4 text-[#34D399]" /> Success Stories</button>
                       <button onClick={() => scrollToSection('team')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><Users className="w-4 h-4 text-[#34D399]" /> Team</button>
-                      <button onClick={() => scrollToSection('contacto')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><PhoneCall className="w-4 h-4 text-[#34D399]" /> Contacto</button>
+                      <button onClick={() => scrollToSection('contacto')} className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-sm text-gray-300 hover:text-white"><PhoneCall className="w-4 h-4 text-[#34D399]" /> Contact</button>
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-gray-400 mb-3">RECURSOS & EMPRESA</div>
+                    <div className="text-sm font-semibold text-gray-400 mb-3">RESOURCES & COMPANY</div>
                     <div className="space-y-2">
                       <button onClick={() => scrollToSection('exito')} className="flex w-full items-start gap-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer text-left">
                         <Award className="w-4 h-4 text-[#6AB7FF] mt-0.5" />
                         <div>
-                          <div className="text-white text-sm font-medium">Casos de Éxito</div>
-                          <div className="text-gray-400 text-xs">Resultados por industria</div>
+                          <div className="text-white text-sm font-medium">Success Stories</div>
+                          <div className="text-gray-400 text-xs">Results by industry</div>
                         </div>
                       </button>
                     </div>
@@ -153,40 +153,40 @@ const Header = () => {
 
 const ConsultingPage = () => {
   const comparisonRight = [
-    { icon: <Clock className="h-5 w-5" />, text: 'Disponibilidad 24/7' },
-    { icon: <Headphones className="h-5 w-5" />, text: 'Atención Inmediata' },
-    { icon: <Zap className="h-5 w-5" />, text: 'Respuestas rápidas y precisas' },
-    { icon: <LineChart className="h-5 w-5" />, text: 'Escalabilidad ilimitada' },
-    { icon: <ShieldCheck className="h-5 w-5" />, text: 'Reducción de errores' },
-    { icon: <Users className="h-5 w-5" />, text: 'Personalización a escala' },
+    { icon: <Clock className="h-5 w-5" />, text: '24/7 Availability' },
+    { icon: <Headphones className="h-5 w-5" />, text: 'Immediate Attention' },
+    { icon: <Zap className="h-5 w-5" />, text: 'Fast and accurate responses' },
+    { icon: <LineChart className="h-5 w-5" />, text: 'Unlimited scalability' },
+    { icon: <ShieldCheck className="h-5 w-5" />, text: 'Error reduction' },
+    { icon: <Users className="h-5 w-5" />, text: 'Personalization at scale' },
   ]
 
   const useCases = [
-    { number: 1, title: 'Atención al cliente', description: 'Responden en tiempo real y brindan una experiencia inmediata 24/7.' },
-    { number: 2, title: 'Generación de Leads', description: 'Automatizan flujos de conversación para captar y calificar prospectos sin esfuerzo.' },
-    { number: 3, title: 'Cobranzas', description: 'Realizan recordatorios, seguimientos automáticos y personalizados.' },
-    { number: 4, title: 'Encuestas', description: 'Recolecta feedback con flujos automatizados, medibles y sin fricción.' },
+    { number: 1, title: 'Customer Service', description: 'They respond in real time and provide an immediate 24/7 experience.' },
+    { number: 2, title: 'Lead Generation', description: 'They automate conversation flows to capture and qualify prospects effortlessly.' },
+    { number: 3, title: 'Collections', description: 'They perform automatic and personalized reminders and follow-ups.' },
+    { number: 4, title: 'Surveys', description: 'Collect feedback with automated, measurable and frictionless flows.' },
   ]
 
   const processSteps = [
-    'Reunión de descubrimiento',
-    'Consultoría y relevamiento',
-    'Recolección de accesos y docs',
-    'Inicio de Desarrollo',
-    'Prueba piloto',
-    'Correcciones',
-    'Versión de Producción',
-    'Implementación y soporte',
+    'Discovery meeting',
+    'Consulting and assessment',
+    'Collection of access and docs',
+    'Development start',
+    'Pilot test',
+    'Corrections',
+    'Production version',
+    'Implementation and support',
   ]
 
   const industries = [
-    { name: 'Automotriz', icon: <Car className="h-5 w-5" /> },
-    { name: 'Seguros', icon: <Shield className="h-5 w-5" /> },
-    { name: 'Banca', icon: <Landmark className="h-5 w-5" /> },
-    { name: 'Inmobiliario', icon: <Building2 className="h-5 w-5" /> },
+    { name: 'Automotive', icon: <Car className="h-5 w-5" /> },
+    { name: 'Insurance', icon: <Shield className="h-5 w-5" /> },
+    { name: 'Banking', icon: <Landmark className="h-5 w-5" /> },
+    { name: 'Real Estate', icon: <Building2 className="h-5 w-5" /> },
     { name: 'Retail', icon: <Store className="h-5 w-5" /> },
-    { name: 'Salud', icon: <Hospital className="h-5 w-5" /> },
-    { name: 'Hotelería', icon: <Star className="h-5 w-5" /> },
+    { name: 'Healthcare', icon: <Hospital className="h-5 w-5" /> },
+    { name: 'Hospitality', icon: <Star className="h-5 w-5" /> },
   ]
 
   return (
@@ -224,22 +224,22 @@ const ConsultingPage = () => {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl mx-auto text-center relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-4 sm:space-y-6 md:space-y-8">
             <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
-              Tu Negocio No Necesita Más Personal...
+              Your Business Doesn't Need More Staff...
               <br className="block sm:hidden" />
               <br className="hidden sm:block" />
               <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
-                Necesita Inteligencia Vendiendo 24/7
+                It Needs Intelligence Selling 24/7
               </span>
             </h1>
             <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
-              Incrementa productividad y transforma tu negocio
+              Increase productivity and transform your business
             </p>
 
             <div className="mt-10 relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-black/40 mx-auto">
               <iframe
                 className="absolute inset-0 w-full h-full"
                 src="https://www.youtube.com/embed/eFiQ1ypksBM"
-                title="Como instalar un sistema de IA que vende"
+                title="How to install an AI system that sells"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
@@ -252,12 +252,12 @@ const ConsultingPage = () => {
                 id="cta-consulting-agendar-reunion"
                 data-section="consulting"
                 href="/meeeting/form/1"
-                aria-label="Agendar Reunión"
+                aria-label="Schedule Meeting"
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-full max-w-[240px] sm:max-w-none sm:w-auto min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
               >
                 <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
                   <CalendarClock className="h-6 w-6 sm:h-7 sm:w-7 text-white/90" />
-                  <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunión</span>
+                  <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
                 </div>
               </Link>
             </div>
@@ -280,9 +280,9 @@ const ConsultingPage = () => {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:border-white/20">
-              <h3 className="text-2xl font-semibold mb-2">Experiencia actual del cliente</h3>
+              <h3 className="text-2xl font-semibold mb-2">Current customer experience</h3>
               <ul className="mt-4 space-y-3 text-gray-300">
-                {['Limitaciones humanas', 'Costos elevados', 'Clientes insatisfechos', 'Procesos manuales'].map((t) => (
+                {['Human limitations', 'High costs', 'Unsatisfied customers', 'Manual processes'].map((t) => (
                   <li key={t} className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-gray-500" />
                     <span>{t}</span>
@@ -291,8 +291,8 @@ const ConsultingPage = () => {
               </ul>
             </div>
             <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:border-white/20">
-              <h3 className="text-2xl font-semibold mb-1">Experiencia con Agentes IA conversacionales</h3>
-              <div className="text-sm text-gray-400 mb-4">Texto y Voz</div>
+              <h3 className="text-2xl font-semibold mb-1">Experience with conversational AI Agents</h3>
+              <div className="text-sm text-gray-400 mb-4">Text and Voice</div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {comparisonRight.map((f, i) => (
                   <li key={i} className="flex items-center gap-3 text-gray-200">
