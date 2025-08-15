@@ -1380,31 +1380,31 @@ const AgentTypes = () => {
                         const Icon = (() => {
                           const key = title.toLowerCase();
                           if (tab === "Voice Agents") {
-                            if (key.startsWith("clonación") || key.includes("voz")) return AudioLines;
+                            if (key.startsWith("voice") || key.includes("cloning")) return AudioLines;
                             if (key.includes("api")) return Plug;
-                            if (key.includes("guiones")) return ScrollText;
-                            if (key.includes("central")) return PhoneCall;
-                            if (key.includes("tiempo real") || key.includes("datos")) return Database;
-                            if (key.includes("flujo")) return Workflow;
-                            if (key.includes("sentimiento")) return HeartPulse;
-                            if (key.includes("resúmenes") || key.includes("grabaciones") || key.includes("grabación")) return FileAudio;
-                            if (key.includes("dashboards")) return BarChart3;
-                            if (key.includes("personalización")) return Sliders;
+                            if (key.includes("adaptive") || key.includes("scripts")) return ScrollText;
+                            if (key.includes("pbx") || key.includes("integration")) return PhoneCall;
+                            if (key.includes("real-time") || key.includes("data")) return Database;
+                            if (key.includes("conversational") || key.includes("flow")) return Workflow;
+                            if (key.includes("sentiment")) return HeartPulse;
+                            if (key.includes("summaries") || key.includes("recordings")) return FileAudio;
+                            if (key.includes("analytics") || key.includes("dashboards")) return BarChart3;
+                            if (key.includes("personalization") || key.includes("advanced")) return Sliders;
                             return CheckCircle;
-                                      } else {
-              // Text Agents
-                            if (key.includes("guiones")) return ScrollText;
-                            if (key.includes("multimedia") || key.includes("imágenes") || key.includes("video")) return ImageIcon;
+                                                                } else {
+                            // Text Agents
+                            if (key.includes("adaptive") || key.includes("scripts")) return ScrollText;
+                            if (key.includes("multimedia") || key.includes("images") || key.includes("video")) return ImageIcon;
                             if (key.includes("audio")) return FileAudio;
-                            if (key.includes("imágenes")) return ImageIcon;
-                            if (key.includes("hiperreal")) return Landmark;
-                            if (key.includes("integraciones")) return Plug;
-                            if (key.includes("tiempo real") || key.includes("datos")) return Database;
-                            if (key.includes("flujo")) return Workflow;
-                            if (key.includes("sentimiento")) return HeartPulse;
-                            if (key.includes("resúmenes") || key.includes("registros")) return ClipboardList;
+                            if (key.includes("image") || key.includes("interpretation")) return ImageIcon;
+                            if (key.includes("hyperrealistic")) return Landmark;
+                            if (key.includes("integrations") || key.includes("native")) return Plug;
+                            if (key.includes("real-time") || key.includes("data")) return Database;
+                            if (key.includes("conversational") || key.includes("flow")) return Workflow;
+                            if (key.includes("sentiment")) return HeartPulse;
+                            if (key.includes("summaries") || key.includes("records")) return ClipboardList;
                             if (key.includes("engagement")) return Gauge;
-                            if (key.includes("personalización")) return Sliders;
+                            if (key.includes("personalization") || key.includes("advanced")) return Sliders;
                             return CheckCircle;
                           }
                         })();
@@ -1431,12 +1431,12 @@ const AgentTypes = () => {
               const restAll = parsedFeatures.slice(4);
               const smallFilter = ({ title }: { title: string }) => {
                 const t = title.toLowerCase();
-                if (t === 'acceso a datos en tiempo real') return false;
-                if (t.includes('dashboard')) return false;
-                if (t.includes('resúmenes') || t.includes('resumenes') || t.includes('grabaciones')) return false;
-                if (t.includes('sentimiento')) return false;
-                if (t.includes('flujo conversacional')) return false;
-                if (t.includes('personalización') || t.includes('personalizacion')) return false;
+                if (t === 'real-time data access') return false;
+                if (t.includes('dashboard') || t.includes('analytics')) return false;
+                if (t.includes('summaries') || t.includes('recordings')) return false;
+                if (t.includes('sentiment')) return false;
+                if (t.includes('conversational flow') || t.includes('personalized conversational')) return false;
+                if (t.includes('personalization') || t.includes('advanced personalization')) return false;
                 return true;
               };
               small = restAll.filter(smallFilter).slice(0, 3);
