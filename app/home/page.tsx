@@ -73,28 +73,28 @@ const PhoneCountrySelector = ({ value, onChange }: { value: string; onChange: (v
 
   const countries = [
     { name: 'Bolivia', code: 'BO', dialCode: '+591', flag: '🇧🇴' },
-    { name: 'Estados Unidos', code: 'US', dialCode: '+1', flag: '🇺🇸' },
-    { name: 'México', code: 'MX', dialCode: '+52', flag: '🇲🇽' },
+    { name: 'United States', code: 'US', dialCode: '+1', flag: '🇺🇸' },
+    { name: 'Mexico', code: 'MX', dialCode: '+52', flag: '🇲🇽' },
     { name: 'Argentina', code: 'AR', dialCode: '+54', flag: '🇦🇷' },
-    { name: 'Brasil', code: 'BR', dialCode: '+55', flag: '🇧🇷' },
+    { name: 'Brazil', code: 'BR', dialCode: '+55', flag: '🇧🇷' },
     { name: 'Chile', code: 'CL', dialCode: '+56', flag: '🇨🇱' },
     { name: 'Colombia', code: 'CO', dialCode: '+57', flag: '🇨🇴' },
-    { name: 'Perú', code: 'PE', dialCode: '+51', flag: '🇵🇪' },
-    { name: 'España', code: 'ES', dialCode: '+34', flag: '🇪🇸' },
-    { name: 'Reino Unido', code: 'GB', dialCode: '+44', flag: '🇬🇧' },
-    { name: 'Alemania', code: 'DE', dialCode: '+49', flag: '🇩🇪' },
-    { name: 'Francia', code: 'FR', dialCode: '+33', flag: '🇫🇷' },
-    { name: 'Italia', code: 'IT', dialCode: '+39', flag: '🇮🇹' },
-    { name: 'Canadá', code: 'CA', dialCode: '+1', flag: '🇨🇦' },
+    { name: 'Peru', code: 'PE', dialCode: '+51', flag: '🇵🇪' },
+    { name: 'Spain', code: 'ES', dialCode: '+34', flag: '🇪🇸' },
+    { name: 'United Kingdom', code: 'GB', dialCode: '+44', flag: '🇬🇧' },
+    { name: 'Germany', code: 'DE', dialCode: '+49', flag: '🇩🇪' },
+    { name: 'France', code: 'FR', dialCode: '+33', flag: '🇫🇷' },
+    { name: 'Italy', code: 'IT', dialCode: '+39', flag: '🇮🇹' },
+    { name: 'Canada', code: 'CA', dialCode: '+1', flag: '🇨🇦' },
     { name: 'Australia', code: 'AU', dialCode: '+61', flag: '🇦🇺' },
     { name: 'China', code: 'CN', dialCode: '+86', flag: '🇨🇳' },
-    { name: 'Japón', code: 'JP', dialCode: '+81', flag: '🇯🇵' },
-    { name: 'Corea del Sur', code: 'KR', dialCode: '+82', flag: '🇰🇷' },
+    { name: 'Japan', code: 'JP', dialCode: '+81', flag: '🇯🇵' },
+    { name: 'South Korea', code: 'KR', dialCode: '+82', flag: '🇰🇷' },
     { name: 'India', code: 'IN', dialCode: '+91', flag: '🇮🇳' },
-    { name: 'Singapur', code: 'SG', dialCode: '+65', flag: '🇸🇬' },
-    { name: 'Emiratos Árabes Unidos', code: 'AE', dialCode: '+971', flag: '🇦🇪' },
+    { name: 'Singapore', code: 'SG', dialCode: '+65', flag: '🇸🇬' },
+    { name: 'United Arab Emirates', code: 'AE', dialCode: '+971', flag: '🇦🇪' },
     { name: 'Israel', code: 'IL', dialCode: '+972', flag: '🇮🇱' },
-    { name: 'Sudáfrica', code: 'ZA', dialCode: '+27', flag: '🇿🇦' }
+    { name: 'South Africa', code: 'ZA', dialCode: '+27', flag: '🇿🇦' }
   ]
 
   const handleCountrySelect = (country: typeof countries[0]) => {
@@ -165,7 +165,7 @@ const PhoneCountrySelector = ({ value, onChange }: { value: string; onChange: (v
         {/* Input de teléfono */}
         <Input 
           type="tel" 
-          placeholder="Celular" 
+          placeholder="Phone" 
           value={value.replace(/^\+\d+\s*/, '')} // Mostrar solo el número sin código
           onChange={handlePhoneChange}
           className="flex w-full rounded-md border px-3 py-2 ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base"
@@ -205,7 +205,7 @@ const Header = () => {
           <button 
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="hover:opacity-80 transition-opacity duration-200 touch-manipulation p-1"
-            aria-label="Ir al inicio"
+            aria-label="Go to top"
           >
             <img src="/logo-uplabs-svg.svg" alt="UPLABS AI" className="h-5 sm:h-6 md:h-8" />
           </button>
@@ -218,21 +218,21 @@ const Header = () => {
               onClick={() => scrollToSection('soluciones')} 
               className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10"
             >
-              Soluciones
+              Solutions
             </button>
             
             <button 
               onClick={() => scrollToSection('exito')} 
               className="px-4 py-2 text-sm font-light rounded-xl transition-all duration-300 ease-out hover:scale-110 text-gray-300 hover:text-white hover:bg-white/10"
             >
-              Casos de Éxito
+              Success Stories
             </button>
             
             <Link 
               href="/consulting" 
               className="px-4 py-2 text-sm font-medium rounded-xl transition-all duration-300 ease-out transform hover:scale-110 text-white bg-[#5E17EB] hover:bg-[#5E17EB]/90"
             >
-              Agendar Reunión
+              Schedule Meeting
             </Link>
           </nav>
           <div className="flex items-center gap-3 ml-2">
@@ -252,7 +252,7 @@ const Header = () => {
         <button 
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className="lg:hidden text-white p-2.5 sm:p-3 hover:bg-white/10 rounded-lg transition-colors touch-manipulation"
-          aria-label="Abrir o cerrar menú"
+          aria-label="Open or close menu"
         >
           <div className="w-6 h-6 flex flex-col justify-between">
             <span className={`block h-0.5 w-full bg-white transition-transform duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2.5' : ''}`}></span>
@@ -271,21 +271,21 @@ const Header = () => {
             onClick={() => scrollToSection('soluciones')} 
             className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3"
           >
-            Soluciones
+            Solutions
           </button>
           
           <button 
             onClick={() => scrollToSection('exito')} 
             className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3"
           >
-            Casos de Éxito
+            Success Stories
           </button>
           
           <Link 
             href="/consulting" 
             className="block w-full text-left text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg bg-[#5E17EB] hover:bg-[#5E17EB]/90 px-3"
           >
-            Agendar Reunión
+            Schedule Meeting
           </Link>
         </nav>
       </div>
@@ -812,20 +812,20 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
        
        {/* Mobile-optimized content */}
        <div id="hero-group" className="relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-4 sm:space-y-6 md:space-y-8">
-         {/* Mobile-optimized title */}
-         <h1 id="hero-title" className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
-           Inteligencia Artificial para
-           <br className="block sm:hidden" />
-           <br className="hidden sm:block" />
-           <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
-             Reducir Costos
-           </span>
-         </h1>
-         
-         {/* Mobile-optimized description */}
-         <p id="hero-sub" className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
-           Incrementa productividad y transforma tu negocio
-         </p>
+                 {/* Mobile-optimized title */}
+        <h1 id="hero-title" className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
+          Artificial Intelligence to
+          <br className="block sm:hidden" />
+          <br className="hidden sm:block" />
+          <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
+            Reduce Costs
+          </span>
+        </h1>
+        
+        {/* Mobile-optimized description */}
+        <p id="hero-sub" className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
+          Increase productivity and transform your business
+        </p>
          
          {/* Mobile-optimized animation container */}
          <div id="hero-canvas" className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[260px] sm:h-[300px] md:h-[420px] lg:h-[540px] xl:h-[640px]">
@@ -837,7 +837,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
            <Button 
              onClick={handleVoiceClick}
              id="cta-hero-agente-ia" data-section="hero" className="group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 overflow-hidden ring-1 ring-white/10"
-             aria-label={isCalling ? "Finalizar llamada con agente IA" : isStarting ? "Conectando con la IA" : "Habla con nuestro agente de voz"}
+             aria-label={isCalling ? "End call with AI agent" : isStarting ? "Connecting to AI" : "Talk to our voice AI agent"}
              disabled={isStarting}
            >
             <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-0 h-[140%] w-10 -translate-y-1/2 -translate-x-full rotate-12 bg-white/15 blur-sm opacity-0 group-hover:opacity-100 group-hover:translate-x-[750%] transition-all duration-700 ease-out rounded-[inherit]" />
@@ -849,9 +849,9 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                ) : (
                  <Mic className="h-6 w-6 sm:h-7 sm:w-7 text-white/90" />
                )}
-               <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">
-                 {isStarting ? 'Conectando con la IA…' : isCalling ? 'Finalizar llamada' : 'Hablar con Nuestro Agente IA'}
-               </span>
+                             <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">
+                {isStarting ? 'Connecting to AI…' : isCalling ? 'End Call' : 'Talk to Our AI Agent'}
+              </span>
              </div>
            </Button>
            <div className="flex justify-center mt-2">
@@ -876,12 +876,12 @@ const DelayedButton = () => {
     <Button 
       asChild
       className="mt-2.5 group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-1000 border border-white/10 w-[350px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-110 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 opacity-100 scale-100 blur-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 animate-[bounce_2s_ease-in-out_infinite]"
-      aria-label="Agendar Reunion"
+      aria-label="Schedule Meeting"
     >
      <Link id="cta-hero-agendar-reunion" data-section="hero" href="/consulting">
         <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunion</span>
+          <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
         </div>
       </Link>
     </Button>
@@ -911,8 +911,8 @@ const Methodology = () => {
       </div>
     <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
       <Parallax translateY={[-10, 10]}>
-                       <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Metodología</h2>
-        <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Integramos IA a tu empresa en 3 pasos</p>
+                       <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Methodology</h2>
+        <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">We integrate AI into your company in 3 steps</p>
       </Parallax>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
          <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
@@ -923,8 +923,8 @@ const Methodology = () => {
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
               <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">1</span>
             </div>
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Diagnóstico</h3>
-              <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">Entendemos tus procesos e identificamos oportunidades de integración IA con un alto ROI</p>
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Diagnosis</h3>
+              <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">We understand your processes and identify AI integration opportunities with high ROI</p>
           </div>
         </div>
                  <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
@@ -935,8 +935,8 @@ const Methodology = () => {
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
               <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">2</span>
             </div>
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors.duration-300 group-hover:text-purple-100">Adaptación</h3>
-               <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">Ajustamos nuestras soluciones a tus procesos y sistemas</p>
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors.duration-300 group-hover:text-purple-100">Adaptation</h3>
+               <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">We adjust our solutions to your processes and systems</p>
           </div>
         </div>
          <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
@@ -947,8 +947,8 @@ const Methodology = () => {
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
               <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">3</span>
             </div>
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Implementación</h3>
-              <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">Guiamos a tu equipo en la adopción del sistema hasta la fase de soporte posintegración</p>
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Implementation</h3>
+              <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">We guide your team in system adoption through the post-integration support phase</p>
           </div>
         </div>
  
@@ -959,12 +959,12 @@ const Methodology = () => {
           id="cta-metodologia-agendar-reunion"
           data-section="metodologia"
           href="/consulting"
-          aria-label="Agendar Reunión"
+          aria-label="Schedule Meeting"
           className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
         >
           <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-            <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunión</span>
+            <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
           </div>
         </a>
       </div>
@@ -975,11 +975,11 @@ const Methodology = () => {
  
  const Solutions = () => {
     const solutions = [
-        { title: "Generación de Leads", description: "Agentes IA diseñados con psicología de ventas para calificar, clasificar y gestionar leads entrantes. Registro automático del prospecto en cada fase, visible en tu sistema de gestión de clientes.", icon: <DollarSign className="h-6 w-6 text-indigo-400"/>, featured: true },
-        { title: "Atención al Cliente", description: "Agentes IA entrenados con la información de tu negocio para resolver consultas frecuentes, registrar interesados y ejecutar estrategias de remarketing", icon: <HeartHandshake className="h-6 w-6 text-indigo-400"/> },
-        { title: "Cobranzas", description: "Optimización de procesos de pago y cobro a través de medios conversacionales de texto, integrado a plataformas de pago y garantizando una óptima experiencia de usuario por un canal único.", icon: <BadgePercent className="h-6 w-6 text-indigo-400"/> },
-        { title: "Encuestas", description: "Agentes IA de voz y texto para encuestamiento masivo con importación de data en tiempo real, detección de emociones y alertas procesables para intervención humana", icon: <MessageCircleQuestion className="h-6 w-6 text-indigo-400"/> },
-        { title: "Automatización de Procesos", description: "Relevamos tus procesos clave, identificamos oportunidades de optimización y construimos innovación sobre tu operatividad actual.", icon: <BotMessageSquare className="h-6 w-6 text-indigo-400"/> },
+        { title: "Lead Generation", description: "AI agents designed with sales psychology to qualify, classify and manage incoming leads. Automatic prospect registration at each stage, visible in your customer management system.", icon: <DollarSign className="h-6 w-6 text-indigo-400"/>, featured: true },
+        { title: "Customer Service", description: "AI agents trained with your business information to resolve frequent queries, register interested parties and execute remarketing strategies", icon: <HeartHandshake className="h-6 w-6 text-indigo-400"/> },
+        { title: "Collections", description: "Optimization of payment and collection processes through conversational text media, integrated with payment platforms and ensuring an optimal user experience through a single channel.", icon: <BadgePercent className="h-6 w-6 text-indigo-400"/> },
+        { title: "Surveys", description: "Voice and text AI agents for massive surveying with real-time data import, emotion detection and actionable alerts for human intervention", icon: <MessageCircleQuestion className="h-6 w-6 text-indigo-400"/> },
+        { title: "Process Automation", description: "We survey your key processes, identify optimization opportunities and build innovation on your current operations.", icon: <BotMessageSquare className="h-6 w-6 text-indigo-400"/> },
     ]
     
     useLayoutEffect(() => {
@@ -1035,8 +1035,8 @@ const Methodology = () => {
         </div>
          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 text-center">
                  <Parallax translateY={[-8, 8]}>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Soluciones</h2>
-                                        <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-4xl mx-auto leading-relaxed">Agentes y automatizaciones construidos con IA para escalar la eficiencia operativa</p>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Solutions</h2>
+                                        <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-4xl mx-auto leading-relaxed">AI-built agents and automations to scale operational efficiency</p>
                  </Parallax>
                  
                  {/* Grid unificado - 12 columnas con tamaños por popularidad */}
@@ -1123,7 +1123,7 @@ const Methodology = () => {
     const benefits = [
       {
         key: "servicio",
-        small: "Servicio",
+        small: "Service",
         big: "24/7",
         icon: (
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white w-6 h-6 sm:w-8 sm:h-8">
@@ -1134,7 +1134,7 @@ const Methodology = () => {
       },
       {
         key: "integracion",
-        small: "Integración",
+        small: "Integration",
         big: "TOTAL",
         icon: (
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white w-6 h-6 sm:w-8 sm:h-8">
@@ -1144,8 +1144,8 @@ const Methodology = () => {
       },
       {
         key: "dashboards",
-        small: "Dashboards con data",
-        big: "ESTRATÉGICA",
+        small: "Dashboards with",
+        big: "STRATEGIC DATA",
         icon: (
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white w-6 h-6 sm:w-8 sm:h-8">
                 <path d="M3 3v18h18"></path>
@@ -1155,8 +1155,8 @@ const Methodology = () => {
       },
       {
         key: "escalabilidad",
-        small: "Escalabilidad",
-        big: "ILIMITADA",
+        small: "Scalability",
+        big: "UNLIMITED",
         icon: (
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white w-6 h-6 sm:w-8 sm:h-8">
                 <path d="M12 2v20M2 12h20"></path>
@@ -1165,14 +1165,14 @@ const Methodology = () => {
       },
       {
         key: "trato",
-        small: "Trato",
-        big: "PERSONALIZADO",
+        small: "Treatment",
+        big: "PERSONALIZED",
         icon: <HeartHandshake className="text-white w-6 h-6 sm:w-8 sm:h-8" />
       },
       {
         key: "cumplimiento",
-        small: "Cumplimiento",
-        big: "CERTIFICADO",
+        small: "Compliance",
+        big: "CERTIFIED",
         icon: <ShieldCheck className="text-white w-6 h-6 sm:w-8 sm:h-8" />
       }
     ] as const
@@ -1227,8 +1227,8 @@ const Methodology = () => {
           </Parallax>
             </div>
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 sm:mb-6 leading-tight" data-split>Beneficios Clave</h2>
-         <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Diferenciadores reales y medibles</p>
+                         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 sm:mb-6 leading-tight" data-split>Key Benefits</h2>
+         <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Real and measurable differentiators</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-x-8 sm:gap-y-14 md:gap-x-10 md:gap-y-16 text-center">
             {finalOrder.map(item => (
               <div key={item.key} className="adv-card group cursor-pointer">
@@ -1247,8 +1247,8 @@ const Methodology = () => {
   }
 
 const AgentTypes = () => {
-  const tabs = ["Agentes de Voz", "Agentes de Texto"] as const
-  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>("Agentes de Voz")
+  const tabs = ["Voice Agents", "Text Agents"] as const
+  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>("Voice Agents")
   
   const agentData: Record<typeof tabs[number], {
     icon: JSX.Element;
@@ -1258,54 +1258,54 @@ const AgentTypes = () => {
     metrics: string[];
     features: string[];
   }> = {
-    "Agentes de Voz": {
+    "Voice Agents": {
       icon: (
         <div className="relative">
             <Mic className="text-5xl text-[#7423FF]" />
           <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#82ECFF] rounded-full animate-pulse"></div>
         </div>
       ),
-      title: "AGENTES DE VOZ",
-      mainText: "Llamadas automáticas con IA conversacional",
-      subText: "Atención 24/7, verificación de identidad y handoff a humano",
-      metrics: ["99.9% precisión", "Respuesta <2s", "Voice ID"],
+      title: "VOICE AGENTS",
+      mainText: "Automated calls with conversational AI",
+      subText: "24/7 support, identity verification and handoff to human",
+      metrics: ["99.9% accuracy", "Response <2s", "Voice ID"],
       features: [
-        "Clonación de Voz: Replicación de alta fidelidad de cualquier voz para interacciones personalizadas.",
-        "Integración API: Conexión nativa con CRMs, ERPs y middlewares para un flujo de datos unificado.",
-        "Guiones Adaptativos: Scripts dinámicos que se ajustan en tiempo real según el curso de la conversación.",
-        "Integración con Central Telefónica: Conexión directa con tu PBX para operar dentro de tu ecosistema telefónico.",
-        "Acceso a Datos en Tiempo Real: Consulta de bases de datos en vivo para informar y guiar cada interacción.",
-        "Flujo Conversacional Personalizado: Diseño de lógicas y rutas de conversación a medida para cumplir objetivos específicos.",
-        "Análisis de Sentimiento: Medición en tiempo real de la emoción del interlocutor para modular la respuesta.",
-        "Resúmenes y Grabaciones: Generación automática de resúmenes y grabación completa de llamadas.",
-        "Dashboards Analíticos: Visualización de métricas de rendimiento, KPIs y análisis de interacciones.",
-        "Personalización Avanzada: Configuración detallada de acento, tono, velocidad y lógica de respuesta del IA."
+        "Voice Cloning: High-fidelity replication of any voice for personalized interactions.",
+        "API Integration: Native connection with CRMs, ERPs and middlewares for unified data flow.",
+        "Adaptive Scripts: Dynamic scripts that adjust in real time according to the course of the conversation.",
+        "PBX Integration: Direct connection with your PBX to operate within your telephone ecosystem.",
+        "Real-Time Data Access: Live database queries to inform and guide each interaction.",
+        "Personalized Conversational Flow: Design of custom conversation logic and routes to meet specific objectives.",
+        "Sentiment Analysis: Real-time measurement of the interlocutor's emotion to modulate the response.",
+        "Summaries and Recordings: Automatic generation of summaries and complete call recording.",
+        "Analytics Dashboards: Visualization of performance metrics, KPIs and interaction analysis.",
+        "Advanced Personalization: Detailed configuration of accent, tone, speed and AI response logic."
       ]
     },
-    "Agentes de Texto": {
+    "Text Agents": {
       icon: (
         <div className="relative">
           <MessageSquare className="text-5xl text-[#34D399]" />
           <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#22c55e] rounded-full animate-pulse"></div>
         </div>
       ),
-      title: "AGENTES DE TEXTO",
-      mainText: "Chat omnicanal con IA conversacional",
-      subText: "Soporte multilenguaje y handoff a humano",
-      metrics: ["Memoria conversacional", "Multilenguaje", "Multimedia"],
+      title: "TEXT AGENTS",
+      mainText: "Omnichannel chat with conversational AI",
+      subText: "Multilingual support and handoff to human",
+      metrics: ["Conversational memory", "Multilingual", "Multimedia"],
       features: [
-        "Guiones Adaptativos: Scripts de texto dinámicos que evolucionan según la interacción del usuario.",
-        "Soporte Multimedia: Envío, recepción y análisis de documentos, imágenes y video.",
-        "Lectura de Audio: Transcripción automática de mensajes de voz a texto para su procesamiento.",
-        "Interpretación de Imágenes: Análisis de imágenes (Computer Vision) para entender y reaccionar al contexto visual.",
-        "Respuestas Hiperrealistas: Texto que emula patrones de habla humana, incluyendo pausas y correcciones.",
-        "Integraciones Nativas: Conexión directa con plataformas clave como WhatsApp, Instagram, SMS y más.",
-        "Acceso a Datos en Tiempo Real: Personalización de respuestas mediante la consulta de datos externos en vivo.",
-        "Flujo Conversacional Personalizado: Creación de árboles de decisión y flujos de chat para automatizar procesos.",
-        "Análisis de Sentimiento: Detección de intención, tono y emociones complejas (ej. ironía) en texto.",
-        "Resúmenes y Registros: Generación de resúmenes y logs completos de cada conversación.",
-        "Dashboards de Engagement: Paneles para monitorizar la interacción del usuario, tasas de conversión y métricas de rendimiento.",
-        "Personalización Avanzada: Ajuste de la personalidad, estilo de escritura y lógica del agente IA."
+        "Adaptive Scripts: Dynamic text scripts that evolve according to user interaction.",
+        "Multimedia Support: Sending, receiving and analysis of documents, images and video.",
+        "Audio Reading: Automatic transcription of voice messages to text for processing.",
+        "Image Interpretation: Image analysis (Computer Vision) to understand and react to visual context.",
+        "Hyperrealistic Responses: Text that emulates human speech patterns, including pauses and corrections.",
+        "Native Integrations: Direct connection with key platforms like WhatsApp, Instagram, SMS and more.",
+        "Real-Time Data Access: Response personalization through live external data queries.",
+        "Personalized Conversational Flow: Creation of decision trees and chat flows to automate processes.",
+        "Sentiment Analysis: Detection of intention, tone and complex emotions (e.g. irony) in text.",
+        "Summaries and Records: Generation of summaries and complete logs of each conversation.",
+        "Engagement Dashboards: Panels to monitor user interaction, conversion rates and performance metrics.",
+        "Advanced Personalization: Adjustment of personality, writing style and AI agent logic."
       ]
     }
   }
@@ -1341,7 +1341,7 @@ const AgentTypes = () => {
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight">
-          Agentes IA
+          AI Agents
         </h2>
         
         {/* Tabs */}
@@ -1379,7 +1379,7 @@ const AgentTypes = () => {
 
                         const Icon = (() => {
                           const key = title.toLowerCase();
-                          if (tab === "Agentes de Voz") {
+                          if (tab === "Voice Agents") {
                             if (key.startsWith("clonación") || key.includes("voz")) return AudioLines;
                             if (key.includes("api")) return Plug;
                             if (key.includes("guiones")) return ScrollText;
@@ -1391,8 +1391,8 @@ const AgentTypes = () => {
                             if (key.includes("dashboards")) return BarChart3;
                             if (key.includes("personalización")) return Sliders;
                             return CheckCircle;
-                          } else {
-                            // Agentes de Texto
+                                      } else {
+              // Text Agents
                             if (key.includes("guiones")) return ScrollText;
                             if (key.includes("multimedia") || key.includes("imágenes") || key.includes("video")) return ImageIcon;
                             if (key.includes("audio")) return FileAudio;
@@ -1418,7 +1418,7 @@ const AgentTypes = () => {
             let medium2 = [] as { title: string; description: string; Icon: any }[];
             let small = [] as { title: string; description: string; Icon: any }[];
 
-            if (tab === "Agentes de Texto") {
+            if (tab === "Text Agents") {
               // Texto: 4 (grande), 4 (mediana 1), 4 (mediana 2), resto a pequeñas (máx 3)
               bigHighlights = parsedFeatures.slice(0, 4);
               const restAllText = parsedFeatures.slice(4);
@@ -1466,7 +1466,7 @@ const AgentTypes = () => {
                       <ul className="space-y-3">
                         {bigHighlights.map(({ title, description, Icon }, i) => (
                           <li key={i} className="flex items-start gap-3">
-                            <Icon className={`mt-0.5 h-5 w-5 ${tab === 'Agentes de Voz' ? 'text-[#C8B4FF]' : 'text-[#86EFAC]'} transition-transform duration-300 group-hover:scale-110`} />
+                            <Icon className={`mt-0.5 h-5 w-5 ${tab === 'Voice Agents' ? 'text-[#C8B4FF]' : 'text-[#86EFAC]'} transition-transform duration-300 group-hover:scale-110`} />
                             <div className="text-sm">
                             <div className="text-white font-medium text-lg sm:text-xl">{title}</div>
                               {description && <div className="text-gray-400 leading-relaxed">{description}</div>}
@@ -1484,7 +1484,7 @@ const AgentTypes = () => {
                       <ul className="space-y-3">
                         {medium1.map(({ title, description, Icon }, i) => (
                           <li key={i} className="flex items-start gap-3">
-                            <Icon className={`mt-0.5 h-5 w-5 ${tab === 'Agentes de Voz' ? 'text-[#AD82FF]' : 'text-[#34D399]'} transition-transform duration-300 group-hover:scale-110`} />
+                            <Icon className={`mt-0.5 h-5 w-5 ${tab === 'Voice Agents' ? 'text-[#AD82FF]' : 'text-[#34D399]'} transition-transform duration-300 group-hover:scale-110`} />
                             <div className="text-sm">
                               <div className="text-white font-medium text-lg sm:text-xl">{title}</div>
                               {description && <div className="text-gray-400">{description}</div>}
@@ -1503,7 +1503,7 @@ const AgentTypes = () => {
                       <ul className="space-y-3">
                         {medium2.map(({ title, description, Icon }, i) => (
                           <li key={i} className="flex items-start gap-3">
-                            <Icon className={`mt-0.5 h-5 w-5 ${tab === 'Agentes de Voz' ? 'text-[#C8B4FF]' : 'text-[#82ECFF]'} transition-transform duration-300 group-hover:scale-110`} />
+                            <Icon className={`mt-0.5 h-5 w-5 ${tab === 'Voice Agents' ? 'text-[#C8B4FF]' : 'text-[#82ECFF]'} transition-transform duration-300 group-hover:scale-110`} />
                             <div className="text-sm">
                               <div className="text-white font-medium text-lg sm:text-xl">{title}</div>
                               {description && <div className="text-gray-400">{description}</div>}
@@ -1523,7 +1523,7 @@ const AgentTypes = () => {
                     >
                       <div className="relative z-10 flex items-start gap-3">
                         <div className="inline-flex items-center justify-center bg-white/10 p-2 rounded-lg">
-                          <Icon className={`${tab === 'Agentes de Voz' ? 'text-[#D782FF]' : 'text-[#6AB7FF]'} h-5 w-5 transition-transform duration-300 group-hover:scale-110`} />
+                          <Icon className={`${tab === 'Voice Agents' ? 'text-[#D782FF]' : 'text-[#6AB7FF]'} h-5 w-5 transition-transform duration-300 group-hover:scale-110`} />
                         </div>
                         <div>
                           <div className="font-medium text-white text-lg sm:text-xl">{title}</div>
@@ -1542,12 +1542,12 @@ const AgentTypes = () => {
             id="cta-agentes-agendar-reunion"
             data-section="agentes"
             href="/consulting"
-            aria-label="Agendar Reunión"
+            aria-label="Schedule Meeting"
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
           >
             <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase h-6 w-6 sm:h-7 sm:w-7 text-white/90"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-              <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunión</span>
+              <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
             </div>
           </a>
         </div>
@@ -1560,26 +1560,26 @@ const Results = () => {
     const results = [
         { 
             value: "30%", 
-            label: "de reducción en costos", 
-            sublabel: "frente a un humano",
+            label: "cost reduction", 
+            sublabel: "compared to a human",
             icon: <TrendingDown className="text-3xl text-white" />
         },
         { 
             value: "40%", 
-            label: "de mejora en satisfacción al cliente", 
-            sublabel: "por índice de respuesta inmediata",
+            label: "improvement in customer satisfaction", 
+            sublabel: "by immediate response rate",
             icon: <TrendingUp className="text-3xl text-white" />
         },
         { 
             value: "x5", 
-            label: "incremento en recolección de data", 
-            sublabel: "estratégica",
+            label: "increase in data collection", 
+            sublabel: "strategic",
             icon: <Zap className="text-3xl text-white" />
         },
         { 
             value: "300%", 
-            label: "de incremento en ventas", 
-            sublabel: "por seguimiento y gestión IA",
+            label: "increase in sales", 
+            sublabel: "through AI tracking and management",
             icon: <Target className="text-3xl text-white" />
         },
     ]
@@ -1628,8 +1628,8 @@ const Results = () => {
               </Parallax>
             </div>
                  <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                 <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Métricas de Impacto</h2>
-                 <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Impacto medible en las métricas que definen tu negocio</p>
+                 <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Impact Metrics</h2>
+                 <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Measurable impact on the metrics that define your business</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                     {results.map((r,i) => {
                       const raw = r.value
@@ -1665,8 +1665,8 @@ const Results = () => {
 }
 
 const IndustrySuccess = () => {
-  const [activeTab, setActiveTab] = useState("Banca")
-  const tabs = ["Banca", "Seguros", "Salud", "Inmobiliaria", "Retail"] as const
+  const [activeTab, setActiveTab] = useState("Banking")
+  const tabs = ["Banking", "Insurance", "Healthcare", "Real Estate", "Retail"] as const
   
   const industryData: Record<typeof tabs[number], {
     icon: JSX.Element;
@@ -1674,44 +1674,44 @@ const IndustrySuccess = () => {
     mainText: string;
     subText: string;
   }> = {
-    "Banca": {
+    "Banking": {
       icon: (
         <Landmark className="w-10 h-10 text-white" />
       ),
-      title: "BANCA",
-      mainText: "“Reducimos un 30% los costos operativos y elevamos la satisfacción del cliente con atención 24/7.”",
-      subText: "Director de Operaciones, Banco regional"
+      title: "BANKING",
+      mainText: "“We reduced operational costs by 30% and increased customer satisfaction with 24/7 attention.”",
+      subText: "Operations Director, Regional Bank"
     },
-    "Seguros": {
+    "Insurance": {
       icon: (
         <ShieldCheck className="w-10 h-10 text-white" />
       ),
-      title: "SEGUROS",
-      mainText: "“Agilizamos la gestión de siniestros un 60% y mejoramos el NPS con bots omnicanal.”",
-      subText: "Gerente de Operaciones, Aseguradora"
+      title: "INSURANCE",
+      mainText: "“We streamlined claims management by 60% and improved NPS with omnichannel bots.”",
+      subText: "Operations Manager, Insurance Company"
     },
-    "Salud": {
+    "Healthcare": {
       icon: (
         <HeartPulse className="w-10 h-10 text-white" />
       ),
-      title: "SALUD",
-      mainText: "“Atención inmediata 24/7 y agenda inteligente: +40% en satisfacción del paciente.”",
-      subText: "Gerente de Atención, Red de clínicas"
+      title: "HEALTHCARE",
+      mainText: "“Immediate 24/7 attention and smart scheduling: +40% in patient satisfaction.”",
+      subText: "Care Manager, Clinic Network"
     },
-    "Inmobiliaria": {
+    "Real Estate": {
       icon: (
         <Home className="w-10 h-10 text-white" />
       ),
-      title: "INMOBILIARIA",
-      mainText: "“x5 en datos de prospectos y +35% en conversión con seguimiento automatizado.”",
-      subText: "Head of Sales, Inmobiliaria"
+      title: "REAL ESTATE",
+      mainText: "“x5 in prospect data and +35% in conversion with automated follow-up.”",
+      subText: "Head of Sales, Real Estate"
     },
     "Retail": {
       icon: (
         <ShoppingBag className="w-10 h-10 text-white" />
       ),
       title: "RETAIL",
-      mainText: "“+45% en ventas online con remarketing conversacional y recomendaciones IA.”",
+      mainText: "“+45% in online sales with conversational remarketing and AI recommendations.”",
       subText: "Ecommerce Manager, Retail"
     }
   }
@@ -1743,8 +1743,8 @@ const IndustrySuccess = () => {
             <div className="w-30 h-30 bg-[#A370FF]/60 rounded-full blur-2xl animate-pulse"></div>
           </Parallax>
         </div>
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight" data-split>Más Información</h2>
+              <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
+                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight" data-split>Success Stories</h2>
         <div className="flex justify-center mb-6 sm:mb-8 px-4 industry-tabs">
           <div className="flex flex-wrap justify-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 p-2 rounded-2xl shadow-2xl shadow-black/20">
             {tabs.map(tab => (
@@ -1825,8 +1825,8 @@ const ConsultoriaSection = () => {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
         <Parallax translateY={[-8, 8]}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-6">¿Cómo podemos ayudarte?</h1>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 max-w-2xl mx-auto">Conecta con nuestro equipo de expertos en agentes de IA y descubre cómo podemos transformar tu negocio</p>
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-6">How can we help you?</h1>
+            <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 max-w-2xl mx-auto">Connect with our team of AI agent experts and discover how we can transform your business</p>
           </div>
         </Parallax>
         {/* Se removió el grid antiguo basado en items */}
@@ -1846,29 +1846,29 @@ const ConsultoriaSection = () => {
                     <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                   </svg>
                 </div>
-                <h3 className="text-2xl font-semibold text-white mb-4">Consultoría Estratégica</h3>
-                <p className="text-gray-400 mb-6 leading-relaxed">Evaluamos tus procesos y diseñamos una estrategia personalizada de automatización con agentes de IA</p>
+                <h3 className="text-2xl font-semibold text-white mb-4">Strategic Consulting</h3>
+                <p className="text-gray-400 mb-6 leading-relaxed">We evaluate your processes and design a personalized automation strategy with AI agents</p>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">Análisis de procesos</span>
+                    <span className="text-gray-300">Process analysis</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">ROI proyectado</span>
+                    <span className="text-gray-300">Projected ROI</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">Roadmap de implementación</span>
+                    <span className="text-gray-300">Implementation roadmap</span>
                   </div>
                 </div>
 
@@ -1889,29 +1889,29 @@ const ConsultoriaSection = () => {
                     <path d="M9 13v2"></path>
                   </svg>
                 </div>
-                <h3 className="text-2xl font-semibold text-white mb-4">Demo Personalizada</h3>
-                <p className="text-gray-400 mb-6 leading-relaxed">Experimenta con nuestros agentes de IA en un entorno controlado diseñado específicamente para tu industria</p>
+                <h3 className="text-2xl font-semibold text-white mb-4">Personalized Demo</h3>
+                <p className="text-gray-400 mb-6 leading-relaxed">Experience our AI agents in a controlled environment designed specifically for your industry</p>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">Demo en vivo</span>
+                    <span className="text-gray-300">Live demo</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">Casos de uso reales</span>
+                    <span className="text-gray-300">Real use cases</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">30 minutos</span>
+                    <span className="text-gray-300">30 minutes</span>
                   </div>
                 </div>
 
@@ -1927,29 +1927,29 @@ const ConsultoriaSection = () => {
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                   </svg>
                 </div>
-                <h3 className="text-2xl font-semibold text-white mb-4">Soporte Técnico</h3>
-                <p className="text-gray-400 mb-6 leading-relaxed">Nuestro equipo de expertos está disponible 24/7 para resolver cualquier consulta sobre nuestros agentes de IA</p>
+                <h3 className="text-2xl font-semibold text-white mb-4">Technical Support</h3>
+                <p className="text-gray-400 mb-6 leading-relaxed">Our team of experts is available 24/7 to resolve any queries about our AI agents</p>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">Soporte 24/7</span>
+                    <span className="text-gray-300">24/7 Support</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">Chat en vivo</span>
+                    <span className="text-gray-300">Live chat</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check-big h-5 w-5 text-green-400">
                       <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
                       <path d="m9 11 3 3L22 4"></path>
                     </svg>
-                    <span className="text-gray-300">Respuesta inmediata</span>
+                    <span className="text-gray-300">Immediate response</span>
                                           </div>
                       </div>
                     </div>
@@ -1963,12 +1963,12 @@ const ConsultoriaSection = () => {
             id="cta-consultoria-agendar-reunion"
             data-section="consultoria"
             href="/consulting"
-            aria-label="Agendar Reunión"
+            aria-label="Schedule Meeting"
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
           >
             <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Agendar Reunión</span>
+              <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
             </div>
           </a>
         </div>
@@ -1992,27 +1992,27 @@ const CTAForm = () => {
      const validateForm = () => {
          const newErrors: {[key: string]: string} = {}
          
-         if (!formData.nombre.trim()) newErrors.nombre = 'Nombre es requerido'
-         if (!formData.empresa.trim()) newErrors.empresa = 'Empresa es requerida'
-         if (!formData.email.trim()) newErrors.email = 'El email es requerido'
-         else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Email inválido'
-         else {
-             // Validar que no sea un correo personal
-             const personalDomains = ['gmail.com', 'outlook.com', 'hotmail.com', 'yahoo.com', 'yahoo.es', 'live.com', 'msn.com']
-             const emailDomain = formData.email.split('@')[1]?.toLowerCase()
-             if (personalDomains.includes(emailDomain)) {
-                 newErrors.email = 'Ingresa un correo corporativo'
-             }
-         }
-         if (!formData.telefono.trim()) {
-            newErrors.telefono = 'El celular es requerido'
-        } else {
-            const digitsOnly = formData.telefono.replace(/[^0-9]/g, ''); // Elimina todo excepto dígitos
-            if (digitsOnly.length < 7 || digitsOnly.length > 15) {
-                newErrors.telefono = 'El celular debe tener entre 7 y 15 dígitos'
+                 if (!formData.nombre.trim()) newErrors.nombre = 'Name is required'
+        if (!formData.empresa.trim()) newErrors.empresa = 'Company is required'
+        if (!formData.email.trim()) newErrors.email = 'Email is required'
+        else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Invalid email'
+        else {
+            // Validar que no sea un correo personal
+            const personalDomains = ['gmail.com', 'outlook.com', 'hotmail.com', 'yahoo.com', 'yahoo.es', 'live.com', 'msn.com']
+            const emailDomain = formData.email.split('@')[1]?.toLowerCase()
+            if (personalDomains.includes(emailDomain)) {
+                newErrors.email = 'Please enter a corporate email'
             }
         }
-        if (!formData.proceso.trim()) newErrors.proceso = 'El proceso es requerido'
+        if (!formData.telefono.trim()) {
+           newErrors.telefono = 'Phone number is required'
+       } else {
+           const digitsOnly = formData.telefono.replace(/[^0-9]/g, ''); // Elimina todo excepto dígitos
+           if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+               newErrors.telefono = 'Phone number must be between 7 and 15 digits'
+           }
+       }
+       if (!formData.proceso.trim()) newErrors.proceso = 'Process is required'
          
          setErrors(newErrors)
          return Object.keys(newErrors).length === 0
@@ -2076,8 +2076,8 @@ const CTAForm = () => {
                      <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl"></div>
                      <div className="relative z-10">
                          <div className="text-center mb-6 sm:mb-8 md:mb-12">
-                             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Escala tu Negocio con Nosotros</h2>
-                             <p className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto">Recibe una llamada para implementar IA funcional adaptada a tu empresa</p>
+                                                         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Scale Your Business With Us</h2>
+                            <p className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto">Receive a call to implement functional AI adapted to your company</p>
                          </div>
                          
                          {isSubmitted ? (
@@ -2088,8 +2088,8 @@ const CTAForm = () => {
                                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                                          </svg>
                                      </div>
-                                     <h3 className="text-2xl font-bold text-white mb-2">¡Mensaje Enviado!</h3>
-                                     <p className="text-gray-400">Nos contactaremos contigo muy pronto</p>
+                                                                         <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
+                                    <p className="text-gray-400">We will contact you very soon</p>
                                  </div>
                              </div>
                          ) : (
@@ -2105,13 +2105,13 @@ const CTAForm = () => {
                                                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                                                  </svg>
                                              </div>
-                                             <Input 
-                                                 type="text" 
-                                                 placeholder="Nombre Completo *" 
-                                                 value={formData.nombre}
-                                                 onChange={(e) => handleChange('nombre', e.target.value)}
-                                                 className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.nombre ? 'border-red-500' : ''}`}
-                                             />
+                                                                                         <Input 
+                                                type="text" 
+                                                placeholder="Full Name *" 
+                                                value={formData.nombre}
+                                                onChange={(e) => handleChange('nombre', e.target.value)}
+                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.nombre ? 'border-red-500' : ''}`}
+                                            />
                                          </div>
                                          {errors.nombre && (
                                            <div role="alert" className="relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground text-foreground bg-red-500/10 border-red-500/20 mt-2">
@@ -2132,13 +2132,13 @@ const CTAForm = () => {
                                                      <polyline points="9,22 9,12 15,12 15,22"></polyline>
                                                  </svg>
                                              </div>
-                                             <Input 
-                                                 type="text" 
-                                                 placeholder="Nombre de la Empresa *" 
-                                                 value={formData.empresa}
-                                                 onChange={(e) => handleChange('empresa', e.target.value)}
-                                                 className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.empresa ? 'border-red-500' : ''}`}
-                                             />
+                                                                                         <Input 
+                                                type="text" 
+                                                placeholder="Company Name *" 
+                                                value={formData.empresa}
+                                                onChange={(e) => handleChange('empresa', e.target.value)}
+                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.empresa ? 'border-red-500' : ''}`}
+                                            />
                                          </div>
                                          {errors.empresa && (
                                            <div role="alert" className="relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground text-foreground bg-red-500/10 border-red-500/20 mt-2">
@@ -2162,13 +2162,13 @@ const CTAForm = () => {
                                                      <polyline points="22,6 12,13 2,6"></polyline>
                                                  </svg>
                                              </div>
-                                             <Input 
-                                                 type="email" 
-                                                 placeholder="Email Corporativo *" 
-                                                 value={formData.email}
-                                                 onChange={(e) => handleChange('email', e.target.value)}
-                                                 className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.email ? 'border-red-500' : ''}`}
-                                             />
+                                                                                         <Input 
+                                                type="email" 
+                                                placeholder="Corporate Email *" 
+                                                value={formData.email}
+                                                onChange={(e) => handleChange('email', e.target.value)}
+                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.email ? 'border-red-500' : ''}`}
+                                            />
                                          </div>
                                          {errors.email && (
                                            <div role="alert" className="relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground text-foreground bg-red-500/10 border-red-500/20 mt-2">
@@ -2210,13 +2210,13 @@ const CTAForm = () => {
                                                  <line x1="12" x2="12" y1="17" y2="17"></line>
                                              </svg>
                                          </div>
-                                         <Input 
-                                             type="text" 
-                                             placeholder="¿En qué proceso busca mejorar? *" 
-                                             value={formData.proceso}
-                                             onChange={(e) => handleChange('proceso', e.target.value)}
-                                             className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.proceso ? 'border-red-500' : ''}`}
-                                         />
+                                                                                 <Input 
+                                            type="text" 
+                                            placeholder="Which process are you looking to improve? *" 
+                                            value={formData.proceso}
+                                            onChange={(e) => handleChange('proceso', e.target.value)}
+                                            className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.proceso ? 'border-red-500' : ''}`}
+                                        />
                                      </div>
                                      {errors.proceso && (
                                        <div role="alert" className="relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground text-foreground bg-red-500/10 border-red-500/20 mt-2">
@@ -2243,12 +2243,12 @@ const CTAForm = () => {
                                              </svg>
                                              Enviando...
                                          </span>
-                                       ) : 'Recibir Llamada y Agendar Consultoría'}
+                                       ) : 'Receive Call and Schedule Consulting'}
                                  </Button>
                                  
-                                 <p className="text-center text-xs sm:text-sm text-gray-500 mt-4">
-                                     * Campos obligatorios. Tus datos están protegidos y no serán compartidos.
-                                 </p>
+                                                                 <p className="text-center text-xs sm:text-sm text-gray-500 mt-4">
+                                    * Required fields. Your data is protected and will not be shared.
+                                </p>
                     </form>
                          )}
                      </div>
