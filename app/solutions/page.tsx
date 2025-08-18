@@ -533,7 +533,7 @@ export default function SolutionsPage() {
                               <Link
                                 href="/#contacto"
                                 aria-label="Agendar consultoría"
-                                className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:!w-5 [&_svg]:!h-5 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-3 sm:px-5 md:px-6 h-10 text-sm sm:text-base transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-full max-w-[240px] sm:max-w-none sm:w-auto"
+                                className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:!w-5 [&_svg]:!h-5 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-3 sm:px-5 md:px-6 h-10 text-sm sm:text-base transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-full max-w-[420px] sm:max-w-[350px]"
                               >
                                 <div className="relative z-10 flex items-center justify-center gap-2">
                                   <ChevronRight className="text-white/90" />
@@ -543,7 +543,7 @@ export default function SolutionsPage() {
                               <Link
                                 href="/#metodologia"
                                 aria-label="Ver metodología"
-                                className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:!w-5 [&_svg]:!h-5 [&_svg]:shrink-0 h-10 group relative rounded-2xl px-3 sm:px-5 md:px-6 text-sm sm:text-base transition-all duration-300 w-full max-w-[240px] sm:max-w-none sm:w-auto border border-[#374151] bg-[#0A0A0A] text-white hover:bg-[#1A1A1C]"
+                                className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:!w-5 [&_svg]:!h-5 [&_svg]:shrink-0 h-10 group relative rounded-2xl px-3 sm:px-5 md:px-6 text-sm sm:text-base transition-all duration-300 w-full max-w-[420px] sm:max-w-[350px] border border-[#374151] bg-[#0A0A0A] text-white hover:bg-[#1A1A1C]"
                               >
                                 <div className="relative z-10 flex items-center justify-center gap-2">
                                   <ChevronRight className="text-white/90" />

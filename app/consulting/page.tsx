@@ -222,8 +222,8 @@ const ConsultingPage = () => {
         <div className="absolute inset-0 bg-black/50" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto text-center relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-4 sm:space-y-6 md:space-y-8">
-            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
+          <div className="max-w-3xl mx-auto text-center relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-8 sm:space-y-12 md:space-y-16">
+            <h1 className="text-3xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
               Your Business Doesn't Need More Staff...
               <br className="block sm:hidden" />
               <br className="hidden sm:block" />
@@ -231,11 +231,11 @@ const ConsultingPage = () => {
                 It Needs Intelligence Selling 24/7
               </span>
             </h1>
-            <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
               Increase productivity and transform your business
             </p>
 
-            <div className="mt-10 relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-black/40 mx-auto">
+            <div className="mt-20 sm:mt-24 md:mt-32 relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-black/40 mx-auto">
               <iframe
                 className="absolute inset-0 w-full h-full"
                 src="https://www.youtube.com/embed/eFiQ1ypksBM"
@@ -253,9 +253,9 @@ const ConsultingPage = () => {
                 data-section="consulting"
                 href="/meeeting/form/1"
                 aria-label="Schedule Meeting"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-full max-w-[240px] sm:max-w-none sm:w-auto min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-full max-w-[420px] sm:max-w-[350px] min-h-[48px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
               >
-                <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+                <div className="relative z-10 flex items-center justify-center space-x-2 sm:space-x-3">
                   <CalendarClock className="h-6 w-6 sm:h-7 sm:w-7 text-white/90" />
                   <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
                 </div>
@@ -268,7 +268,7 @@ const ConsultingPage = () => {
       </section>
 
       {/* COMPARISON */}
-      <section className="relative bg-gradient-to-br from-[#6AB7FF]/10 via-[#6AB7FF]/8 to-[#6AB7FF]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#6AB7FF]/10 via-[#6AB7FF]/8 to-[#6AB7FF]/12 py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <Parallax translateY={[-100, 100]} speed={0} className="absolute top-24 left-24">
             <div className="w-40 h-40 bg-[#9CA3AF]/60 rounded-full blur-3xl animate-pulse" />
@@ -280,7 +280,7 @@ const ConsultingPage = () => {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:border-white/20">
-              <h3 className="text-2xl font-semibold mb-2">Current customer experience</h3>
+              <h3 className="text-3xl sm:text-2xl font-semibold mb-2">Current customer experience</h3>
               <ul className="mt-4 space-y-3 text-gray-300">
                 {['Human limitations', 'High costs', 'Unsatisfied customers', 'Manual processes'].map((t) => (
                   <li key={t} className="flex items-center gap-3">
@@ -291,7 +291,7 @@ const ConsultingPage = () => {
               </ul>
             </div>
             <div className="group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:border-white/20">
-              <h3 className="text-2xl font-semibold mb-1">Experience with conversational AI Agents</h3>
+              <h3 className="text-3xl sm:text-2xl font-semibold mb-1">Experience with conversational AI Agents</h3>
               <div className="text-sm text-gray-400 mb-4">Text and Voice</div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {comparisonRight.map((f, i) => (

@@ -3,7 +3,7 @@
 import React from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { Parallax } from 'react-scroll-parallax'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -216,7 +216,7 @@ const MeetingFormPage = () => {
   return (
     <div className="bg-black text-white">
       <main className="relative bg-[#0A0A0A]">
-        <section className="relative min-h-[60vh] py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
+        <section className="relative min-h-screen sm:min-h-[60vh] flex flex-col justify-center sm:justify-start py-12 pb-20 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
           <div className="absolute inset-0 opacity-10">
             <Parallax translateY={[-80, 80]} speed={0} className="absolute top-24 left-24">
               <div className="w-40 h-40 bg-[#7423FF]/40 rounded-full blur-3xl animate-pulse" />
@@ -226,19 +226,18 @@ const MeetingFormPage = () => {
             </Parallax>
           </div>
 
-          <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center w-full">
             <div className="mb-6">
-              <div className="text-xs text-gray-400">Question {question.id} of {TOTAL_STEPS}</div>
-              <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
+                             <div className="fixed top-20 left-0 right-0 z-50 lg:fixed lg:top-20 lg:left-0 lg:right-0 lg:z-50 sm:relative sm:mt-10 h-2 bg-white/10 overflow-hidden">
                 <div ref={progressFillRef} id="progress-fill" className="h-full bg-gradient-to-r from-[#5E17EB] to-[#7423FF]" style={{ width: 0 }} />
               </div>
             </div>
-            <h2 className="mt-12 sm:mt-16 md:mt-20 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+                         <h2 className="mt-24 sm:mt-16 md:mt-20 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
               <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Schedule Meeting</span>
             </h2>
-            <div ref={contentRef} className="mt-10 sm:mt-12 md:mt-14 rounded-2xl border bg-[#1C1C1C] border-[#374151] p-6 sm:p-8 backdrop-blur-md">
+            <div ref={contentRef} className="mt-5 sm:mt-7 md:mt-9 rounded-2xl border bg-[#1C1C1C] border-[#374151] p-6 sm:p-8 backdrop-blur-md">
               <div className="flex items-center justify-between mb-4 sm:mb-6">
-                <button onClick={goBack} aria-label="Back" className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-gray-200">
+                <button onClick={goBack} aria-label="Back" className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-[#5500FF] bg-[#5500FF]/20 hover:bg-[#5500FF]/30 text-[#5500FF] hover:text-[#5500FF] transition-all duration-200">
                   <ArrowLeft className="w-5 h-5" />
                 </button>
                 <div className="flex-1" />
@@ -296,17 +295,19 @@ const MeetingFormPage = () => {
                 {error && <p className="text-sm text-red-400 pt-1">{error}</p>}
               </div>
 
-              <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
-                <button
-                  id="cta-meeting-continue"
-                  data-section="meeting-form"
-                  onClick={validateAndContinue}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-2xl bg-gradient-to-r from-[#5E17EB] to-[#7423FF] hover:from-[#5E17EB]/90 hover:to-[#7423FF]/90 transition-all hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-[1.02] w-full sm:w-auto"
-                >
-                  <span className="text-sm font-medium">Continue</span>
-                </button>
-              </div>
-            </div>
+                                          </div>
+             
+             <div className="mt-8 flex items-center justify-center">
+               <button
+                 id="cta-meeting-continue"
+                 data-section="meeting-form"
+                 onClick={validateAndContinue}
+                 className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-2xl bg-gradient-to-r from-[#5E17EB] to-[#7423FF] hover:from-[#5E17EB]/90 hover:to-[#7423FF]/90 transition-all hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-[1.02] w-full sm:w-auto"
+               >
+                 <span className="text-sm font-medium">Continue</span>
+                 <ArrowRight className="w-4 h-4" />
+               </button>
+             </div>
           </div>
         </section>
       </main>

@@ -75,7 +75,7 @@ const CalendarPage = () => {
   return (
     <div className="bg-black text-white">
       <main className="relative bg-[#0A0A0A]">
-        <section className="relative min-h-[70vh] py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
+        <section className="relative min-h-screen sm:min-h-[70vh] py-8 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
           <div className="absolute inset-0 opacity-10">
             <Parallax translateY={[-80, 80]} speed={0} className="absolute top-24 left-24">
               <div className="w-40 h-40 bg-[#7423FF]/40 rounded-full blur-3xl animate-pulse" />
@@ -85,13 +85,13 @@ const CalendarPage = () => {
             </Parallax>
           </div>
 
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+          <div className="relative max-w-5xl mx-auto px-3 sm:px-6 text-center">
+            <h1 className="text-3xl sm:text-3xl lg:text-4xl font-bold tracking-tight mt-16 sm:mt-0">
               <span className="block bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Select date and time</span>
             </h1>
-            <p className="text-gray-400 mt-3">Schedule your Discovery Call (45m) via Google Meet. Time zone automatically detected.</p>
+            <p className="text-sm sm:text-base text-gray-400 mt-4 sm:mt-3">Schedule your Discovery Call (45m) via Google Meet. Time zone automatically detected.</p>
 
-            <div className="calendar-shell mt-10 sm:mt-12 md:mt-14 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md p-2 sm:p-4 w-full" style={{ height: '70vh', minHeight: 560 }}>
+            <div className="calendar-shell mt-6 sm:mt-12 md:mt-14 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md p-3 sm:p-4 w-full h-[60vh] sm:h-[70vh] min-h-[430px] sm:min-h-[560px]">
               <Cal namespace="discovery-call-es"
                 calLink="uplabs-ai/discovery-call-es"
                 style={{ width: "100%", height: "100%", overflow: "scroll" }}

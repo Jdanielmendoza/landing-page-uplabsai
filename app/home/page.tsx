@@ -120,7 +120,7 @@ const PhoneCountrySelector = ({ value, onChange }: { value: string; onChange: (v
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center space-x-2 bg-black/30 border border-gray-600 text-white px-3 py-2 rounded-md focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 w-24"
+            className="flex items-center space-x-2 bg-black/30 border border-gray-600 text-white px-3 py-2 rounded-md focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-10 sm:h-12 w-20 sm:w-24"
           >
             <span className="text-lg">{selectedCountry.flag}</span>
             <span className="text-sm">{selectedCountry.dialCode}</span>
@@ -154,7 +154,7 @@ const PhoneCountrySelector = ({ value, onChange }: { value: string; onChange: (v
           placeholder="Phone" 
           value={value.replace(/^\+\d+\s*/, '')} // Mostrar solo el número sin código
           onChange={handlePhoneChange}
-          className="flex w-full rounded-md border px-3 py-2 ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base"
+          className="flex w-full rounded-md border px-3 py-2 ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-10 sm:h-12 text-sm sm:text-base"
         />
       </div>
     </div>
@@ -193,7 +193,7 @@ const Header = () => {
             className="hover:opacity-80 transition-opacity duration-200 touch-manipulation p-1"
             aria-label="Go to top"
           >
-            <img src="/logo-uplabs-svg.svg" alt="UPLABS AI" className="h-5 sm:h-6 md:h-8" />
+            <img src="/logo-uplabs-svg.svg" alt="UPLABS AI" className="h-6 sm:h-5 md:h-6" />
           </button>
         </div>
         
@@ -255,21 +255,21 @@ const Header = () => {
         <nav className="px-4 sm:px-6 py-4 sm:py-6 space-y-2 sm:space-y-4">
           <button 
             onClick={() => scrollToSection('soluciones')} 
-            className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3"
+            className="block w-full text-left text-gray-300 hover:text-white transition-colors py-2.5 text-base font-medium rounded-lg hover:bg-white/5 px-3"
           >
             Solutions
           </button>
           
           <button 
             onClick={() => scrollToSection('exito')} 
-            className="block w-full text-left text-gray-300 hover:text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg hover:bg-white/5 px-3"
+            className="block w-full text-left text-gray-300 hover:text-white transition-colors py-2.5 text-base font-medium rounded-lg hover:bg-white/5 px-3"
           >
             Success Stories
           </button>
           
           <Link 
             href="/consulting" 
-            className="block w-full text-left text-white transition-colors py-3 text-base sm:text-sm font-medium rounded-lg bg-[#5E17EB] hover:bg-[#5E17EB]/90 px-3"
+            className="block w-full text-left text-white transition-colors py-2.5 text-base font-medium rounded-lg bg-[#5E17EB] hover:bg-[#5E17EB]/90 px-3"
           >
             Schedule Meeting
           </Link>
@@ -799,7 +799,7 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
        {/* Mobile-optimized content */}
        <div id="hero-group" className="relative z-10 px-4 sm:px-6 py-8 sm:py-16 md:py-20 space-y-4 sm:space-y-6 md:space-y-8">
                  {/* Mobile-optimized title */}
-        <h1 id="hero-title" className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
+        <h1 id="hero-title" className="text-3xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto px-2">
           Artificial Intelligence to
           <br className="block sm:hidden" />
           <br className="hidden sm:block" />
@@ -809,12 +809,12 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
         </h1>
         
         {/* Mobile-optimized description */}
-        <p id="hero-sub" className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
+        <p id="hero-sub" className="text-lg sm:text-sm md:text-base lg:text-lg xl:text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed px-2 sm:px-4">
           Increase productivity and transform your business
         </p>
          
          {/* Mobile-optimized animation container */}
-         <div id="hero-canvas" className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[260px] sm:h-[300px] md:h-[420px] lg:h-[540px] xl:h-[640px]">
+         <div id="hero-canvas" className="flex justify-center pt-4 sm:pt-8 md:pt-12 lg:pt-16 h-[320px] sm:h-[300px] md:h-[420px] lg:h-[540px] xl:h-[580px]">
            <HeroAnimation userLevel={micLevel} assistantLevel={assistantLevel} />
          </div>
          
@@ -822,12 +822,12 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
          <div className="flex flex-col items-center gap-4 pt-8 sm:pt-8 md:pt-12 lg:pt-16 px-4">
            <Button 
              onClick={handleVoiceClick}
-             id="cta-hero-agente-ia" data-section="hero" className="group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 overflow-hidden ring-1 ring-white/10"
+             id="cta-hero-agente-ia" data-section="hero" className="group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-sm w-full max-w-[420px] sm:max-w-[300px] min-h-[48px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 overflow-hidden ring-1 ring-white/10"
              aria-label={isCalling ? "End call with AI agent" : isStarting ? "Connecting to AI" : "Talk to our voice AI agent"}
              disabled={isStarting}
            >
             <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-0 h-[140%] w-10 -translate-y-1/2 -translate-x-full rotate-12 bg-white/15 blur-sm opacity-0 group-hover:opacity-100 group-hover:translate-x-[750%] transition-all duration-700 ease-out rounded-[inherit]" />
-             <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+             <div className="relative z-10 flex items-center justify-center space-x-2 sm:space-x-3">
                {isStarting ? (
                  <Loader2 className="h-6 w-6 sm:h-7 sm:w-7 text-white/90 animate-spin" />
                ) : isCalling ? (
@@ -835,12 +835,12 @@ const HeroAnimation = ({ userLevel = 0, assistantLevel = 0 }: { userLevel?: numb
                ) : (
                  <Mic className="h-6 w-6 sm:h-7 sm:w-7 text-white/90" />
                )}
-                             <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">
+               <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">
                 {isStarting ? 'Connecting to AI…' : isCalling ? 'End Call' : 'Talk to Our AI Agent'}
               </span>
              </div>
            </Button>
-           <div className="flex justify-center mt-2">
+           <div className="w-full flex justify-center mt-2">
              <DelayedButton />
            </div>
          </div>
@@ -861,11 +861,11 @@ const DelayedButton = () => {
   return (
     <Button 
       asChild
-      className="mt-2.5 group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-1000 border border-white/10 w-[350px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-110 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 opacity-100 scale-100 blur-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 animate-[bounce_2s_ease-in-out_infinite]"
+                        className="mt-2.5 group relative text-white rounded-2xl px-4 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-1000 border border-white/10 w-full max-w-[420px] sm:max-w-[350px] min-h-[48px] sm:min-h-[48px] md:min-h-[56px] hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-110 transform-gpu [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7 opacity-100 scale-100 blur-0 bg-gradient-to-r from-purple-600 to-indigo-500"
       aria-label="Schedule Meeting"
     >
      <Link id="cta-hero-agendar-reunion" data-section="hero" href="/consulting">
-        <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+        <div className="relative z-10 flex items-center justify-center space-x-2 sm:space-x-3">
          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
           <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
         </div>
@@ -885,7 +885,7 @@ const Methodology = () => {
     })()
   }, [])
   return (
-          <section id="metodologia" className="relative bg-gradient-to-br from-[#897FD2]/10 via-[#897FD2]/8 to-[#897FD2]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
+          <section id="metodologia" className="relative bg-gradient-to-br from-[#897FD2]/10 via-[#897FD2]/8 to-[#897FD2]/12 py-8 sm:py-16 md:py-20 lg:py-24 xl:py-28 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
       {/* Parallax Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <Parallax translateY={[-80, 80]} speed={0} className="absolute top-16 left-8">
@@ -897,58 +897,58 @@ const Methodology = () => {
       </div>
     <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
       <Parallax translateY={[-10, 10]}>
-                       <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Methodology</h2>
-        <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">We integrate AI into your company in 3 steps</p>
+                       <h2 className="text-3xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Methodology</h2>
+        <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-8 sm:mb-16 max-w-3xl mx-auto leading-relaxed">We integrate AI into your company in 3 steps</p>
       </Parallax>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
-         <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
+         <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-5 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(124, 58, 237, 0.15), transparent 100%)"}}></div>
           <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="relative z-10">
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
-              <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">1</span>
+              <span className="step-num text-indigo-400 text-4xl sm:text-6xl md:text-7xl font-bold block text-center">1</span>
             </div>
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Diagnosis</h3>
+            <h3 className="text-xl sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Diagnosis</h3>
               <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">We understand your processes and identify AI integration opportunities with high ROI</p>
           </div>
         </div>
-                 <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
+                 <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-5 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(124, 58, 237, 0.15), transparent 100%)"}}></div>
            <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
            <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="relative z-10">
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
-              <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">2</span>
+              <span className="step-num text-indigo-400 text-4xl sm:text-6xl md:text-7xl font-bold block text-center">2</span>
             </div>
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors.duration-300 group-hover:text-purple-100">Adaptation</h3>
+            <h3 className="text-xl sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors.duration-300 group-hover:text-purple-100">Adaptation</h3>
                <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">We adjust our solutions to your processes and systems</p>
           </div>
         </div>
-         <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
+         <div className="meth-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-xl p-5 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden transform-gpu">
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(124, 58, 237, 0.15), transparent 100%)"}}></div>
           <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
           <div className="relative z-10">
             <div className="mb-4 inline-block transition-all duration-300 group-hover:scale-110">
-              <span className="step-num text-indigo-400 text-5xl sm:text-6xl md:text-7xl font-bold block text-center">3</span>
+              <span className="step-num text-indigo-400 text-4xl sm:text-6xl md:text-7xl font-bold block text-center">3</span>
             </div>
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Implementation</h3>
+            <h3 className="text-xl sm:text-xl lg:text-2xl font-semibold text-white mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-purple-100">Implementation</h3>
               <p className="text-sm sm:text-base lg:text-lg text-gray-400 transition-colors duration-300 group-hover:text-gray-300 leading-relaxed">We guide your team in system adoption through the post-integration support phase</p>
           </div>
         </div>
  
         
       </div>
-      <div className="mt-16 sm:mt-16 md:mt-20 flex.justify-center">
+              <div className="mt-12 sm:mt-16 md:mt-20 flex justify-center">
         <a
           id="cta-metodologia-agendar-reunion"
           data-section="metodologia"
           href="/consulting"
           aria-label="Schedule Meeting"
-          className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
+          className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-full max-w-[420px] sm:max-w-[350px] min-h-[48px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
         >
-          <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+          <div className="relative z-10 flex items-center justify-center space-x-2 sm:space-x-3">
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
             <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
           </div>
@@ -968,48 +968,10 @@ const Methodology = () => {
         { title: "Process Automation", description: "We survey your key processes, identify optimization opportunities and build innovation on your current operations.", icon: <BotMessageSquare className="h-6 w-6 text-indigo-400"/> },
     ]
     
-    useLayoutEffect(() => {
-      (async () => {
-        const { gsap } = await import('gsap')
-        const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-        gsap.registerPlugin(ScrollTrigger)
-        // Streaming reveal for solution cards
-        gsap.set('.solution-card', { opacity: 0, y: 40, scale: 0.96 })
-        ScrollTrigger.batch('.solution-card', {
-          start: TRIGGER_START,
-          onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power3.out', stagger: { each: 0.08 } }),
-          onLeaveBack: batch => gsap.to(batch, { opacity: 0.6, y: 20, duration: 0.4, ease: 'power2.out' }),
-          once: false,
-        })
-        // Clip/glow remains for first entry
-        const cards = gsap.utils.toArray<HTMLElement>('.solution-card')
-        cards.forEach(card => {
-          gsap.fromTo(card, { clipPath: 'inset(0 100% 0 0)' }, {
-            clipPath: 'inset(0 0% 0 0)', duration: 0.7, ease: 'power2.out',
-            scrollTrigger: { trigger: card, start: TRIGGER_START, once: true }
-          })
-        })
-        // Tilt-on-mouse WOW
-        cards.forEach(card => {
-          const onMove = (e: MouseEvent) => {
-            const rect = card.getBoundingClientRect()
-            const cx = rect.left + rect.width / 2
-            const cy = rect.top + rect.height / 2
-            const dx = (e.clientX - cx) / rect.width
-            const dy = (e.clientY - cy) / rect.height
-            gsap.to(card, { rotationY: dx * -12, rotationX: dy * 12, transformPerspective: 900, transformOrigin: 'center', duration: 0.3, ease: 'power2.out' })
-          }
-          const onLeave = () => gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.45, ease: 'power3.out' })
-          card.addEventListener('mousemove', onMove)
-          card.addEventListener('mouseleave', onLeave)
-          ;(card as any)._tiltCleanup = () => { card.removeEventListener('mousemove', onMove); card.removeEventListener('mouseleave', onLeave) }
-        })
-        return () => { cards.forEach((c: any) => c?._tiltCleanup?.()) }
-      })()
-    }, [])
+    // Animaciones eliminadas por solicitud del usuario
 
     return (
-      <section id="soluciones" className="relative bg-gradient-to-br from-[#AA89FA]/10 via-[#AA89FA]/8 to-[#AA89FA]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
+      <section id="soluciones" className="relative bg-gradient-to-br from-[#AA89FA]/10 via-[#AA89FA]/8 to-[#AA89FA]/12 py-8 sm:py-16 md:py-20 lg:py-24 xl:py-28 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
         {/* Parallax Background Elements */}
         <div className="absolute inset-0 opacity-10">
           <Parallax translateY={[-100, 100]} speed={0} className="absolute top-32 right-20">
@@ -1021,14 +983,14 @@ const Methodology = () => {
         </div>
          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 text-center">
                  <Parallax translateY={[-8, 8]}>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Solutions</h2>
-                                        <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-4xl mx-auto leading-relaxed">AI-built agents and automations to scale operational efficiency</p>
+          <h2 className="text-3xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Solutions</h2>
+                                        <p className="text-lg sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-4xl mx-auto leading-relaxed">AI-built agents and automations to scale operational efficiency</p>
                  </Parallax>
                  
                  {/* Grid unificado - 12 columnas con tamaños por popularidad */}
-                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
                      {/* Generación de Leads - grande (col-span-8) */}
-                    <div className="solution-card md:col-span-8 group relative bg-gradient-to-br from-[#897FD2]/20 to-[#AA89FA]/10 border border-[#897FD2]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#897FD2]/30 hover:border-[#897FD2]/50 hover:shadow-2xl hover:shadow-[#897FD2]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-8 group relative bg-gradient-to-br from-[#897FD2]/20 to-[#AA89FA]/10 border border-[#897FD2]/30 rounded-xl p-5 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#897FD2]/30 hover:border-[#897FD2]/50 hover:shadow-2xl hover:shadow-[#897FD2]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(137, 127, 210, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#897FD2]/20 to-[#897FD2]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#AA89FA]/20 to-[#AA89FA]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1042,7 +1004,7 @@ const Methodology = () => {
                     </div>
  
                      {/* Atención al Cliente - mediana (col-span-4) */}
-                    <div className="solution-card md:col-span-4 group relative bg-gradient-to-br from-[#FF89ED]/20 to-[#FF89ED]/10 border border-[#FF89ED]/30 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#FF89ED]/30 hover:border-[#FF89ED]/50 hover:shadow-2xl hover:shadow-[#FF89ED]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-4 group relative bg-gradient-to-br from-[#FF89ED]/20 to-[#FF89ED]/10 border border-[#FF89ED]/30 rounded-xl p-5 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#FF89ED]/30 hover:border-[#FF89ED]/50 hover:shadow-2xl hover:shadow-[#FF89ED]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(255, 137, 237, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#FF89ED]/20 to-[#FF89ED]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#FF89ED]/20 to-[#FF89ED]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1056,7 +1018,7 @@ const Methodology = () => {
                     </div>
  
                      {/* Automatización de Procesos - mediana (col-span-6) */}
-                    <div className="solution-card md:col-span-6 group relative bg-gradient-to-br from-[#6AB7FF]/20 to-[#6AB7FF]/10 border border-[#6AB7FF]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#6AB7FF]/30 hover:border-[#6AB7FF]/50 hover:shadow-2xl hover:shadow-[#6AB7FF]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-6 group relative bg-gradient-to-br from-[#6AB7FF]/20 to-[#6AB7FF]/10 border border-[#6AB7FF]/30 rounded-xl p-5 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#6AB7FF]/30 hover:border-[#6AB7FF]/50 hover:shadow-2xl hover:shadow-[#6AB7FF]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(106, 183, 255, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#6AB7FF]/20 to-[#6AB7FF]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#6AB7FF]/20 to-[#6AB7FF]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1070,7 +1032,7 @@ const Methodology = () => {
                     </div>
  
                      {/* Cobranzas - pequeña (col-span-3) */}
-                    <div className="solution-card md:col-span-3 group relative bg-gradient-to-br from-[#89FAB7]/20 to-[#89FAB7]/10 border border-[#89FAB7]/30 rounded-xl p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#89FAB7]/30 hover:border-[#89FAB7]/50 hover:shadow-2xl hover:shadow-[#89FAB7]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-3 group relative bg-gradient-to-br from-[#89FAB7]/20 to-[#89FAB7]/10 border border-[#89FAB7]/30 rounded-xl p-5 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#89FAB7]/30 hover:border-[#89FAB7]/50 hover:shadow-2xl hover:shadow-[#89FAB7]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(137, 250, 183, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#89FAB7]/20 to-[#89FAB7]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#89FAB7]/20 to-[#89FAB7]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1084,7 +1046,7 @@ const Methodology = () => {
                     </div>
  
                      {/* Encuestas - pequeña (col-span-3) */}
-                    <div className="solution-card md:col-span-3 group relative bg-gradient-to-br from-[#A370FF]/20 to-[#A370FF]/10 border border-[#A370FF]/30 rounded-xl p-4 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#A370FF]/30 hover:border-[#A370FF]/50 hover:shadow-2xl hover:shadow-[#A370FF]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
+                    <div className="solution-card md:col-span-3 group relative bg-gradient-to-br from-[#A370FF]/20 to-[#A370FF]/10 border border-[#A370FF]/30 rounded-xl p-5 sm:p-6 md:p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#A370FF]/30 hover:border-[#A370FF]/50 hover:shadow-2xl hover:shadow-[#A370FF]/30 hover:scale-105 text-left overflow-hidden transform-gpu">
                          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(163, 112, 255, 0.25), transparent 100%)"}}></div>
                          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#A370FF]/20 to-[#A370FF]/10 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                          <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-[#A370FF]/20 to-[#A370FF]/10 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1202,7 +1164,7 @@ const Methodology = () => {
     }, [])
 
     return (
-      <section id="ventajas" className="relative bg-gradient-to-br from-[#FF89ED]/10 via-[#FF89ED]/8 to-[#FF89ED]/12 py-12 sm:py-16 md:py-20 lg:py-24 xl:py-24 text-white overflow-hidden" style={{ scrollMarginTop: '100px' }}>
+      <section id="ventajas" className="relative bg-gradient-to-br from-[#FF89ED]/10 via-[#FF89ED]/8 to-[#FF89ED]/12 py-8 sm:py-16 md:py-20 lg:py-24 xl:py-28 text-white overflow-hidden" style={{ scrollMarginTop: '100px' }}>
         {/* Parallax Background Elements */}
         <div className="absolute inset-0 opacity-10">
           <Parallax translateY={[-90, 90]} speed={0} className="absolute top-16 left-8">
@@ -1213,16 +1175,16 @@ const Methodology = () => {
           </Parallax>
             </div>
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 sm:mb-6 leading-tight" data-split>Key Benefits</h2>
-         <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Real and measurable differentiators</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-x-8 sm:gap-y-14 md:gap-x-10 md:gap-y-16 text-center">
+                         <h2 className="text-3xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 sm:mb-6 leading-tight" data-split>Key Benefits</h2>
+                   <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-8 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Real and measurable differentiators</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-6 sm:gap-x-8 sm:gap-y-12 md:gap-x-10 md:gap-y-14 text-center">
             {finalOrder.map(item => (
               <div key={item.key} className="adv-card group cursor-pointer">
             <div className="mb-2 sm:mb-3 flex justify-center">
                   {item.icon}
             </div>
                 <p className="font-bold text-base sm:text-lg md:text-xl transition-all duration-300 group-hover:scale-110">{item.small}</p>
-                <p className="font-thin text-2xl sm:text-3xl md:text-4xl tracking-wider transition-all duration-300 group-hover:scale-110">{item.big}</p>
+                <p className="font-thin text-3xl sm:text-3xl md:text-4xl tracking-wider transition-all duration-300 group-hover:scale-110">{item.big}</p>
           </div>
             ))}
         </div>
@@ -1326,7 +1288,7 @@ const AgentTypes = () => {
       </div>
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight">
+        <h2 className="text-3xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight">
           AI Agents
         </h2>
         
@@ -1445,7 +1407,7 @@ const AgentTypes = () => {
                       <div className="mb-6 inline-flex items-center justify-center bg-white/10 p-6 rounded-xl">
                         {data.icon}
                       </div>
-                      <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-3 will-change-transform origin-center transition-transform duration-300 ease-out transform-gpu hover:scale-[1.01]">
+                      <h3 className="text-3xl sm:text-3xl font-semibold text-white mb-3 will-change-transform origin-center transition-transform duration-300 ease-out transform-gpu hover:scale-[1.01]">
                         {data.title}
                       </h3>
                       
@@ -1529,9 +1491,9 @@ const AgentTypes = () => {
             data-section="agentes"
             href="/consulting"
             aria-label="Schedule Meeting"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-full max-w-[420px] sm:max-w-[350px] min-h-[48px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
           >
-            <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+            <div className="relative z-10 flex items-center justify-center space-x-2 sm:space-x-3">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase h-6 w-6 sm:h-7 sm:w-7 text-white/90"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
               <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
             </div>
@@ -1603,7 +1565,7 @@ const Results = () => {
     }, [])
 
     return (
-      <section id="resultados" className="relative bg-gradient-to-br from-[#A370FF]/10 via-[#A370FF]/8 to-[#A370FF]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
+      <section id="resultados" className="relative bg-gradient-to-br from-[#A370FF]/10 via-[#A370FF]/8 to-[#A370FF]/12 py-8 sm:py-16 md:py-20 lg:py-24 xl:py-28 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
             {/* Parallax Background Elements */}
             <div className="absolute inset-0 opacity-10">
               <Parallax translateY={[-120, 120]} speed={0} className="absolute top-24 left-24">
@@ -1614,9 +1576,9 @@ const Results = () => {
               </Parallax>
             </div>
                  <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                 <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Impact Metrics</h2>
-                 <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Measurable impact on the metrics that define your business</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                 <h2 className="text-3xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Impact Metrics</h2>
+                                    <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-8 sm:mb-16 max-w-3xl mx-auto leading-relaxed">Measurable impact on the metrics that define your business</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-3">
                     {results.map((r,i) => {
                       const raw = r.value
                       const isPercent = raw.endsWith('%')
@@ -1625,7 +1587,7 @@ const Results = () => {
                       const prefix = isX ? 'x' : ''
                       const suffix = isPercent ? '%' : ''
                       return (
-                              <div key={i} className="result-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-blue-400/20 rounded-xl p-4 sm:p-6 backdrop-blur-sm text-center overflow-hidden transition-all duration-500 ease-out hover:bg-white/10 hover:border-blue-400/40 hover:shadow-2xl hover:shadow-blue-500/20 hover:scale-105 transform-gpu">
+                              <div key={i} className="result-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-blue-400/20 rounded-xl p-5 sm:p-5 backdrop-blur-sm text-center overflow-hidden transition-all duration-500 ease-out hover:bg-white/10 hover:border-blue-400/40 hover:shadow-2xl hover:shadow-blue-500/20 hover:scale-105 transform-gpu">
                                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{background: "radial-gradient(80% 80% at 50% 120%, rgba(59, 130, 246, 0.15), transparent 100%)"}}></div>
                                 <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-blue-500/10 to-blue-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
                                 <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-blue-500/10 to-blue-500/5 blur-2xl transition-all duration-700 group-hover:scale-150"></div>
@@ -1635,7 +1597,7 @@ const Results = () => {
                                             {r.icon}
                                         </div>
                                     </div>
-                                    <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-3 transition-colors duration-300 group-hover:text-blue-100">
+                                    <p className="text-3xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-3 transition-colors duration-300 group-hover:text-blue-100">
                                       <span className="result-value" data-target={target} data-prefix={prefix} data-suffix={suffix}>{raw}</span>
                                     </p>
                                     <p className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-white transition-colors duration-300 group-hover:text-blue-50">{r.label}</p>
@@ -1719,7 +1681,7 @@ const IndustrySuccess = () => {
   }, [activeTab]);
 
   return (
-      <section id="exito" className="relative bg-gradient-to-br from-[#6AB7FF]/10 via-[#6AB7FF]/8 to-[#6AB7FF]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
+      <section id="exito" className="relative bg-gradient-to-br from-[#6AB7FF]/10 via-[#6AB7FF]/8 to-[#6AB7FF]/12 py-8 sm:py-16 md:py-20 lg:py-24 xl:py-28 overflow-hidden">
         {/* Parallax Background Elements */}
         <div className="absolute inset-0 opacity-10">
           <Parallax translateY={[-110, 110]} speed={0} className="absolute top-20 right-32">
@@ -1730,7 +1692,7 @@ const IndustrySuccess = () => {
           </Parallax>
         </div>
               <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-12 sm:mb-16 leading-tight" data-split>Success Stories</h2>
+                        <h2 className="text-3xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-8 sm:mb-12 leading-tight" data-split>Success Stories</h2>
         <div className="flex justify-center mb-6 sm:mb-8 px-4 industry-tabs">
           <div className="flex flex-wrap justify-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 p-2 rounded-2xl shadow-2xl shadow-black/20">
             {tabs.map(tab => (
@@ -1748,7 +1710,7 @@ const IndustrySuccess = () => {
             ))}
           </div>
         </div>
-        <div className="relative h-64 flex items-center justify-center">
+        <div className="relative h-48 sm:h-56 flex items-center justify-center">
           {tabs.map((tab, index) => {
             const isActive = activeTab === tab;
             const data = industryData[tab];
@@ -1770,7 +1732,7 @@ const IndustrySuccess = () => {
                       </div>
                     </div>
                     <div className="text-left">
-                      <div className="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[#C5D0FD] mb-1 sm:mb-2">{data.title}</div>
+                      <div className="text-3xl sm:text-3xl font-bold uppercase tracking-wide text-[#C5D0FD] mb-1 sm:mb-2">{data.title}</div>
                       <p className="text-lg sm:text-2xl text-indigo-50 leading-relaxed italic mb-2">{data.mainText}</p>
                       <div className="mt-2 flex items-center gap-2 text-xs sm:text-sm text-indigo-200">
                         <span className="h-px w-5 bg-indigo-200/40" />
@@ -1799,7 +1761,7 @@ const ConsultoriaSection = () => {
     })()
   }, [])
   return (
-    <section id="consultoria" className="relative bg-gradient-to-br from-[#0A0A0A]/90 via-[#0A0A0A]/95 to-[#0A0A0A]/90 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden">
+    <section id="consultoria" className="relative bg-gradient-to-br from-[#0A0A0A]/90 via-[#0A0A0A]/95 to-[#0A0A0A]/90 py-8 sm:py-16 md:py-20 lg:py-24 xl:py-28 overflow-hidden">
       <div className="absolute inset-0 opacity-10">
         <Parallax translateY={[-100, 100]} speed={0} className="absolute top-24 left-24">
           <div className="w-44 h-44 bg-[#7423FF]/50 rounded-full blur-3xl animate-pulse" />
@@ -1811,17 +1773,17 @@ const ConsultoriaSection = () => {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
         <Parallax translateY={[-8, 8]}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-6">How can we help you?</h1>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-12 max-w-2xl mx-auto">Connect with our team of AI agent experts and discover how we can transform your business</p>
+            <h1 className="text-3xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-6">How can we help you?</h1>
+                          <p className="text-base sm:text-lg lg:text-xl text-gray-400 mb-8 sm:mb-12 max-w-2xl mx-auto">Connect with our team of AI agent experts and discover how we can transform your business</p>
           </div>
         </Parallax>
         {/* Se removió el grid antiguo basado en items */}
 
         {/* Bloque de Consultoría: tarjetas de servicios */}
-        <div className="pt-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="pt-4 sm:pt-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {/* Card: Consultoría Estratégica */}
-            <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-2">
+                          <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-2">
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-purple-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
               <div className="relative z-10">
                 <div className="mb-6 inline-block bg-white/10 p-4 rounded-xl transition-all duration-300 group-hover:bg-white/20 group-hover:scale-110">
@@ -1862,7 +1824,7 @@ const ConsultoriaSection = () => {
             </div>
 
             {/* Card: Demo Personalizada */}
-            <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-1">
+            <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-1">
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-blue-500/10 to-blue-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
               <div className="relative z-10">
                 <div className="mb-6 inline-block bg-white/10 p-4 rounded-xl transition-all duration-300 group-hover:bg-white/20 group-hover:scale-110">
@@ -1905,7 +1867,7 @@ const ConsultoriaSection = () => {
             </div>
 
             {/* Card: Soporte Técnico */}
-            <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-3">
+            <div className="consult-card group relative bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-2xl p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:bg-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20 hover:scale-105 overflow-hidden lg:order-3">
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-green-500/10 to-green-500/5 blur-3xl transition-all duration-700 group-hover:scale-150"></div>
               <div className="relative z-10">
                 <div className="mb-6 inline-block bg-white/10 p-4 rounded-xl transition-all duration-300 group-hover:bg-white/20 group-hover:scale-110">
@@ -1944,15 +1906,15 @@ const ConsultoriaSection = () => {
         </div>
 
         {/* Botón independiente: Agendar Reunión */}
-        <div className="mt-16 sm:mt-16 md:mt-20 flex justify-center">
+        <div className="mt-8 sm:mt-16 md:mt-20 flex justify-center">
           <a
             id="cta-consultoria-agendar-reunion"
             data-section="consultoria"
             href="/consulting"
             aria-label="Schedule Meeting"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-7 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-[300px] min-h-[88px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-10 group relative bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl px-4 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 text-base sm:text-lg transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 hover:shadow-2xl hover:shadow-purple-500/30 hover:scale-105 transform-gpu w-full max-w-[420px] sm:max-w-[350px] min-h-[48px] sm:min-h-[48px] md:min-h-[56px] [&_svg]:!w-6 [&_svg]:!h-6 sm:[&_svg]:!w-7 sm:[&_svg]:!h-7"
           >
-            <div className="relative z-10 flex flex-col items-center justify-center space-y-2 sm:space-y-0 sm:flex-row sm:space-x-3 sm:mr-0">
+            <div className="relative z-10 flex items-center justify-center space-x-2 sm:space-x-3">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar h-6 w-6 sm:h-7 sm:w-7 text-white/90"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
               <span className="relative z-10 font-light text-center text-sm sm:text-base leading-tight">Schedule Meeting</span>
             </div>
@@ -2046,7 +2008,7 @@ const CTAForm = () => {
      }, [])
 
                 return (
-          <section id="contacto" className="hidden relative bg-gradient-to-br from-[#9CA3AF]/10 via-[#9CA3AF]/8 to-[#9CA3AF]/12 py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
+          <section id="contacto" className="hidden relative bg-gradient-to-br from-[#9CA3AF]/10 via-[#9CA3AF]/8 to-[#9CA3AF]/12 py-8 sm:py-16 md:py-20 lg:py-24 overflow-hidden" style={{ scrollMarginTop: '100px' }}>
             {/* Parallax Background Elements */}
             <div className="absolute inset-0 opacity-10">
               <Parallax translateY={[-130, 130]} speed={0} className="absolute top-32 left-32">
@@ -2062,7 +2024,7 @@ const CTAForm = () => {
                      <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-gradient-to-tr from-purple-500/10 to-purple-500/5 blur-2xl"></div>
                      <div className="relative z-10">
                          <div className="text-center mb-6 sm:mb-8 md:mb-12">
-                                                         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Scale Your Business With Us</h2>
+                                                                                                                    <h2 className="text-3xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6 leading-tight" data-split>Scale Your Business With Us</h2>
                             <p className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto">Receive a call to implement functional AI adapted to your company</p>
                          </div>
                          
@@ -2096,7 +2058,7 @@ const CTAForm = () => {
                                                 placeholder="Full Name *" 
                                                 value={formData.nombre}
                                                 onChange={(e) => handleChange('nombre', e.target.value)}
-                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.nombre ? 'border-red-500' : ''}`}
+                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-10 sm:h-12 text-sm sm:text-base pl-10 ${errors.nombre ? 'border-red-500' : ''}`}
                                             />
                                          </div>
                                          {errors.nombre && (
@@ -2123,7 +2085,7 @@ const CTAForm = () => {
                                                 placeholder="Company Name *" 
                                                 value={formData.empresa}
                                                 onChange={(e) => handleChange('empresa', e.target.value)}
-                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.empresa ? 'border-red-500' : ''}`}
+                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-10 sm:h-12 text-sm sm:text-base pl-10 ${errors.empresa ? 'border-red-500' : ''}`}
                                             />
                                          </div>
                                          {errors.empresa && (
@@ -2153,7 +2115,7 @@ const CTAForm = () => {
                                                 placeholder="Corporate Email *" 
                                                 value={formData.email}
                                                 onChange={(e) => handleChange('email', e.target.value)}
-                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.email ? 'border-red-500' : ''}`}
+                                                className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-10 sm:h-12 text-sm sm:text-base pl-10 ${errors.email ? 'border-red-500' : ''}`}
                                             />
                                          </div>
                                          {errors.email && (
@@ -2201,7 +2163,7 @@ const CTAForm = () => {
                                             placeholder="Which process are you looking to improve? *" 
                                             value={formData.proceso}
                                             onChange={(e) => handleChange('proceso', e.target.value)}
-                                            className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-12 text-base pl-10 ${errors.proceso ? 'border-red-500' : ''}`}
+                                            className={`bg-black/30 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 focus:ring-purple-500/20 transition-all duration-300 h-10 sm:h-12 text-sm sm:text-base pl-10 ${errors.proceso ? 'border-red-500' : ''}`}
                                         />
                                      </div>
                                      {errors.proceso && (
